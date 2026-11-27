@@ -1,35 +1,67 @@
 {%- comment -%}
-  SICHERLUFT Black-Friday-Banner (v2): kompakte Leiste über dem Header.
-  Links Produktbild + "EARLY ACCESS / BLACK FRIDAY" + Angebots-Chip, rechts ein
-  Flip-Countdown HH:MM:SS, der jeden Tag bis 0:00 Uhr (Europe/Berlin) läuft und
-  dann neu startet, bis zum eingestellten Aktionsende.
+  SICHERLUFT Aktions-Banner (v3): kompakte Leiste über dem Header mit drei Phasen,
+  die automatisch nacheinander laufen:
+    Phase 1 Black Friday  (bis "Ende Phase 1")
+    Phase 2 Cyber Monday  (danach bis "Ende Phase 2")
+    Phase 3 Weihnachten   (danach bis "Ende Phase 3")
+  Alle aktiven Phasen stehen im HTML, das Skript zeigt jeweils die laufende und schaltet
+  zur eingestellten Uhrzeit (Europe/Berlin) um. Countdown in Phase 1/2 jeden Tag bis 0:00 Uhr,
+  in Phase 3 wahlweise bis zum Phasenende mit Tagen.
   Sticky übernimmt HeaderBannerStack (sections/header.liquid).
 {%- endcomment -%}
 
 {%- liquid
   assign s = section.settings
-  assign end_date = s.end_date | strip
-  assign end_time = s.end_time | strip | default: '00:00'
   assign render_bar = s.enabled
+  assign phase_keys = 'p1,p2,p3' | split: ','
 
-  # Aktion vorbei und "ausblenden": schon serverseitig weglassen, damit die Leiste
-  # nicht erst erscheint und dann verschwindet (2 Std. Puffer für Zeitzone/Caching).
-  if render_bar and s.after_end == 'hide' and end_date contains '-'
-    assign end_stamp = end_date | append: ' ' | append: end_time | append: ':00 +0100' | date: '%s' | plus: 0
-    assign now_stamp = 'now' | date: '%s' | plus: 0
-    if end_stamp > 0 and now_stamp > end_stamp
-      assign seconds_over = now_stamp | minus: end_stamp
+  # Welche Phase läuft gerade? (Das Skript prüft es im Browser noch einmal sekundengenau.)
+  assign now_stamp = 'now' | date: '%s' | plus: 0
+  assign active_key = ''
+  assign last_key = ''
+  assign last_end_stamp = 0
+  for key in phase_keys
+    case key
+      when 'p1'
+        assign ph_enabled = true
+        assign ph_date = s.end_date
+        assign ph_time = s.end_time
+      when 'p2'
+        assign ph_enabled = s.p2_enabled
+        assign ph_date = s.p2_end_date
+        assign ph_time = s.p2_end_time
+      else
+        assign ph_enabled = s.p3_enabled
+        assign ph_date = s.p3_end_date
+        assign ph_time = s.p3_end_time
+    endcase
+    if ph_enabled
+      assign ph_date = ph_date | strip
+      assign ph_time = ph_time | strip | default: '00:00'
+      assign ph_stamp = 0
+      if ph_date contains '-'
+        assign ph_stamp = ph_date | append: ' ' | append: ph_time | append: ':00 +0100' | date: '%s' | plus: 0
+      endif
+      assign last_key = key
+      assign last_end_stamp = ph_stamp
+      if active_key == ''
+        if ph_stamp == 0 or now_stamp < ph_stamp
+          assign active_key = key
+        endif
+      endif
+    endif
+  endfor
+
+  # Alle Phasen vorbei: bei "ausblenden" schon serverseitig weglassen (2 Std. Puffer für Zeitzone/Caching),
+  # sonst die letzte Phase mit 00:00:00 zeigen.
+  if active_key == ''
+    assign active_key = last_key
+    if render_bar and s.after_end == 'hide' and last_end_stamp > 0
+      assign seconds_over = now_stamp | minus: last_end_stamp
       if seconds_over > 7200
         assign render_bar = false
       endif
     endif
-  endif
-
-  assign offer_html = s.offer_text | escape
-  if s.offer_highlight != blank
-    assign highlight = s.offer_highlight | escape
-    assign highlight_html = '<span class="slbf__hl">' | append: highlight | append: '</span>'
-    assign offer_html = offer_html | replace_first: highlight, highlight_html
   endif
 
   assign bar_classes = 'slbf slbf--m-' | append: s.layout_mobile
@@ -614,11 +646,19 @@
       }
     }
   </style>
+  <style>
+    .slbf-host {
+      display: block;
+    }
+
+    .slbf-host[hidden],
+    .slbf [data-slbf-days][hidden] {
+      display: none !important;
+    }
+  </style>
 
   <sl-black-friday-bar
-    class="{{ bar_classes }}"
-    data-end-date="{{ end_date | escape }}"
-    data-end-time="{{ end_time | escape }}"
+    class="slbf-host"
     data-timezone="{{ s.timezone | escape }}"
     data-after-end="{{ s.after_end }}"
     data-label-h="{{ s.label_hours | escape }}"
@@ -629,77 +669,168 @@
     {% unless s.sticky %}
       data-header-stack="off"
     {% endunless %}
-    style="--slbf-bg: {{ s.bg_color }}; --slbf-accent: {{ s.accent_color }}; --slbf-text: {{ s.text_color }}; --slbf-digit: {{ s.digit_color }}; --slbf-box: {{ s.box_color }}; --slbf-pad-d: {{ s.pad_desktop }}px; --slbf-pad-m: {{ s.pad_mobile }}px; --slbf-fs-d: {{ s.size_desktop }}px; --slbf-fs-m: {{ s.size_mobile }}px; --slbf-max: {{ s.max_width }}px;"
   >
-    <div class="slbf__inner">
-      <div class="slbf__deal">
-        {%- if s.image != blank -%}
-          <div class="slbf__media">
-            {%- assign img_alt = s.image.alt | default: 'SICHERLUFT Gas- & CO-Melder' -%}
-            {{
-              s.image
-              | image_url: width: 240
-              | image_tag:
-                widths: '80, 120, 160, 240',
-                sizes: '(min-width: 750px) 56px, 48px',
-                loading: 'eager',
-                alt: img_alt,
-                class: 'slbf__img'
-            }}
-          </div>
-        {%- elsif request.design_mode -%}
-          <div class="slbf__media slbf__media--empty">Bild wählen</div>
-        {%- endif -%}
+    {%- for key in phase_keys -%}
+      {%- liquid
+        case key
+          when 'p1'
+            assign ph_enabled = true
+            assign ph_eyebrow = s.eyebrow
+            assign ph_headline = s.headline
+            assign ph_offer = s.offer_text
+            assign ph_hl = s.offer_highlight
+            assign ph_date = s.end_date
+            assign ph_time = s.end_time
+            assign ph_countdown = s.show_countdown
+            assign ph_mode = 'daily'
+            assign ph_label = s.label_timer
+            assign ph_label_days = ''
+            assign ph_bg = s.bg_color
+            assign ph_accent = s.accent_color
+            assign ph_text = s.text_color
+            assign ph_digit = s.digit_color
+            assign ph_box = s.box_color
+          when 'p2'
+            assign ph_enabled = s.p2_enabled
+            assign ph_eyebrow = s.p2_eyebrow | default: s.eyebrow
+            assign ph_headline = s.p2_headline | default: s.headline
+            assign ph_offer = s.p2_offer_text | default: s.offer_text
+            assign ph_hl = s.p2_offer_highlight | default: s.offer_highlight
+            assign ph_date = s.p2_end_date
+            assign ph_time = s.p2_end_time
+            assign ph_countdown = s.show_countdown
+            assign ph_mode = 'daily'
+            assign ph_label = s.label_timer
+            assign ph_label_days = ''
+            assign ph_bg = s.bg_color
+            assign ph_accent = s.accent_color
+            assign ph_text = s.text_color
+            assign ph_digit = s.digit_color
+            assign ph_box = s.box_color
+          else
+            assign ph_enabled = s.p3_enabled
+            assign ph_eyebrow = s.p3_eyebrow
+            assign ph_headline = s.p3_headline
+            assign ph_offer = s.p3_offer_text
+            assign ph_hl = s.p3_offer_highlight
+            assign ph_date = s.p3_end_date
+            assign ph_time = s.p3_end_time
+            assign ph_countdown = s.p3_show_countdown
+            assign ph_mode = s.p3_countdown_mode
+            assign ph_label = s.p3_label_timer
+            assign ph_label_days = s.p3_label_days
+            assign ph_bg = s.p3_bg_color
+            assign ph_accent = s.p3_accent_color
+            assign ph_text = s.text_color
+            assign ph_digit = s.digit_color
+            assign ph_box = s.p3_box_color
+        endcase
 
-        <div class="slbf__copy">
-          <p class="slbf__line">
-            {%- if s.eyebrow != blank -%}
-              <span class="slbf__eyebrow">{{ s.eyebrow | escape }}</span>
-            {%- endif -%}
-            {%- if s.headline != blank -%}
-              <span class="slbf__headline">{{ s.headline | escape }}</span>
-            {%- endif -%}
-          </p>
-          {%- if s.offer_text != blank -%}
-            <span class="slbf__chip">{{ offer_html }}</span>
-          {%- endif -%}
-        </div>
-      </div>
+        assign offer_html = ph_offer | escape
+        if ph_hl != blank
+          assign highlight = ph_hl | escape
+          assign highlight_html = '<span class="slbf__hl">' | append: highlight | append: '</span>'
+          assign offer_html = offer_html | replace_first: highlight, highlight_html
+        endif
+      -%}
 
-      {%- if s.show_countdown -%}
-        <div class="slbf__timer" data-slbf-timer role="timer">
-          {%- if s.label_timer != blank -%}
-            <span class="slbf__label"><span class="slbf__dot" aria-hidden="true"></span>{{ s.label_timer | escape }}</span>
-          {%- endif -%}
-          <span class="slbf__clock" aria-hidden="true">
-            {%- assign keys = 'h,m,s' | split: ',' -%}
-            {%- for key in keys -%}
-              {%- case key -%}
-                {%- when 'h' -%}
-                  {%- assign cap = s.label_hours -%}
-                {%- when 'm' -%}
-                  {%- assign cap = s.label_minutes -%}
-                {%- else -%}
-                  {%- assign cap = s.label_seconds -%}
-              {%- endcase -%}
-              <span class="slbf__unit">
-                <span class="slbf__card" data-slbf="{{ key }}">
-                  <span class="slbf__half slbf__half--top"><span class="slbf__num">--</span></span>
-                  <span class="slbf__half slbf__half--bot"><span class="slbf__num">--</span></span>
-                  <span class="slbf__leaf slbf__leaf--top"><span class="slbf__num">--</span></span>
-                  <span class="slbf__leaf slbf__leaf--bot"><span class="slbf__num">--</span></span>
+      {%- if ph_enabled -%}
+        <div
+          class="{{ bar_classes }}"
+          data-slbf-phase="{{ key }}"
+          data-end-date="{{ ph_date | strip | escape }}"
+          data-end-time="{{ ph_time | strip | default: '00:00' | escape }}"
+          data-mode="{{ ph_mode }}"
+          data-label-d="{{ ph_label_days | escape }}"
+          style="--slbf-bg: {{ ph_bg }}; --slbf-accent: {{ ph_accent }}; --slbf-text: {{ ph_text }}; --slbf-digit: {{ ph_digit }}; --slbf-box: {{ ph_box }}; --slbf-pad-d: {{ s.pad_desktop }}px; --slbf-pad-m: {{ s.pad_mobile }}px; --slbf-fs-d: {{ s.size_desktop }}px; --slbf-fs-m: {{ s.size_mobile }}px; --slbf-max: {{ s.max_width }}px;"
+          {% if key != active_key %}
+            hidden
+          {% endif %}
+        >
+          <div class="slbf__inner">
+            <div class="slbf__deal">
+              {%- if s.image != blank -%}
+                <div class="slbf__media">
+                  {%- assign img_alt = s.image.alt | default: 'SICHERLUFT Gas- & CO-Melder' -%}
+                  {{
+                    s.image
+                    | image_url: width: 240
+                    | image_tag:
+                      widths: '80, 120, 160, 240',
+                      sizes: '(min-width: 750px) 56px, 48px',
+                      loading: 'eager',
+                      alt: img_alt,
+                      class: 'slbf__img'
+                  }}
+                </div>
+              {%- elsif request.design_mode -%}
+                <div class="slbf__media slbf__media--empty">Bild wählen</div>
+              {%- endif -%}
+
+              <div class="slbf__copy">
+                <p class="slbf__line">
+                  {%- if ph_eyebrow != blank -%}
+                    <span class="slbf__eyebrow">{{ ph_eyebrow | escape }}</span>
+                  {%- endif -%}
+                  {%- if ph_headline != blank -%}
+                    <span class="slbf__headline">{{ ph_headline | escape }}</span>
+                  {%- endif -%}
+                </p>
+                {%- if ph_offer != blank -%}
+                  <span class="slbf__chip">{{ offer_html }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            {%- if ph_countdown -%}
+              <div class="slbf__timer" data-slbf-timer role="timer">
+                {%- if ph_label != blank -%}
+                  <span class="slbf__label"><span class="slbf__dot" aria-hidden="true"></span>{{ ph_label | escape }}</span>
+                {%- endif -%}
+                <span class="slbf__clock" aria-hidden="true">
+                  {%- if ph_mode == 'end' -%}
+                    <span class="slbf__unit" data-slbf-days hidden>
+                      <span class="slbf__card" data-slbf="d">
+                        <span class="slbf__half slbf__half--top"><span class="slbf__num">--</span></span>
+                        <span class="slbf__half slbf__half--bot"><span class="slbf__num">--</span></span>
+                        <span class="slbf__leaf slbf__leaf--top"><span class="slbf__num">--</span></span>
+                        <span class="slbf__leaf slbf__leaf--bot"><span class="slbf__num">--</span></span>
+                      </span>
+                      <span class="slbf__cap">{{ ph_label_days | escape }}</span>
+                    </span>
+                    <span class="slbf__sep" data-slbf-days hidden>:</span>
+                  {%- endif -%}
+                  {%- assign keys = 'h,m,s' | split: ',' -%}
+                  {%- for unit_key in keys -%}
+                    {%- case unit_key -%}
+                      {%- when 'h' -%}
+                        {%- assign cap = s.label_hours -%}
+                      {%- when 'm' -%}
+                        {%- assign cap = s.label_minutes -%}
+                      {%- else -%}
+                        {%- assign cap = s.label_seconds -%}
+                    {%- endcase -%}
+                    <span class="slbf__unit">
+                      <span class="slbf__card" data-slbf="{{ unit_key }}">
+                        <span class="slbf__half slbf__half--top"><span class="slbf__num">--</span></span>
+                        <span class="slbf__half slbf__half--bot"><span class="slbf__num">--</span></span>
+                        <span class="slbf__leaf slbf__leaf--top"><span class="slbf__num">--</span></span>
+                        <span class="slbf__leaf slbf__leaf--bot"><span class="slbf__num">--</span></span>
+                      </span>
+                      <span class="slbf__cap">{{ cap | escape }}</span>
+                    </span>
+                    {%- unless forloop.last -%}
+                      <span class="slbf__sep">:</span>
+                    {%- endunless -%}
+                  {%- endfor -%}
                 </span>
-                <span class="slbf__cap">{{ cap | escape }}</span>
-              </span>
-              {%- unless forloop.last -%}
-                <span class="slbf__sep">:</span>
-              {%- endunless -%}
-            {%- endfor -%}
-          </span>
-          <span class="slbf__sr" data-slbf-sr></span>
+                <span class="slbf__sr" data-slbf-sr></span>
+              </div>
+            {%- endif -%}
+          </div>
         </div>
       {%- endif -%}
-    </div>
+    {%- endfor -%}
   </sl-black-friday-bar>
 
   <script>
@@ -744,7 +875,7 @@
         return zoneToUtc(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth() + 1, tomorrow.getUTCDate(), 0, 0, timeZone);
       }
 
-      // Aktionsende: "2026-11-30" oder "30.11.2026", Uhrzeit "HH:MM" (sonst 00:00).
+      // Phasenende: "2026-11-30" oder "30.11.2026", Uhrzeit "HH:MM" (sonst 00:00). Leer = kein Ende.
       function parseEnd(dateText, timeText, timeZone) {
         var y, mo, d;
         var iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateText);
@@ -770,33 +901,53 @@
 
       class SlBlackFridayBar extends HTMLElement {
         connectedCallback() {
-          if (!this.querySelector('[data-slbf-timer]')) return;
-
-          this.timeZone = this.dataset.timezone || 'Europe/Berlin';
-          try {
-            this.end = parseEnd((this.dataset.endDate || '').trim(), (this.dataset.endTime || '').trim(), this.timeZone);
-            nextMidnight(Date.now(), this.timeZone);
-          } catch (error) {
-            this.timeZone = 'Europe/Berlin';
-            this.end = NaN;
+          // Steht das Element im HTML erst nach diesem Skript, sind die Kinder hier noch nicht da.
+          if (!this.querySelector('[data-slbf-phase]')) {
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', this.connectedCallback.bind(this), { once: true });
+            }
+            return;
           }
+          if (this.started) return;
+          this.started = true;
+
+          var timeZone = this.dataset.timezone || 'Europe/Berlin';
+          try {
+            nextMidnight(Date.now(), timeZone);
+          } catch (error) {
+            timeZone = 'Europe/Berlin';
+          }
+          this.timeZone = timeZone;
 
           var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           this.flip = this.dataset.animate === 'true' && !reduce;
-          this.sr = this.querySelector('[data-slbf-sr]');
-          this.cards = {};
-          this.querySelectorAll('[data-slbf]').forEach(
+
+          this.phases = Array.prototype.map.call(
+            this.querySelectorAll('[data-slbf-phase]'),
             function (el) {
-              var nums = el.querySelectorAll('.slbf__num');
-              this.cards[el.getAttribute('data-slbf')] = {
+              var cards = {};
+              el.querySelectorAll('[data-slbf]').forEach(function (card) {
+                var nums = card.querySelectorAll('.slbf__num');
+                cards[card.getAttribute('data-slbf')] = {
+                  el: card,
+                  top: nums[0],
+                  bot: nums[1],
+                  leafTop: nums[2],
+                  leafBot: nums[3],
+                  value: null,
+                };
+              });
+              return {
                 el: el,
-                top: nums[0],
-                bot: nums[1],
-                leafTop: nums[2],
-                leafBot: nums[3],
-                value: null,
+                end: parseEnd((el.dataset.endDate || '').trim(), (el.dataset.endTime || '').trim(), timeZone),
+                mode: el.dataset.mode === 'end' ? 'end' : 'daily',
+                labelD: el.dataset.labelD || 'Tage',
+                timer: el.querySelector('[data-slbf-timer]'),
+                days: el.querySelectorAll('[data-slbf-days]'),
+                sr: el.querySelector('[data-slbf-sr]'),
+                cards: cards,
               };
-            }.bind(this)
+            }
           );
 
           this.tick = this.tick.bind(this);
@@ -804,50 +955,90 @@
         }
 
         disconnectedCallback() {
+          this.started = false;
           clearTimeout(this.timeout);
-          Object.keys(this.cards || {}).forEach(
-            function (key) {
-              clearTimeout(this.cards[key].timer);
-            }.bind(this)
-          );
+          (this.phases || []).forEach(function (phase) {
+            Object.keys(phase.cards).forEach(function (key) {
+              clearTimeout(phase.cards[key].timer);
+            });
+          });
         }
 
         tick() {
           var now = Date.now();
+          var phases = this.phases;
 
-          // Aktion vorbei (falls ein Ende gesetzt ist)
-          if (now >= this.end) {
-            if (this.dataset.afterEnd === 'hide') {
+          // Laufende Phase: die erste, deren Ende noch nicht erreicht ist (ohne Ende = läuft immer)
+          var active = null;
+          for (var i = 0; i < phases.length; i++) {
+            if (!(now >= phases[i].end)) {
+              active = phases[i];
+              break;
+            }
+          }
+
+          // Alle Phasen vorbei
+          if (!active) {
+            if (this.dataset.afterEnd === 'hide' || !phases.length) {
               this.hidden = true;
               return;
             }
-            this.render(0);
+            active = phases[phases.length - 1];
+            this.show(active);
+            this.render(active, 0);
             return;
           }
 
-          // Jeden Tag bis 0:00 Uhr, am letzten Tag nur bis zum Aktionsende
-          var target = nextMidnight(now, this.timeZone);
-          if (this.end < target) target = this.end;
-          this.render(target - now);
+          this.hidden = false;
+          this.show(active);
 
-          // Nächster Schritt genau zum Sekundenwechsel, damit die Karten im Takt umklappen
-          this.timeout = setTimeout(this.tick, 1000 - (Date.now() % 1000) + 5);
+          if (active.timer) {
+            // Phase 1/2: jeden Tag bis 0:00 Uhr (am letzten Tag bis Phasenende), Phase 3 wahlweise bis Phasenende
+            var target = nextMidnight(now, this.timeZone);
+            if (active.mode === 'end' && active.end === active.end) target = active.end;
+            if (active.end < target) target = active.end;
+            this.render(active, target - now);
+            // Nächster Schritt genau zum Sekundenwechsel, damit die Karten im Takt umklappen
+            this.timeout = setTimeout(this.tick, 1000 - (Date.now() % 1000) + 5);
+          } else {
+            // Ohne Countdown: zum Phasenwechsel prüfen (spätestens jede Minute)
+            var wait = active.end === active.end ? Math.min(60000, Math.max(250, active.end - now + 5)) : 60000;
+            this.timeout = setTimeout(this.tick, wait);
+          }
         }
 
-        render(left) {
+        show(active) {
+          if (this.current === active) return;
+          this.current = active;
+          this.phases.forEach(function (phase) {
+            phase.el.hidden = phase !== active;
+          });
+        }
+
+        render(phase, left) {
+          if (!phase.timer) return;
           var total = Math.max(0, Math.floor(left / 1000));
-          var hours = Math.floor(total / 3600);
-          var minutes = Math.floor((total % 3600) / 60);
-          this.set('h', hours);
-          this.set('m', minutes);
-          this.set('s', total % 60);
+          var days = phase.mode === 'end' ? Math.floor(total / 86400) : 0;
+          var rest = total - days * 86400;
+          var hours = Math.floor(rest / 3600);
+          var minutes = Math.floor((rest % 3600) / 60);
 
-          var text = hours + ' ' + (this.dataset.labelH || 'Std') + ' ' + minutes + ' ' + (this.dataset.labelM || 'Min');
-          if (this.sr && this.sr.textContent !== text) this.sr.textContent = text;
+          phase.days.forEach(function (el) {
+            el.hidden = days < 1;
+          });
+          if (days > 0) this.set(phase, 'd', days);
+          this.set(phase, 'h', hours);
+          this.set(phase, 'm', minutes);
+          this.set(phase, 's', rest % 60);
+
+          var text =
+            (days > 0 ? days + ' ' + phase.labelD + ' ' : '') +
+            hours + ' ' + (this.dataset.labelH || 'Std') + ' ' + minutes + ' ' + (this.dataset.labelM || 'Min');
+          if (phase.sr && phase.sr.textContent !== text) phase.sr.textContent = text;
         }
 
-        set(key, value) {
-          var card = this.cards[key];
+        set(phase, key, value) {
+          var card = phase.cards[key];
           if (!card) return;
           var text = pad(value);
           var old = card.value;
@@ -881,17 +1072,19 @@
   </script>
 {%- elsif request.design_mode -%}
   <div style="padding: 6px 12px; font-size: 12px; text-align: center; background: #f3f6f9; color: #5b6b7c;">
-    Black-Friday-Banner ist ausgeblendet{% if s.enabled %} (Aktion vorbei){% endif %}.
+    Aktions-Banner ist ausgeblendet{% if s.enabled %} (alle Phasen vorbei){% endif %}.
   </div>
 {%- endif -%}
 
 {% schema %}
 {
-  "name": "Black-Friday-Banner",
+  "name": "Aktions-Banner",
   "tag": "div",
   "class": "sl-black-friday-section",
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
     {
@@ -909,7 +1102,7 @@
     },
     {
       "type": "header",
-      "content": "Text"
+      "content": "Phase 1: Black Friday"
     },
     {
       "type": "text",
@@ -958,7 +1151,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Der Countdown läuft jeden Tag bis 0:00 Uhr und startet dann neu, bis zum Aktionsende unten."
+      "content": "Phase 1 und 2: Der Countdown läuft jeden Tag bis 0:00 Uhr und startet dann neu. Phase 1 endet zum eingestellten Zeitpunkt, danach startet automatisch Phase 2."
     },
     {
       "type": "checkbox",
@@ -975,14 +1168,14 @@
     {
       "type": "text",
       "id": "end_date",
-      "label": "Aktionsende: Datum",
-      "info": "Format JJJJ-MM-TT (z. B. 2026-11-30) oder TT.MM.JJJJ. Leer lassen = Countdown läuft jeden Tag weiter.",
+      "label": "Ende Phase 1 (Black Friday): Datum",
+      "info": "Format JJJJ-MM-TT (z. B. 2026-11-30) oder TT.MM.JJJJ. 2026-11-30 mit 00:00 heißt: Black Friday läuft bis einschließlich Sonntag, 29.11.",
       "default": "2026-11-30"
     },
     {
       "type": "text",
       "id": "end_time",
-      "label": "Aktionsende: Uhrzeit",
+      "label": "Ende Phase 1: Uhrzeit",
       "info": "Format HH:MM, z. B. 00:00 oder 23:59.",
       "default": "00:00"
     },
@@ -991,19 +1184,34 @@
       "id": "timezone",
       "label": "Zeitzone",
       "options": [
-        { "value": "Europe/Berlin", "label": "Deutschland (Europe/Berlin)" },
-        { "value": "Europe/Vienna", "label": "Österreich (Europe/Vienna)" },
-        { "value": "UTC", "label": "UTC" }
+        {
+          "value": "Europe/Berlin",
+          "label": "Deutschland (Europe/Berlin)"
+        },
+        {
+          "value": "Europe/Vienna",
+          "label": "Österreich (Europe/Vienna)"
+        },
+        {
+          "value": "UTC",
+          "label": "UTC"
+        }
       ],
       "default": "Europe/Berlin"
     },
     {
       "type": "select",
       "id": "after_end",
-      "label": "Nach dem Aktionsende",
+      "label": "Nach dem Ende der letzten Phase",
       "options": [
-        { "value": "hide", "label": "Banner ausblenden" },
-        { "value": "zeros", "label": "00:00:00 anzeigen" }
+        {
+          "value": "hide",
+          "label": "Banner ausblenden"
+        },
+        {
+          "value": "zeros",
+          "label": "00:00:00 anzeigen"
+        }
       ],
       "default": "hide"
     },
@@ -1058,6 +1266,160 @@
       "id": "box_color",
       "label": "Countdown-Karten",
       "default": "#0E2D4B"
+    },
+    {
+      "type": "header",
+      "content": "Phase 2: Cyber Monday"
+    },
+    {
+      "type": "paragraph",
+      "content": "Startet automatisch, wenn Phase 1 endet. Leere Felder übernehmen den Text aus Phase 1. Farben und Countdown wie Phase 1."
+    },
+    {
+      "type": "checkbox",
+      "id": "p2_enabled",
+      "label": "Phase 2 verwenden",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "p2_eyebrow",
+      "label": "Kleine Zeile über der Headline",
+      "default": "LETZTE CHANCE"
+    },
+    {
+      "type": "text",
+      "id": "p2_headline",
+      "label": "Headline (3D-Schrift)",
+      "default": "CYBER MONDAY"
+    },
+    {
+      "type": "text",
+      "id": "p2_offer_text",
+      "label": "Angebots-Chip",
+      "info": "Leer = wie Phase 1."
+    },
+    {
+      "type": "text",
+      "id": "p2_offer_highlight",
+      "label": "Hervorgehobener Teil im Chip",
+      "info": "Leer = wie Phase 1."
+    },
+    {
+      "type": "text",
+      "id": "p2_end_date",
+      "label": "Ende Phase 2: Datum",
+      "info": "2026-12-01 mit 00:00 heißt: Cyber Monday läuft bis einschließlich Montag, 30.11.",
+      "default": "2026-12-01"
+    },
+    {
+      "type": "text",
+      "id": "p2_end_time",
+      "label": "Ende Phase 2: Uhrzeit",
+      "default": "00:00"
+    },
+    {
+      "type": "header",
+      "content": "Phase 3: Weihnachten"
+    },
+    {
+      "type": "paragraph",
+      "content": "Startet automatisch, wenn Phase 2 endet (ist Phase 2 aus: wenn Phase 1 endet). Textfarbe und Ziffern wie oben bei Farben."
+    },
+    {
+      "type": "checkbox",
+      "id": "p3_enabled",
+      "label": "Phase 3 verwenden",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "p3_eyebrow",
+      "label": "Kleine Zeile über der Headline",
+      "default": "PÜNKTLICH ZU"
+    },
+    {
+      "type": "text",
+      "id": "p3_headline",
+      "label": "Headline (3D-Schrift)",
+      "default": "WEIHNACHTEN"
+    },
+    {
+      "type": "text",
+      "id": "p3_offer_text",
+      "label": "Angebots-Chip",
+      "default": "BESTELLEN BIS 7.12."
+    },
+    {
+      "type": "text",
+      "id": "p3_offer_highlight",
+      "label": "Hervorgehobener Teil im Chip",
+      "default": "7.12."
+    },
+    {
+      "type": "checkbox",
+      "id": "p3_show_countdown",
+      "label": "Countdown anzeigen",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "p3_countdown_mode",
+      "label": "Countdown läuft",
+      "options": [
+        {
+          "value": "end",
+          "label": "Bis Ende Phase 3, mit Tagen"
+        },
+        {
+          "value": "daily",
+          "label": "Jeden Tag bis 0:00 Uhr"
+        }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "text",
+      "id": "p3_label_timer",
+      "label": "Text vor dem Countdown",
+      "default": "BESTELLSCHLUSS IN"
+    },
+    {
+      "type": "text",
+      "id": "p3_label_days",
+      "label": "Beschriftung Tage",
+      "default": "TAGE"
+    },
+    {
+      "type": "text",
+      "id": "p3_end_date",
+      "label": "Ende Phase 3: Datum",
+      "info": "2026-12-08 mit 00:00 heißt: bis einschließlich Montag, 7.12.",
+      "default": "2026-12-08"
+    },
+    {
+      "type": "text",
+      "id": "p3_end_time",
+      "label": "Ende Phase 3: Uhrzeit",
+      "default": "00:00"
+    },
+    {
+      "type": "color",
+      "id": "p3_bg_color",
+      "label": "Hintergrund",
+      "default": "#4A0D16"
+    },
+    {
+      "type": "color",
+      "id": "p3_accent_color",
+      "label": "Akzent",
+      "default": "#D9A441"
+    },
+    {
+      "type": "color",
+      "id": "p3_box_color",
+      "label": "Countdown-Karten",
+      "default": "#6B1A24"
     },
     {
       "type": "header",
@@ -1137,15 +1499,21 @@
       "id": "layout_mobile",
       "label": "Anordnung Mobil",
       "options": [
-        { "value": "row", "label": "Kompakt: alles in einer Zeile" },
-        { "value": "stacked", "label": "Angebot oben, Countdown darunter" }
+        {
+          "value": "row",
+          "label": "Kompakt: alles in einer Zeile"
+        },
+        {
+          "value": "stacked",
+          "label": "Angebot oben, Countdown darunter"
+        }
       ],
       "default": "row"
     }
   ],
   "presets": [
     {
-      "name": "Black-Friday-Banner"
+      "name": "Aktions-Banner"
     }
   ]
 }
