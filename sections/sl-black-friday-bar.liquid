@@ -5,8 +5,8 @@
     Phase 2 Cyber Monday  (danach bis "Ende Phase 2")
     Phase 3 Weihnachten   (danach bis "Ende Phase 3")
   Alle aktiven Phasen stehen im HTML, das Skript zeigt jeweils die laufende und schaltet
-  zur eingestellten Uhrzeit (Europe/Berlin) um. Countdown in Phase 1/2 jeden Tag bis 0:00 Uhr,
-  in Phase 3 wahlweise bis zum Phasenende mit Tagen.
+  zur eingestellten Uhrzeit (Europe/Berlin) um. Der Countdown läuft immer bis 0:00 Uhr
+  (Stunden, Minuten, Sekunden) und startet dann neu.
   Sticky übernimmt HeaderBannerStack (sections/header.liquid).
 {%- endcomment -%}
 
@@ -938,9 +938,9 @@
             assign ph_date = s.p3_end_date
             assign ph_time = s.p3_end_time
             assign ph_countdown = s.p3_show_countdown
-            assign ph_mode = s.p3_countdown_mode
+            assign ph_mode = 'daily'
             assign ph_label = s.p3_label_timer
-            assign ph_label_days = s.p3_label_days
+            assign ph_label_days = ''
             assign ph_bg = s.p3_bg_color
             assign ph_accent = s.p3_accent_color
             assign ph_text = s.text_color
@@ -1048,18 +1048,6 @@
                   <span class="slbf__label"><span class="slbf__dot" aria-hidden="true"></span>{{ ph_label | escape }}</span>
                 {%- endif -%}
                 <span class="slbf__clock" aria-hidden="true">
-                  {%- if ph_mode == 'end' -%}
-                    <span class="slbf__unit" data-slbf-days hidden>
-                      <span class="slbf__card" data-slbf="d">
-                        <span class="slbf__half slbf__half--top"><span class="slbf__num">--</span></span>
-                        <span class="slbf__half slbf__half--bot"><span class="slbf__num">--</span></span>
-                        <span class="slbf__leaf slbf__leaf--top"><span class="slbf__num">--</span></span>
-                        <span class="slbf__leaf slbf__leaf--bot"><span class="slbf__num">--</span></span>
-                      </span>
-                      <span class="slbf__cap">{{ ph_label_days | escape }}</span>
-                    </span>
-                    <span class="slbf__sep" data-slbf-days hidden>:</span>
-                  {%- endif -%}
                   {%- assign keys = 'h,m,s' | split: ',' -%}
                   {%- for unit_key in keys -%}
                     {%- case unit_key -%}
@@ -1411,7 +1399,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Phase 1 und 2: Der Countdown läuft jeden Tag bis 0:00 Uhr und startet dann neu. Phase 1 endet zum eingestellten Zeitpunkt, danach startet automatisch Phase 2."
+      "content": "Der Countdown läuft in allen Phasen jeden Tag bis 0:00 Uhr und startet dann neu. Phase 1 endet zum eingestellten Zeitpunkt, danach startet automatisch Phase 2."
     },
     {
       "type": "checkbox",
@@ -1630,32 +1618,10 @@
       "default": true
     },
     {
-      "type": "select",
-      "id": "p3_countdown_mode",
-      "label": "Countdown läuft",
-      "options": [
-        {
-          "value": "end",
-          "label": "Bis Ende Phase 3, mit Tagen"
-        },
-        {
-          "value": "daily",
-          "label": "Jeden Tag bis 0:00 Uhr"
-        }
-      ],
-      "default": "daily"
-    },
-    {
       "type": "text",
       "id": "p3_label_timer",
       "label": "Text vor dem Countdown",
       "default": "ENDET IN"
-    },
-    {
-      "type": "text",
-      "id": "p3_label_days",
-      "label": "Beschriftung Tage",
-      "default": "TAGE"
     },
     {
       "type": "text",
