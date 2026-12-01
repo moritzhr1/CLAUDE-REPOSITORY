@@ -677,7 +677,7 @@
       height: var(--slbf-garland);
       overflow: hidden;
       pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 1Q20 9 40 1' fill='none' stroke='%23142a1c' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 1Q20 9 40 1' fill='none' stroke='%235b7690' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 8px;
     }
 
     .slbf__lights i {
@@ -694,7 +694,7 @@
       width: 4px;
       height: 3px;
       border-radius: 1px;
-      background: #142a1c;
+      background: #34495e;
     }
 
     .slbf__lights i::after {
@@ -790,6 +790,15 @@
     @keyframes slbf-snow {
       from { transform: translate3d(0, -12px, 0) rotate(0deg); }
       to { transform: translate3d(var(--dx), 120px, 0) rotate(160deg); }
+    }
+
+    /* Angebot groß: "BIS ZU 50%" */
+    .slbf--xmas .slbf__chip {
+      font-size: calc(var(--slbf-fs) * 0.62);
+    }
+
+    .slbf--xmas .slbf__hl {
+      font-size: 1.7em;
     }
 
     /* Schneehauben auf Angebots-Chip und Countdown-Karten */
@@ -1592,19 +1601,20 @@
     {
       "type": "text",
       "id": "p3_eyebrow",
-      "label": "Kleine Zeile über der Headline"
+      "label": "Kleine Zeile über der Headline",
+      "default": "DIE SICHERLUFT"
     },
     {
       "type": "text",
       "id": "p3_headline",
       "label": "Headline (3D-Schrift)",
-      "default": "WEIHNACHTS-AKTION"
+      "default": "WEIHNACHTSWOCHEN"
     },
     {
       "type": "text",
       "id": "p3_offer_text",
       "label": "Angebots-Chip",
-      "default": "BIS ZU 50% SPAREN"
+      "default": "BIS ZU 50%"
     },
     {
       "type": "text",
@@ -1663,19 +1673,19 @@
       "type": "color",
       "id": "p3_bg_color",
       "label": "Hintergrund",
-      "default": "#7D0F1C"
+      "default": "#071B2F"
     },
     {
       "type": "color",
       "id": "p3_accent_color",
       "label": "Akzent",
-      "default": "#E9B949"
+      "default": "#079BF8"
     },
     {
       "type": "color",
       "id": "p3_box_color",
       "label": "Countdown-Karten",
-      "default": "#0F4A32"
+      "default": "#0E2D4B"
     },
     {
       "type": "header",
