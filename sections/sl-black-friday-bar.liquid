@@ -655,6 +655,216 @@
     .slbf [data-slbf-days][hidden] {
       display: none !important;
     }
+
+    /* Weihnachts-Deko (Phase 3): Lichterkette oben, Schneefall, Schneehauben, Mütze auf dem Bild */
+    .slbf--xmas {
+      --slbf-garland: 15px;
+      --slbf-bulb-w: 6px;
+      --slbf-bulb-h: 8px;
+    }
+
+    .slbf--xmas .slbf__inner {
+      padding-top: calc(var(--slbf-pad) + var(--slbf-garland));
+    }
+
+    .slbf__lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      display: flex;
+      height: var(--slbf-garland);
+      overflow: hidden;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 1Q20 9 40 1' fill='none' stroke='%23142a1c' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 8px;
+    }
+
+    .slbf__lights i {
+      position: relative;
+      flex: 0 0 40px;
+    }
+
+    /* Fassung am tiefsten Punkt des Kabels, darunter die Birne */
+    .slbf__lights i::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 18px;
+      width: 4px;
+      height: 3px;
+      border-radius: 1px;
+      background: #142a1c;
+    }
+
+    .slbf__lights i::after {
+      content: '';
+      position: absolute;
+      top: 6.5px;
+      left: calc(20px - var(--slbf-bulb-w) / 2);
+      width: var(--slbf-bulb-w);
+      height: var(--slbf-bulb-h);
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      background: var(--slbf-bulb, #ffd54a);
+      box-shadow: 0 0 6px 1px var(--slbf-bulb, #ffd54a);
+    }
+
+    .slbf__lights i:nth-child(4n + 1) {
+      --slbf-bulb: #ffd54a;
+    }
+
+    .slbf__lights i:nth-child(4n + 2) {
+      --slbf-bulb: #4ee37a;
+    }
+
+    .slbf__lights i:nth-child(4n + 3) {
+      --slbf-bulb: #ff6b6b;
+    }
+
+    .slbf__lights i:nth-child(4n + 4) {
+      --slbf-bulb: #73cdff;
+    }
+
+    .slbf--anim .slbf__lights i::after {
+      animation: slbf-twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .slbf--anim .slbf__lights i:nth-child(3n + 2)::after {
+      animation-delay: -0.6s;
+    }
+
+    .slbf--anim .slbf__lights i:nth-child(3n + 3)::after {
+      animation-delay: -1.2s;
+    }
+
+    @keyframes slbf-twinkle {
+      0%, 35% { opacity: 1; }
+      100% { opacity: 0.35; }
+    }
+
+    /* Schneefall hinter dem Inhalt */
+    .slbf__snow {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .slbf__snow i {
+      position: absolute;
+      top: 0;
+      left: var(--x);
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: #fff;
+      opacity: var(--o);
+      transform: translate3d(0, var(--y0), 0);
+    }
+
+    /* Größere Flocken: sechsarmiger Stern aus drei Strichen */
+    .slbf__snow i.is-star {
+      width: 1.4px;
+      border-radius: 1px;
+    }
+
+    .slbf__snow i.is-star::before,
+    .slbf__snow i.is-star::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      border-radius: inherit;
+      transform: rotate(60deg);
+    }
+
+    .slbf__snow i.is-star::after {
+      transform: rotate(-60deg);
+    }
+
+    .slbf--anim .slbf__snow i {
+      animation: slbf-snow var(--d) linear var(--dl) infinite;
+    }
+
+    @keyframes slbf-snow {
+      from { transform: translate3d(0, -12px, 0) rotate(0deg); }
+      to { transform: translate3d(var(--dx), 120px, 0) rotate(160deg); }
+    }
+
+    /* Schneehauben auf Angebots-Chip und Countdown-Karten */
+    .slbf--xmas .slbf__chip,
+    .slbf--xmas .slbf__unit {
+      position: relative;
+    }
+
+    .slbf--xmas .slbf__chip::before,
+    .slbf--xmas .slbf__unit::before {
+      content: '';
+      position: absolute;
+      z-index: 4;
+      top: -3px;
+      height: 7px;
+      pointer-events: none;
+      border-radius: 6px 6px 2px 2px;
+      background:
+        radial-gradient(circle at 18% 72%, #fff 2px, transparent 2.6px),
+        radial-gradient(circle at 57% 86%, #fff 2.4px, transparent 3px),
+        radial-gradient(circle at 84% 66%, #fff 1.6px, transparent 2.2px),
+        linear-gradient(#fff, #fff) top / 100% 55% no-repeat;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+    }
+
+    .slbf--xmas .slbf__chip::before {
+      left: 4px;
+      right: 4px;
+    }
+
+    .slbf--xmas .slbf__unit::before {
+      left: 50%;
+      width: calc(var(--slbf-cw) + 2px);
+      transform: translateX(-50%);
+    }
+
+    /* Weihnachtsmütze auf dem Produktbild */
+    .slbf__hat {
+      position: absolute;
+      z-index: 2;
+      top: -24%;
+      left: -14%;
+      width: 66%;
+      height: auto;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+      pointer-events: none;
+    }
+
+    @media screen and (max-width: 749px) {
+      .slbf--xmas {
+        --slbf-garland: 12px;
+        --slbf-bulb-w: 5px;
+        --slbf-bulb-h: 6px;
+      }
+
+      .slbf__lights i::before {
+        top: 3.5px;
+      }
+
+      .slbf__lights i::after {
+        top: 5.5px;
+      }
+
+      .slbf__snow i:nth-child(n + 23) {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slbf--anim .slbf__snow i,
+      .slbf--anim .slbf__lights i::after {
+        animation: none;
+      }
+    }
   </style>
 
   <sl-black-friday-bar
@@ -690,6 +900,7 @@
             assign ph_text = s.text_color
             assign ph_digit = s.digit_color
             assign ph_box = s.box_color
+            assign ph_xmas = false
           when 'p2'
             assign ph_enabled = s.p2_enabled
             assign ph_eyebrow = s.p2_eyebrow | default: s.eyebrow
@@ -707,6 +918,7 @@
             assign ph_text = s.text_color
             assign ph_digit = s.digit_color
             assign ph_box = s.box_color
+            assign ph_xmas = false
           else
             assign ph_enabled = s.p3_enabled
             assign ph_eyebrow = s.p3_eyebrow
@@ -724,6 +936,7 @@
             assign ph_text = s.text_color
             assign ph_digit = s.digit_color
             assign ph_box = s.p3_box_color
+            assign ph_xmas = s.p3_xmas_deko
         endcase
 
         assign offer_html = ph_offer | escape
@@ -736,7 +949,7 @@
 
       {%- if ph_enabled -%}
         <div
-          class="{{ bar_classes }}"
+          class="{{ bar_classes }}{% if ph_xmas %} slbf--xmas{% endif %}"
           data-slbf-phase="{{ key }}"
           data-end-date="{{ ph_date | strip | escape }}"
           data-end-time="{{ ph_time | strip | default: '00:00' | escape }}"
@@ -747,6 +960,34 @@
             hidden
           {% endif %}
         >
+          {%- if ph_xmas -%}
+            <span class="slbf__lights" aria-hidden="true">
+              {%- for n in (1..56) -%}<i></i>{%- endfor -%}
+            </span>
+            <span class="slbf__snow" aria-hidden="true">
+              {%- for n in (1..34) -%}
+                {%- liquid
+                  assign flake_x = n | times: 37 | modulo: 100
+                  assign flake_s = n | times: 7 | modulo: 3 | plus: 2
+                  assign flake_d = n | times: 13 | modulo: 6 | plus: 5
+                  assign flake_delay = n | times: 17 | modulo: 90 | divided_by: 10.0
+                  assign flake_dx = n | times: 11 | modulo: 30 | minus: 15
+                  assign flake_o = n | times: 3 | modulo: 5 | times: 0.12 | plus: 0.4
+                  assign flake_y = n | times: 23 | modulo: 70
+                  assign flake_star = n | modulo: 5
+                  if flake_star == 0
+                    assign flake_s = 9
+                  endif
+                -%}
+                <i
+                  {% if flake_star == 0 %}
+                    class="is-star"
+                  {% endif %}
+                  style="--x: {{ flake_x }}%; --s: {{ flake_s }}px; --d: {{ flake_d }}s; --dl: -{{ flake_delay }}s; --dx: {{ flake_dx }}px; --o: {{ flake_o }}; --y0: {{ flake_y }}px;"
+                ></i>
+              {%- endfor -%}
+            </span>
+          {%- endif -%}
           <div class="slbf__inner">
             <div class="slbf__deal">
               {%- if s.image != blank -%}
@@ -762,6 +1003,15 @@
                       alt: img_alt,
                       class: 'slbf__img'
                   }}
+                  {%- if ph_xmas -%}
+                    <svg class="slbf__hat" viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+                      <path d="M8 39C10 21 25 7 43 8c8 .5 13 6 13 13-5-4-11-3-14 3-2 4-2 10-2 15z" fill="#d7262f"/>
+                      <path d="M43 8c8 .5 13 6 13 13-5-4-11-3-14 3-1-6 0-12 1-16z" fill="#a8151f"/>
+                      <rect x="4" y="36" width="40" height="11" rx="5.5" fill="#fff"/>
+                      <rect x="4" y="42" width="40" height="5" rx="2.5" fill="#e3e8ee"/>
+                      <circle cx="56" cy="23" r="6" fill="#fff"/>
+                    </svg>
+                  {%- endif -%}
                 </div>
               {%- elsif request.design_mode -%}
                 <div class="slbf__media slbf__media--empty">Bild wählen</div>
@@ -1333,6 +1583,13 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "p3_xmas_deko",
+      "label": "Weihnachts-Deko",
+      "info": "Lichterkette, Schneefall, Schnee auf Chip und Countdown, Mütze auf dem Bild.",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "p3_eyebrow",
       "label": "Kleine Zeile über der Headline"
@@ -1406,19 +1663,19 @@
       "type": "color",
       "id": "p3_bg_color",
       "label": "Hintergrund",
-      "default": "#4A0D16"
+      "default": "#7D0F1C"
     },
     {
       "type": "color",
       "id": "p3_accent_color",
       "label": "Akzent",
-      "default": "#D9A441"
+      "default": "#E9B949"
     },
     {
       "type": "color",
       "id": "p3_box_color",
       "label": "Countdown-Karten",
-      "default": "#6B1A24"
+      "default": "#0F4A32"
     },
     {
       "type": "header",
