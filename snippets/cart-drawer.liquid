@@ -712,20 +712,32 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       {% comment %} Original Header Bar Removed - Replaced by Countdown Banner below {% endcomment %}
 
-      {% comment %} SICHERLUFT Warenkorb-Banner (Bild aus Inhalte > Dateien: sicherluft-warenkorb-banner.jpg) {% endcomment %}
+      {% comment %} SICHERLUFT Warenkorb-Banner (Inhalte > Dateien): Desktop sicherluft-warenkorb-banner.jpg, Handy sicherluft-warenkorb-banner-mobil.jpg {% endcomment %}
       {%- if cart != empty -%}
         {%- assign sl_cart_banner = images['sicherluft-warenkorb-banner.jpg'] -%}
+        {%- assign sl_cart_banner_m = images['sicherluft-warenkorb-banner-mobil.jpg'] -%}
         {%- if sl_cart_banner != blank -%}
           <div class="sl-cart-banner">
-            {{
-              sl_cart_banner
-              | image_url: width: 1200
-              | image_tag:
-                widths: '400, 600, 800, 1200',
-                sizes: '(min-width: 750px) 480px, 100vw',
-                alt: sl_cart_banner.alt,
-                class: 'sl-cart-banner__img'
-            }}
+            <picture>
+              {%- if sl_cart_banner_m != blank -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="{{ sl_cart_banner_m | image_url: width: 390 }} 390w, {{ sl_cart_banner_m | image_url: width: 780 }} 780w, {{ sl_cart_banner_m | image_url: width: 1170 }} 1170w"
+                  sizes="100vw"
+                  width="{{ sl_cart_banner_m.width }}"
+                  height="{{ sl_cart_banner_m.height }}"
+                >
+              {%- endif -%}
+              {{
+                sl_cart_banner
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '400, 600, 800, 1200',
+                  sizes: '(min-width: 750px) 480px, 100vw',
+                  alt: sl_cart_banner.alt,
+                  class: 'sl-cart-banner__img'
+              }}
+            </picture>
           </div>
           <style>
             .sl-cart-banner {
@@ -740,7 +752,6 @@ document.addEventListener('DOMContentLoaded', function() {
           </style>
         {%- endif -%}
       {%- endif -%}
-      
       {% comment %} Countdown Cart Banner Start {% endcomment %}
       {% comment %}
       {% if settings.enable_countdown_banner and cart != empty %}
