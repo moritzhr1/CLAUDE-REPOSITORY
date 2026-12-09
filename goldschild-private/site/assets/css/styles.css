@@ -261,6 +261,8 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.intro .lead + .lead { margin-top: 1.1em; }
+
 .intro .lead {
   max-width: 40em;
   margin-inline: auto;
@@ -312,11 +314,7 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 .photo figcaption a { color: var(--muted); }
 .photo figcaption a:hover { color: var(--fir); }
 
-/* ---------- Home: values ---------- */
-
-.values {
-  padding: clamp(56px, 8vw, 104px) 0 clamp(72px, 10vw, 128px);
-}
+/* ---------- Home: founder quote ---------- */
 
 .section-label {
   margin: 0 0 1.75rem;
@@ -328,38 +326,41 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   color: var(--gold-text);
 }
 
-.values__grid {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--fir);
+.founder-quote {
+  padding: clamp(72px, 11vw, 144px) 0 clamp(80px, 12vw, 160px);
+  text-align: center;
 }
 
-.values__grid li {
-  padding: 26px 0 30px;
-  border-bottom: 1px solid var(--rule);
+.founder-quote figure { margin: 0; }
+
+.founder-quote blockquote {
+  margin: 0 auto;
+  max-width: 1000px;
 }
 
-.values__grid h3 {
-  margin-bottom: 8px;
+@media (min-width: 768px) {
+  .founder-quote .quote-line { display: block; }
+}
+
+.founder-quote blockquote p {
   font-family: var(--display);
-  font-size: 1.5rem;
-  line-height: 1.2;
+  font-style: italic;
+  font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+  line-height: 1.3;
   color: var(--fir);
+  text-wrap: balance;
 }
 
-.values__grid p { color: var(--muted); max-width: 22em; }
-
-@media (min-width: 900px) {
-  .values__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .values__grid li {
-    padding: 32px 32px 36px;
-    border-left: 1px solid var(--rule);
-  }
-  .values__grid li:first-child { padding-left: 0; border-left: 0; }
-  .values__grid li:last-child { padding-right: 0; }
+.founder-quote figcaption {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
 }
+
+.founder-quote figcaption::before { content: "— "; }
 
 /* ---------- Inner pages ---------- */
 
