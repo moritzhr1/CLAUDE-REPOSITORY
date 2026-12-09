@@ -1,12 +1,12 @@
 Image credits — Goldschild Private LLC website
 ==============================================
 
-nautilus-800/1280/1920/2400 (.jpg, .webp)
-  Subject:      Cross-section of a nautilus shell (spiral chambers) on a dark background
-  Photographer: Content Pixie (Unsplash profile: https://unsplash.com/@contentpixie)
-  Source page:  https://unsplash.com/photos/2bKHyFH_S7o
-  Original:     https://images.unsplash.com/photo-1700164748020-263700047c4b
-  Published:    16 November 2023 on Unsplash
+star-trails-800/1280/1920/2400 (.jpg, .webp)
+  Subject:      Long exposure of star trails circling the celestial pole above a rock silhouette (no people)
+  Photographer: Michael Hull (Unsplash profile: https://unsplash.com/@michaelhull)
+  Source page:  https://unsplash.com/photos/UdvXJ95Yqt8
+  Original:     https://images.unsplash.com/photo-1427501482951-3da9b725be23
+  Published:    28 March 2015 on Unsplash (camera: Canon EOS Rebel T3i)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).

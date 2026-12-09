@@ -3,15 +3,15 @@
 
 Inputs (in ../source):
   goldschild-shield-original.png   Logo supplied by the client (transparent PNG).
-  nautilus-unsplash-2bKHyFH_S7o.jpg
-                                   Photo by Content Pixie, Unsplash License.
-                                   https://unsplash.com/photos/2bKHyFH_S7o
+  star-trails-unsplash-UdvXJ95Yqt8.jpg
+                                   Photo by Michael Hull, Unsplash License.
+                                   https://unsplash.com/photos/UdvXJ95Yqt8
                                    Downloaded from:
-                                   https://images.unsplash.com/photo-1700164748020-263700047c4b?fm=jpg&q=90&w=3200
+                                   https://images.unsplash.com/photo-1427501482951-3da9b725be23?fm=jpg&q=90&w=3200
 
 Outputs (in ../site):
   assets/img/goldschild-shield.png          header/footer logo (high-DPI)
-  assets/img/nautilus-{w}.jpg|webp         responsive hero image
+  assets/img/star-trails-{w}.jpg|webp      responsive hero image
   assets/icons/*.png, favicon.ico          favicons
 
 Requires Pillow (pip install Pillow). Run: python3 tools/build_assets.py
@@ -70,12 +70,12 @@ def build_icons(logo: Image.Image) -> None:
 
 
 def build_hero() -> None:
-    photo = Image.open(SRC / "nautilus-unsplash-2bKHyFH_S7o.jpg").convert("RGB")
+    photo = Image.open(SRC / "star-trails-unsplash-UdvXJ95Yqt8.jpg").convert("RGB")
     for w in (800, 1280, 1920, 2400):
         h = round(photo.height * w / photo.width)
         im = photo.resize((w, h), Image.LANCZOS)
-        im.save(IMG / f"nautilus-{w}.jpg", quality=80, optimize=True, progressive=True)
-        im.save(IMG / f"nautilus-{w}.webp", quality=78, method=6)
+        im.save(IMG / f"star-trails-{w}.jpg", quality=80, optimize=True, progressive=True)
+        im.save(IMG / f"star-trails-{w}.webp", quality=78, method=6)
         print("hero", w, h)
 
 
