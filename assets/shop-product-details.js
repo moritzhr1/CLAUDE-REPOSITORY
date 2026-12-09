@@ -126,43 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Other product details JavaScript can go here
 
-document.addEventListener("DOMContentLoaded", function () {
-  setTimeout(function () {
-    document.querySelectorAll(".kaching-bundles__bar").forEach(function (bar) {
-      bar.addEventListener("click", function () {
-        // Get pricing values
-        const pricingContainer = bar.querySelector(
-          ".kaching-bundles__bar-pricing"
-        );
-        const priceElement = pricingContainer.querySelector(
-          ".kaching-bundles__bar-price"
-        );
-        const fullPriceElement = pricingContainer.querySelector(
-          ".kaching-bundles__bar-full-price"
-        );
-
-        const price = priceElement ? priceElement.textContent.trim() : null;
-        const fullPrice = fullPriceElement
-          ? fullPriceElement.textContent.trim()
-          : null;
-
-        // Find parent product info block
-        const productInfo = bar.closest(".shop-product-info");
-
-        if (productInfo && price && fullPrice) {
-          const buttonTextContainer = productInfo.querySelector(
-            ".shop-add-to-cart-button .button-text"
-          );
-          if (buttonTextContainer) {
-            setTimeout(function () {
-              buttonTextContainer.innerHTML = `${window.addToCartButtonText || 'In den Warenkorb'} - ${price}` + (fullPrice ? ` <span class="compare-price">${fullPrice}</span>` : '');
-            }, 50);
-          }
-        }
-      });
-    });
-  }, 1000);
-});
+// Button-Text der Kaching-Sets setzt jetzt assets/product-details.js (slBundleButtonSync).
 
 function initProductGallery() {
   const mainImages = document.querySelectorAll(".shop-main-image");

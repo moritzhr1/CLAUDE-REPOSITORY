@@ -664,35 +664,55 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   // --- End Swipe Functionality ---
 });
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".kaching-bundles__bar").forEach(function (bar) {
-    bar.addEventListener("click", function () {
-      // Get pricing values
-      const pricingContainer = bar.querySelector(
-        ".kaching-bundles__bar-pricing"
-      );
-      const priceElement = pricingContainer.querySelector(
-        ".kaching-bundles__bar-price"
-      );
-      const fullPriceElement = pricingContainer.querySelector(
-        ".kaching-bundles__bar-full-price"
-      );
+// SICHERLUFT: Text im Warenkorb-Button immer zum gerade gewählten Kaching-Set ("In den Warenkorb - Preis Streichpreis").
+// Ein einziger Listener für alle Product Sections, unabhängig davon, wann Kaching seine Sets lädt.
+(function () {
+  if (window.slBundleButtonSync) return;
+  window.slBundleButtonSync = true;
 
-      const price = priceElement ? priceElement.textContent.trim() : null;
-      const fullPrice = fullPriceElement
-        ? fullPriceElement.textContent.trim()
-        : null;
-      // Find parent product info block
-      const productInfo = bar.closest(".shop-product-info");
+  function clean(el) {
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+  }
 
-      const buttonTextContainer = productInfo.querySelector(
-        ".shop-add-to-cart-button .button-text"
-      );
-      setTimeout(function () {
-        if (buttonTextContainer) {
-          buttonTextContainer.innerHTML = `${window.addToCartButtonText || 'In den Warenkorb'} - ${price}` + (fullPrice ? ` <span class="compare-price">${fullPrice}</span>` : '');
-        }
-      }, 50);
+  function selectedBar(info) {
+    var bar = info.querySelector(".kaching-bundles__bar--selected");
+    if (bar) return bar;
+    var input = info.querySelector(".kaching-bundles__bar input:checked");
+    return input ? input.closest(".kaching-bundles__bar") : null;
+  }
+
+  function syncButtons() {
+    document.querySelectorAll(".shop-product-info").forEach(function (info) {
+      var bar = selectedBar(info);
+      var button = info.querySelector(".shop-add-to-cart-button .button-text");
+      if (!bar || !button) return;
+
+      var price = clean(bar.querySelector(".kaching-bundles__bar-price"));
+      if (!price) return;
+      var fullPrice = clean(bar.querySelector(".kaching-bundles__bar-full-price"));
+      var label = window.addToCartButtonText || "In den Warenkorb";
+
+      var html = label + " - " + price;
+      if (fullPrice && fullPrice !== price) {
+        html += ' <span class="compare-price">' + fullPrice + "</span>";
+      }
+      if (button.innerHTML !== html) button.innerHTML = html;
     });
+  }
+
+  var timers = [];
+  function scheduleSync() {
+    timers.forEach(clearTimeout);
+    timers = [setTimeout(syncButtons, 60), setTimeout(syncButtons, 350), setTimeout(syncButtons, 900)];
+  }
+
+  ["click", "change"].forEach(function (type) {
+    document.addEventListener(
+      type,
+      function (event) {
+        if (event.target && event.target.closest && event.target.closest(".kaching-bundles")) scheduleSync();
+      },
+      true
+    );
   });
-});
+})();
