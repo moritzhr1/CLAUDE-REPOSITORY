@@ -1,18 +1,17 @@
 Image credits — Goldschild Private LLC website
 ==============================================
 
-architecture-800/1280/1920/2400 (.jpg, .webp)
-  Subject:      Curved white façade panels seen from below (architecture detail, no people)
-  Photographer: Kimon Maritz (Unsplash profile: https://unsplash.com/@kimonmaritz)
-  Source page:  https://unsplash.com/photos/mQiZnKwGXW0
-  Original:     https://images.unsplash.com/photo-1483366774565-c783b9f70e2c
-  Published:    2 January 2017 on Unsplash
+abstract-800/1280/1920/2400 (.jpg, .webp)
+  Subject:      Abstract black-and-white photograph of curved shadows on a white surface (no people)
+  Photographer: Liana S (Unsplash profile: https://unsplash.com/@cherstve_pechivo)
+  Source page:  https://unsplash.com/photos/_B29kuZysWQ
+  Original:     https://images.unsplash.com/photo-1771702503164-f03d08d5c9a9
+  Published:    21 February 2026 on Unsplash (camera: Nikon D600)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
   Use on site:  Editorial illustration on the home page only, captioned
                 "Illustrative photograph" with the photographer credit.
-                It is not presented as premises of Goldschild Private LLC.
   Processing:   Resized and re-encoded (JPEG/WebP); no other edits.
   Checked:      9 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).

@@ -288,7 +288,7 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 50% 50%;
   background: var(--paper-alt);
 }
 

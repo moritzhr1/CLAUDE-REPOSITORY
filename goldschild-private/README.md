@@ -37,10 +37,10 @@ tools/check_site.mjs        automatischer Test (Links, Bilder, Favicon, E-Mail, 
 
 | | |
 |---|---|
-| Datei | `site/assets/img/architecture-{800,1280,1920,2400}.{jpg,webp}` |
-| Motiv | Weiße, geschwungene Fassadenelemente von unten gesehen, keine Personen |
-| Fotograf | Kimon Maritz ([@kimonmaritz](https://unsplash.com/@kimonmaritz)) |
-| Quelle | https://unsplash.com/photos/mQiZnKwGXW0 (veröffentlicht 02.01.2017) |
+| Datei | `site/assets/img/abstract-{800,1280,1920,2400}.{jpg,webp}` |
+| Motiv | Abstrakte Schwarz-Weiß-Aufnahme: geschwungene Schatten auf heller Fläche, keine Personen |
+| Fotograf | Liana S ([@cherstve_pechivo](https://unsplash.com/@cherstve_pechivo)) |
+| Quelle | https://unsplash.com/photos/_B29kuZysWQ (veröffentlicht 21.02.2026, Nikon D600) |
 | Lizenz | [Unsplash License](https://unsplash.com/license): kommerzielle Nutzung erlaubt, keine Genehmigung oder Namensnennung erforderlich |
 | Geprüft | 09.12.2026, Status „Free to use under the Unsplash License“ (kein Unsplash+) |
 | Verwendung | Redaktionelle Illustration. Bildunterschrift auf der Seite: „Illustrative photograph“, mit Fotografen-Nennung; nicht als eigenes Büro bezeichnet |

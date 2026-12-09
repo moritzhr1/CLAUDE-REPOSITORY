@@ -126,7 +126,7 @@ for (const path of PAGES) {
   }
   // Wording guard: the site stays discreet and makes no claims about the business.
   const banned = [/\bEIN\b/, /\bour office\b/i, /e-?commerce/i, /\bstore\b/i, /\bshop\b/i, /germany/i,
-    /austria/i, /home safety/i, /consult/i, /\bclients?\b/i, /\bcustomers?\b/i, /prepar/i, /not yet/i, /launch/i];
+    /austria/i, /home safety/i, /consult/i, /enterprise/i, /little is said/i, /\bclients?\b/i, /\bcustomers?\b/i, /prepar/i, /not yet/i, /launch/i];
   if (!/Not a bank\. No financial or investment services\./.test(info.bodyText)) fail(`${path} is missing the not-a-bank line`);
   for (const bad of banned) if (bad.test(info.bodyText)) fail(`${path} contains ${bad}`);
   await ctx.close();
