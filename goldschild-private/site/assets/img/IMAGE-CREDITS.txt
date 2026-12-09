@@ -1,12 +1,12 @@
 Image credits — Goldschild Private LLC website
 ==============================================
 
-abstract-800/1280/1920/2400 (.jpg, .webp)
-  Subject:      Abstract black-and-white photograph of curved shadows on a white surface (no people)
-  Photographer: Liana S (Unsplash profile: https://unsplash.com/@cherstve_pechivo)
-  Source page:  https://unsplash.com/photos/_B29kuZysWQ
-  Original:     https://images.unsplash.com/photo-1771702503164-f03d08d5c9a9
-  Published:    21 February 2026 on Unsplash (camera: Nikon D600)
+nautilus-800/1280/1920/2400 (.jpg, .webp)
+  Subject:      Cross-section of a nautilus shell (spiral chambers) on a dark background
+  Photographer: Content Pixie (Unsplash profile: https://unsplash.com/@contentpixie)
+  Source page:  https://unsplash.com/photos/2bKHyFH_S7o
+  Original:     https://images.unsplash.com/photo-1700164748020-263700047c4b
+  Published:    16 November 2023 on Unsplash
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).

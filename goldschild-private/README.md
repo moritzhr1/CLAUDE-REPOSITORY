@@ -37,10 +37,10 @@ tools/check_site.mjs        automatischer Test (Links, Bilder, Favicon, E-Mail, 
 
 | | |
 |---|---|
-| Datei | `site/assets/img/abstract-{800,1280,1920,2400}.{jpg,webp}` |
-| Motiv | Abstrakte Schwarz-Weiß-Aufnahme: geschwungene Schatten auf heller Fläche, keine Personen |
-| Fotograf | Liana S ([@cherstve_pechivo](https://unsplash.com/@cherstve_pechivo)) |
-| Quelle | https://unsplash.com/photos/_B29kuZysWQ (veröffentlicht 21.02.2026, Nikon D600) |
+| Datei | `site/assets/img/nautilus-{800,1280,1920,2400}.{jpg,webp}` |
+| Motiv | Querschnitt einer Nautilus-Muschel (Spirale) vor dunklem Hintergrund, keine Personen |
+| Fotograf | Content Pixie ([@contentpixie](https://unsplash.com/@contentpixie)) |
+| Quelle | https://unsplash.com/photos/2bKHyFH_S7o (veröffentlicht 16.11.2023) |
 | Lizenz | [Unsplash License](https://unsplash.com/license): kommerzielle Nutzung erlaubt, keine Genehmigung oder Namensnennung erforderlich |
 | Geprüft | 09.12.2026, Status „Free to use under the Unsplash License“ (kein Unsplash+) |
 | Verwendung | Redaktionelle Illustration. Bildunterschrift auf der Seite: „Illustrative photograph“, mit Fotografen-Nennung; nicht als eigenes Büro bezeichnet |
