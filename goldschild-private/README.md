@@ -9,9 +9,9 @@ Fertig für Cloudflare Pages per Direct Upload: **`goldschild-private.zip`**.
 goldschild-private.zip      ← diese Datei bei Cloudflare hochladen
 site/                       ← Inhalt der ZIP (index.html liegt im Stammverzeichnis)
   index.html                Home
-  company.html              Company
   contact.html              Contact
   404.html                  Fehlerseite (verhindert, dass Cloudflare unbekannte URLs auf die Startseite umleitet)
+  _redirects                leitet die frühere Seite /company dauerhaft auf die Startseite um
   _headers                  Sicherheits-Header für Cloudflare Pages (u. a. Content-Security-Policy)
   robots.txt
   favicon.ico
@@ -37,12 +37,12 @@ tools/check_site.mjs        automatischer Test (Links, Bilder, Favicon, E-Mail, 
 
 | | |
 |---|---|
-| Datei | `site/assets/img/interior-lobby-{800,1280,1920,2400}.{jpg,webp}` |
-| Motiv | Leere, helle Lobby eines modernen Bürogebäudes: weiße Wände und Säulen, grau gerahmte Fensterfront, keine Personen |
-| Fotograf | Declan Sun ([@declansun](https://unsplash.com/@declansun)) |
-| Quelle | https://unsplash.com/photos/0-ypHJxt1-w (veröffentlicht 21.02.2026, Sony ILCE-7RM5) |
+| Datei | `site/assets/img/architecture-{800,1280,1920,2400}.{jpg,webp}` |
+| Motiv | Weiße, geschwungene Fassadenelemente von unten gesehen, keine Personen |
+| Fotograf | Kimon Maritz ([@kimonmaritz](https://unsplash.com/@kimonmaritz)) |
+| Quelle | https://unsplash.com/photos/mQiZnKwGXW0 (veröffentlicht 02.01.2017) |
 | Lizenz | [Unsplash License](https://unsplash.com/license): kommerzielle Nutzung erlaubt, keine Genehmigung oder Namensnennung erforderlich |
-| Geprüft | 12.11.2026, Status „Free to use under the Unsplash License“ (kein Unsplash+) |
+| Geprüft | 09.12.2026, Status „Free to use under the Unsplash License“ (kein Unsplash+) |
 | Verwendung | Redaktionelle Illustration. Bildunterschrift auf der Seite: „Illustrative photograph“, mit Fotografen-Nennung; nicht als eigenes Büro bezeichnet |
 
 Die gleichen Angaben stehen in `site/assets/img/IMAGE-CREDITS.txt` und werden mit hochgeladen.
@@ -50,7 +50,7 @@ Die gleichen Angaben stehen in `site/assets/img/IMAGE-CREDITS.txt` und werden mi
 ## Tests (durchgeführt)
 
 `node tools/check_site.mjs` startet einen lokalen Server, der sich wie Cloudflare Pages verhält
-(`_headers`/CSP aktiv, `/company` → `company.html`, 404-Seite), und prüft mit Chromium:
+(`_headers`/CSP aktiv, `/contact` → `contact.html`, 404-Seite), und prüft mit Chromium:
 
 - alle internen Links, Stylesheet, Favicons (`favicon.ico`, PNG, Apple-Touch-Icon), alle Bilder geladen
 - E-Mail-Link: `mailto:contact@goldschildprivate.com`, ausgeschrieben sichtbar
@@ -80,7 +80,7 @@ Spätere Änderungen: im Projekt **goldschild-private** → **Create a new deplo
 → Umgebung **Production** wählen.
 
 Hinweise:
-- Cloudflare zeigt Seiten ohne `.html` an (`/company`, `/contact`); Links auf `company.html` werden automatisch weitergeleitet.
+- Cloudflare zeigt Seiten ohne `.html` an (`/contact`); Links auf `contact.html` werden automatisch weitergeleitet.
 - Ein Direct-Upload-Projekt lässt sich später nicht auf Git-Anbindung umstellen (dafür wäre ein neues Projekt nötig).
 - Die E-Mail-Adressen sind mit `<!--email_off-->` markiert, damit Cloudflares E-Mail-Verschleierung
   den mailto-Link auch auf einer eigenen Domain nicht durch ein Skript ersetzt.

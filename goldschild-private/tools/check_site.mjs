@@ -65,7 +65,7 @@ const ok = (msg) => console.log('  ok   ' + msg);
 const browser = await chromium.launch();
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 
-const PAGES = ['/index.html', '/company.html', '/contact.html'];
+const PAGES = ['/index.html', '/contact.html'];
 const titles = new Set(), descriptions = new Set();
 const internalTargets = new Set();
 
@@ -124,11 +124,10 @@ for (const path of PAGES) {
   for (const word of ['GOLDSCHILD', 'PRIVATE']) {
     if (!info.bodyText.includes(word)) fail(`${path} wordmark text ${word} missing`);
   }
-  // Wording guard: no tax ID, no shop calls-to-action, no office claims, no pre-launch wording.
-  // (The company page mentions banking/investment only to say it offers neither.)
-  const banned = [/\bEIN\b/, /\bour office\b/i, /\bshop now\b/i, /\bbuy now\b/i, /\badd to cart\b/i,
-    /prepar/i, /not yet/i, /\bwill be\b/i, /\blaunch/i];
-  if (path !== '/company.html') banned.push(/\bbank\b/i, /\bwealth\b/i, /\binvest/i);
+  // Wording guard: the site stays discreet and makes no claims about the business.
+  const banned = [/\bEIN\b/, /\bour office\b/i, /e-?commerce/i, /\bstore\b/i, /\bshop\b/i, /germany/i,
+    /austria/i, /home safety/i, /consult/i, /\bclients?\b/i, /\bcustomers?\b/i, /prepar/i, /not yet/i, /launch/i];
+  if (!/Not a bank\. No financial or investment services\./.test(info.bodyText)) fail(`${path} is missing the not-a-bank line`);
   for (const bad of banned) if (bad.test(info.bodyText)) fail(`${path} contains ${bad}`);
   await ctx.close();
 }
@@ -140,7 +139,7 @@ for (const p of [...internalTargets].sort()) {
   const type = r.headers.get('content-type');
   r.status === 200 ? ok(`${p} -> 200 ${type}`) : fail(`${p} -> ${r.status}`);
 }
-for (const p of ['/favicon.ico', '/', '/company', '/contact']) {
+for (const p of ['/favicon.ico', '/', '/contact']) {
   const r = await fetch(BASE + p);
   r.status === 200 ? ok(`${p} -> 200 ${r.headers.get('content-type')}`) : fail(`${p} -> ${r.status}`);
 }
