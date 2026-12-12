@@ -1,12 +1,12 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-city-fog-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      High-rise towers rising out of dense fog at dusk (no identifiable people)
-  Photographer: Caroline Ross (Unsplash profile: https://unsplash.com/@caroline_ross)
-  Source page:  https://unsplash.com/photos/16M_QXEDjio
-  Original:     https://images.unsplash.com/photo-1712111858775-eae10c87261f
-  Published:    3 April 2024 on Unsplash (camera: Canon EOS 5D Mark IV)
+towers-night-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Black-and-white night photograph looking up at three high-rise towers (no people)
+  Photographer: Tsuyoshi Kozu (Unsplash profile: https://unsplash.com/@tsuyoshikozu)
+  Source page:  https://unsplash.com/photos/vqLhyJ2ekrg
+  Original:     https://images.unsplash.com/photo-1734432629028-e721521572ac
+  Published:    17 December 2024 on Unsplash
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
