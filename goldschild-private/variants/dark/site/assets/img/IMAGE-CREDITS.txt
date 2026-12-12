@@ -1,0 +1,21 @@
+Image credits — Goldschild Private LLC website (dark variant)
+=============================================================
+
+city-fog-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      High-rise towers rising out of dense fog at dusk (no identifiable people)
+  Photographer: Caroline Ross (Unsplash profile: https://unsplash.com/@caroline_ross)
+  Source page:  https://unsplash.com/photos/16M_QXEDjio
+  Original:     https://images.unsplash.com/photo-1712111858775-eae10c87261f
+  Published:    3 April 2024 on Unsplash (camera: Canon EOS 5D Mark IV)
+  Licence:      Unsplash License — https://unsplash.com/license
+                Free to use for commercial and non-commercial purposes;
+                no permission or attribution required (credit is given anyway).
+  Use on site:  Editorial illustration on the home page only, captioned
+                "Illustrative photograph" with the photographer credit.
+  Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient is laid
+                over it in CSS, the file itself is not edited.
+  Checked:      12 December 2026 — listed as "Free to use under the Unsplash
+                License" (not Unsplash+).
+
+goldschild-shield-brass.png, favicon.ico, assets/icons/*
+  Logo supplied by Goldschild Private LLC, rendered as a brass monochrome.

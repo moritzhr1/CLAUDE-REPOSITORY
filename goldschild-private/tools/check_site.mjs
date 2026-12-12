@@ -159,7 +159,8 @@ for (const p of ['/favicon.ico', '/', '/contact']) {
   await page.goto(BASE + '/deep/missing/page');
   const imgs = await page.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
   const styled = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  imgs && styled === 'rgb(255, 255, 255)' && !errors.length ? ok('nested 404 page loads CSS and images') : fail(`nested 404: imgs=${imgs} bg=${styled} ${errors.join('|')}`);
+  const home = await (async () => { const p2 = await ctx.newPage(); await p2.goto(BASE + '/'); const bg = await p2.evaluate(() => getComputedStyle(document.body).backgroundColor); await p2.close(); return bg; })();
+  imgs && styled === home && !errors.length ? ok('nested 404 page loads CSS and images') : fail(`nested 404: imgs=${imgs} bg=${styled} ${errors.join('|')}`);
   await ctx.close();
 }
 

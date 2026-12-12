@@ -90,3 +90,11 @@ Hinweise:
 ```bash
 cd site && rm -f ../goldschild-private.zip && zip -r -X ../goldschild-private.zip . -x '.*' -x '*/.*'
 ```
+
+## Dunkle Variante (nicht online)
+
+Ein Designentwurf in Schwarz, Elfenbein und Messing liegt separat unter `variants/dark/`:
+`variants/dark/site/` (Quelle) und `variants/dark/goldschild-private-dark.zip` (zum Hochladen).
+Titelbild: Caroline Ross, Unsplash License (https://unsplash.com/photos/16M_QXEDjio).
+Bilder und Messing-Logo erzeugt `tools/build_dark_variant.py`; testen mit
+`SITE_DIR=$PWD/variants/dark/site node tools/check_site.mjs`.
