@@ -95,6 +95,6 @@ cd site && rm -f ../goldschild-private.zip && zip -r -X ../goldschild-private.zi
 
 Ein Designentwurf in Schwarz, Elfenbein und Messing liegt separat unter `variants/dark/`:
 `variants/dark/site/` (Quelle) und `variants/dark/goldschild-private-dark.zip` (zum Hochladen).
-Titelbild: The Metropolitan Museum of Art (Eichenvertäfelung, Great Yarmouth, um 1600), Unsplash License (https://unsplash.com/photos/51s7UEkXga0).
+Titelbild: E Vos (Betonkammer mit Lichtspalt), Unsplash License (https://unsplash.com/photos/ela0A8rSxbw).
 Bilder und Messing-Logo erzeugt `tools/build_dark_variant.py`; testen mit
 `SITE_DIR=$PWD/variants/dark/site node tools/check_site.mjs`.

@@ -610,13 +610,13 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 
 .hero__media img {
   object-fit: cover;
-  object-position: 50% 55%;
-  filter: saturate(0.85) contrast(1.08) brightness(0.92);
+  object-position: 50% 88%;
+  filter: contrast(1.08) brightness(0.82);
 }
 
 @media (max-width: 639px) {
-  /* keep the fireplace and the carved arms centred in the portrait crop */
-  .hero__media img { object-position: 57% 50%; }
+  /* keep the slit of light centred in the portrait crop */
+  .hero__media img { object-position: 50% 50%; }
 }
 
 .hero__shade {

@@ -1,18 +1,16 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-panelling-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Carved oak panelling with a stone fireplace and a carved
-                coat of arms (no people). The photographed object is
-                "Paneling from a house on the Hall Quay, Great Yarmouth,
-                Norfolk", British, ca. 1600, The Metropolitan Museum of Art,
-                object number 65.182.1.
-  Photographer: The Metropolitan Museum of Art (Unsplash profile:
-                https://unsplash.com/@metropolitanmuseum)
-  Source page:  https://unsplash.com/photos/51s7UEkXga0
-  Original:     https://images.unsplash.com/photo-1785441513440-4426d4860ea1
-                (3982 x 2532 px)
-  Published:    30 July 2026 on Unsplash
+chamber-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Bare concrete chamber with a narrow slit of daylight through
+                the ceiling and far wall, black and white (no people).
+                Interior of the Tulach a' tSolais monument, County Wexford,
+                Ireland (a publicly accessible monument).
+  Photographer: E Vos (Unsplash profile: https://unsplash.com/@ecvirl)
+  Source page:  https://unsplash.com/photos/ela0A8rSxbw
+  Original:     https://images.unsplash.com/photo-1766322088147-2dae20085266
+                (4242 x 3181 px)
+  Published:    21 December 2025 on Unsplash (camera: Olympus E-M10)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
@@ -20,8 +18,7 @@ panelling-800/1280/1920/2560 (.jpg, .webp)
                 "Illustrative photograph" with the credit. Not presented as
                 premises of the company.
   Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient and a
-                slight colour adjustment are applied in CSS, the file is not
-                edited.
+                slight darkening are applied in CSS, the file is not edited.
   Checked:      12 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).
 
