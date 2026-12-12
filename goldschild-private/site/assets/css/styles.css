@@ -290,7 +290,7 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 45%;
   background: var(--paper-alt);
 }
 
@@ -316,7 +316,10 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 .photo figcaption a { color: var(--muted); }
 .photo figcaption a:hover { color: var(--fir); }
 
+.photo-wrap { padding-bottom: clamp(72px, 10vw, 128px); }
+
 /* ---------- Home: founder quote ---------- */
+/* (currently not used on the page; kept for a later quotation) */
 
 .section-label {
   margin: 0 0 1.75rem;

@@ -1,17 +1,18 @@
 Image credits — Goldschild Private LLC website
 ==============================================
 
-star-trails-800/1280/1920/2400 (.jpg, .webp)
-  Subject:      Long exposure of star trails circling the celestial pole above a rock silhouette (no people)
-  Photographer: Michael Hull (Unsplash profile: https://unsplash.com/@michaelhull)
-  Source page:  https://unsplash.com/photos/UdvXJ95Yqt8
-  Original:     https://images.unsplash.com/photo-1427501482951-3da9b725be23
-  Published:    28 March 2015 on Unsplash (camera: Canon EOS Rebel T3i)
+architecture-800/1280/1920/2400 (.jpg, .webp)
+  Subject:      Curved white façade panels seen from below (architecture detail, no people)
+  Photographer: Kimon Maritz (Unsplash profile: https://unsplash.com/@kimonmaritz)
+  Source page:  https://unsplash.com/photos/mQiZnKwGXW0
+  Original:     https://images.unsplash.com/photo-1483366774565-c783b9f70e2c
+  Published:    2 January 2017 on Unsplash
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
   Use on site:  Editorial illustration on the home page only, captioned
                 "Illustrative photograph" with the photographer credit.
+                It is not presented as premises of Goldschild Private LLC.
   Processing:   Resized and re-encoded (JPEG/WebP); no other edits.
   Checked:      9 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).

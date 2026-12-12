@@ -37,10 +37,10 @@ tools/check_site.mjs        automatischer Test (Links, Bilder, Favicon, E-Mail, 
 
 | | |
 |---|---|
-| Datei | `site/assets/img/star-trails-{800,1280,1920,2400}.{jpg,webp}` |
-| Motiv | Langzeitbelichtung: Sternspuren in konzentrischen Kreisen um den Himmelspol, Felssilhouette, keine Personen |
-| Fotograf | Michael Hull ([@michaelhull](https://unsplash.com/@michaelhull)) |
-| Quelle | https://unsplash.com/photos/UdvXJ95Yqt8 (veröffentlicht 28.03.2015, Canon EOS Rebel T3i) |
+| Datei | `site/assets/img/architecture-{800,1280,1920,2400}.{jpg,webp}` |
+| Motiv | Weiße, geschwungene Fassadenelemente von unten gesehen, keine Personen |
+| Fotograf | Kimon Maritz ([@kimonmaritz](https://unsplash.com/@kimonmaritz)) |
+| Quelle | https://unsplash.com/photos/mQiZnKwGXW0 (veröffentlicht 02.01.2017) |
 | Lizenz | [Unsplash License](https://unsplash.com/license): kommerzielle Nutzung erlaubt, keine Genehmigung oder Namensnennung erforderlich |
 | Geprüft | 09.12.2026, Status „Free to use under the Unsplash License“ (kein Unsplash+) |
 | Verwendung | Redaktionelle Illustration. Bildunterschrift auf der Seite: „Illustrative photograph“, mit Fotografen-Nennung; nicht als eigenes Büro bezeichnet |
