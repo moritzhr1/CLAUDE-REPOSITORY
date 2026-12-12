@@ -17,5 +17,5 @@ city-fog-800/1280/1920/2560 (.jpg, .webp)
   Checked:      12 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).
 
-goldschild-shield-brass.png, favicon.ico, assets/icons/*
-  Logo supplied by Goldschild Private LLC, rendered as a brass monochrome.
+goldschild-shield.png, favicon.ico, assets/icons/*
+  Logo supplied by Goldschild Private LLC. Resized only.
