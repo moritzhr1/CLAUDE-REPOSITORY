@@ -1,12 +1,12 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-manhattan-night-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Manhattan at night seen from above (Top of the Rock), lit skyscrapers, no people
-  Photographer: Joshua Newton (Unsplash profile: https://unsplash.com/@joshuanewton)
-  Source page:  https://unsplash.com/photos/IRXYNAMlUtw
-  Original:     https://images.unsplash.com/photo-1499463217683-ee3c9ce038f1
-  Published:    7 July 2017 on Unsplash (camera: Sony ILCE-7RM2)
+lounge-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Dim room with two worn leather armchairs and a marble table (no people)
+  Photographer: Sung Jin Cho (Unsplash profile: https://unsplash.com/@mbuff)
+  Source page:  https://unsplash.com/photos/HQzcq0oGbMA
+  Original:     https://images.unsplash.com/photo-1796478968253-da8d4151a0ab
+  Published:    5 December 2026 on Unsplash (camera: Leica Q3 43)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).

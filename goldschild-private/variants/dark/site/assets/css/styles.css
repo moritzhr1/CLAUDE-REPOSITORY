@@ -610,13 +610,13 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 
 .hero__media img {
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 50% 62%;
   filter: saturate(0.6) contrast(1.06);
 }
 
 @media (max-width: 639px) {
-  /* keep the Empire State Building in the narrow portrait crop */
-  .hero__media img { object-position: 84% 50%; }
+  /* keep the armchair and table in the narrow portrait crop */
+  .hero__media img { object-position: 58% 50%; }
 }
 
 .hero__shade {
