@@ -3,12 +3,12 @@
 
 Inputs (in ../source):
   goldschild-shield-original.png   client logo, in its original colours
-  overlook-unsplash-ZIYNQjWG8l4.jpg
-                                   Photo by Georgi Kalaydzhiev, Unsplash License.
-                                   https://unsplash.com/photos/ZIYNQjWG8l4
+  manhattan-night-unsplash-IRXYNAMlUtw.jpg
+                                   Photo by Joshua Newton, Unsplash License.
+                                   https://unsplash.com/photos/IRXYNAMlUtw
 Outputs (in ../variants/dark/site):
   assets/img/goldschild-shield.png, favicon.ico, assets/icons/*
-  assets/img/overlook-{w}.jpg|webp
+  assets/img/manhattan-night-{w}.jpg|webp
 Run: python3 tools/build_dark_variant.py
 """
 from pathlib import Path
@@ -39,12 +39,12 @@ def main() -> None:
     ba.square(shield, 192, 0.06).save(ICONS / "icon-192.png", optimize=True)
     ba.square(shield, 180, 0.12, BG).convert("RGB").save(ICONS / "apple-touch-icon.png", optimize=True)
 
-    photo = Image.open(SRC / "overlook-unsplash-ZIYNQjWG8l4.jpg").convert("RGB")
+    photo = Image.open(SRC / "manhattan-night-unsplash-IRXYNAMlUtw.jpg").convert("RGB")
     for wd in (800, 1280, 1920, 2560):
         ht = round(photo.height * wd / photo.width)
         im = photo.resize((wd, ht), Image.LANCZOS)
-        im.save(IMG / f"overlook-{wd}.jpg", quality=80, optimize=True, progressive=True)
-        im.save(IMG / f"overlook-{wd}.webp", quality=78, method=6)
+        im.save(IMG / f"manhattan-night-{wd}.jpg", quality=80, optimize=True, progressive=True)
+        im.save(IMG / f"manhattan-night-{wd}.webp", quality=78, method=6)
         print("hero", wd, ht)
 
 

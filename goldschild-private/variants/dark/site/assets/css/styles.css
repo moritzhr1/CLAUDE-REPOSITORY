@@ -610,8 +610,13 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 
 .hero__media img {
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 55%;
   filter: saturate(0.6) contrast(1.06);
+}
+
+@media (max-width: 639px) {
+  /* keep the Empire State Building in the narrow portrait crop */
+  .hero__media img { object-position: 84% 50%; }
 }
 
 .hero__shade {
@@ -637,10 +642,10 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2.75rem, 1.1rem + 6.4vw, 7rem);
-  line-height: 1;
-  letter-spacing: 0.08em;
-  margin-right: -0.08em;
+  font-size: clamp(1.5rem, 0.9rem + 2.4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
   text-transform: uppercase;
   color: var(--ink);
   text-wrap: balance;

@@ -1,19 +1,17 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-overlook-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Anonymous silhouette, seen from behind, at a high window above a city at night
-  Photographer: Georgi Kalaydzhiev (Unsplash profile: https://unsplash.com/@jorok)
-  Source page:  https://unsplash.com/photos/ZIYNQjWG8l4
-  Original:     https://images.unsplash.com/photo-1743409349492-a5f3e3aa4ae0
-  Published:    31 March 2025 on Unsplash (Tokyo; camera: Sony ILCE-7RM3)
+manhattan-night-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Manhattan at night seen from above (Top of the Rock), lit skyscrapers, no people
+  Photographer: Joshua Newton (Unsplash profile: https://unsplash.com/@joshuanewton)
+  Source page:  https://unsplash.com/photos/IRXYNAMlUtw
+  Original:     https://images.unsplash.com/photo-1499463217683-ee3c9ce038f1
+  Published:    7 July 2017 on Unsplash (camera: Sony ILCE-7RM2)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
   Use on site:  Editorial illustration on the home page only, captioned
                 "Illustrative photograph" with the photographer credit.
-                The person is not identifiable and is not presented as
-                anyone connected with the company.
   Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient and a
                 slight desaturation are applied in CSS, the file is not edited.
   Checked:      12 December 2026 — listed as "Free to use under the Unsplash
