@@ -3,12 +3,12 @@
 
 Inputs (in ../source):
   goldschild-shield-original.png   client logo, in its original colours
-  chamber-unsplash-ela0A8rSxbw.jpg
-                                   Photo by E Vos, Unsplash License.
-                                   https://unsplash.com/photos/ela0A8rSxbw
+  towers-unsplash-uL-vdDetVBY.jpg
+                                   Photo by Shunya Koide, Unsplash License.
+                                   https://unsplash.com/photos/uL-vdDetVBY
 Outputs (in ../variants/dark/site):
   assets/img/goldschild-shield.png, favicon.ico, assets/icons/*
-  assets/img/chamber-{w}.jpg|webp
+  assets/img/towers-{w}.jpg|webp
 Run: python3 tools/build_dark_variant.py
 """
 from pathlib import Path
@@ -39,12 +39,12 @@ def main() -> None:
     ba.square(shield, 192, 0.06).save(ICONS / "icon-192.png", optimize=True)
     ba.square(shield, 180, 0.12, BG).convert("RGB").save(ICONS / "apple-touch-icon.png", optimize=True)
 
-    photo = Image.open(SRC / "chamber-unsplash-ela0A8rSxbw.jpg").convert("RGB")
+    photo = Image.open(SRC / "towers-unsplash-uL-vdDetVBY.jpg").convert("RGB")
     for wd in (800, 1280, 1920, 2560):
         ht = round(photo.height * wd / photo.width)
         im = photo.resize((wd, ht), Image.LANCZOS)
-        im.save(IMG / f"chamber-{wd}.jpg", quality=80, optimize=True, progressive=True)
-        im.save(IMG / f"chamber-{wd}.webp", quality=78, method=6)
+        im.save(IMG / f"towers-{wd}.jpg", quality=80, optimize=True, progressive=True)
+        im.save(IMG / f"towers-{wd}.webp", quality=78, method=6)
         print("hero", wd, ht)
 
 

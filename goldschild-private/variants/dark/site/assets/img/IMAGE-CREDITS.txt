@@ -1,16 +1,15 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-chamber-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Bare concrete chamber with a narrow slit of daylight through
-                the ceiling and far wall, black and white (no people).
-                Interior of the Tulach a' tSolais monument, County Wexford,
-                Ireland (a publicly accessible monument).
-  Photographer: E Vos (Unsplash profile: https://unsplash.com/@ecvirl)
-  Source page:  https://unsplash.com/photos/ela0A8rSxbw
-  Original:     https://images.unsplash.com/photo-1766322088147-2dae20085266
-                (4242 x 3181 px)
-  Published:    21 December 2025 on Unsplash (camera: Olympus E-M10)
+towers-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Low-angle view up between two dark glass-and-steel office
+                towers towards a pale sky, black and white (no people).
+  Photographer: Shunya Koide (Unsplash profile: https://unsplash.com/@shunyakoide)
+  Source page:  https://unsplash.com/photos/uL-vdDetVBY
+  Original:     https://images.unsplash.com/photo-1579441982815-be67da231afb
+                (5157 x 3438 px)
+  Location:     Tokyo, Japan
+  Published:    19 January 2020 on Unsplash (camera: Canon EOS 80D)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
