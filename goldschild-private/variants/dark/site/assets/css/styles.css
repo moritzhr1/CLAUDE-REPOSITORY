@@ -610,8 +610,8 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 
 .hero__media img {
   object-fit: cover;
-  object-position: 50% 40%;
-  filter: saturate(0.5) contrast(1.06);
+  object-position: 50% 30%;
+  filter: saturate(0.6) contrast(1.06);
 }
 
 .hero__shade {

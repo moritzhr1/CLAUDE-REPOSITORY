@@ -95,6 +95,6 @@ cd site && rm -f ../goldschild-private.zip && zip -r -X ../goldschild-private.zi
 
 Ein Designentwurf in Schwarz, Elfenbein und Messing liegt separat unter `variants/dark/`:
 `variants/dark/site/` (Quelle) und `variants/dark/goldschild-private-dark.zip` (zum Hochladen).
-Titelbild: Tsuyoshi Kozu, Unsplash License (https://unsplash.com/photos/vqLhyJ2ekrg).
+Titelbild: Georgi Kalaydzhiev, Unsplash License (https://unsplash.com/photos/ZIYNQjWG8l4).
 Bilder und Messing-Logo erzeugt `tools/build_dark_variant.py`; testen mit
 `SITE_DIR=$PWD/variants/dark/site node tools/check_site.mjs`.

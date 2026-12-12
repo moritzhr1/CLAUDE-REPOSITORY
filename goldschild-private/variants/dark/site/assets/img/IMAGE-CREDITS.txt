@@ -1,19 +1,21 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-towers-night-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Black-and-white night photograph looking up at three high-rise towers (no people)
-  Photographer: Tsuyoshi Kozu (Unsplash profile: https://unsplash.com/@tsuyoshikozu)
-  Source page:  https://unsplash.com/photos/vqLhyJ2ekrg
-  Original:     https://images.unsplash.com/photo-1734432629028-e721521572ac
-  Published:    17 December 2024 on Unsplash
+overlook-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Anonymous silhouette, seen from behind, at a high window above a city at night
+  Photographer: Georgi Kalaydzhiev (Unsplash profile: https://unsplash.com/@jorok)
+  Source page:  https://unsplash.com/photos/ZIYNQjWG8l4
+  Original:     https://images.unsplash.com/photo-1743409349492-a5f3e3aa4ae0
+  Published:    31 March 2025 on Unsplash (Tokyo; camera: Sony ILCE-7RM3)
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
   Use on site:  Editorial illustration on the home page only, captioned
                 "Illustrative photograph" with the photographer credit.
-  Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient is laid
-                over it in CSS, the file itself is not edited.
+                The person is not identifiable and is not presented as
+                anyone connected with the company.
+  Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient and a
+                slight desaturation are applied in CSS, the file is not edited.
   Checked:      12 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).
 
