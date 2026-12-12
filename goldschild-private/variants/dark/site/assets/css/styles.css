@@ -610,13 +610,13 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 
 .hero__media img {
   object-fit: cover;
-  object-position: 50% 62%;
-  filter: saturate(0.6) contrast(1.06);
+  object-position: 50% 55%;
+  filter: saturate(0.85) contrast(1.08) brightness(0.92);
 }
 
 @media (max-width: 639px) {
-  /* keep the armchair and table in the narrow portrait crop */
-  .hero__media img { object-position: 58% 50%; }
+  /* keep the fireplace and the carved arms centred in the portrait crop */
+  .hero__media img { object-position: 57% 50%; }
 }
 
 .hero__shade {
@@ -624,9 +624,9 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
   inset: 0;
   background:
     linear-gradient(to bottom,
-      rgba(11, 11, 12, 0.72) 0%,
-      rgba(11, 11, 12, 0.30) 38%,
-      rgba(11, 11, 12, 0.55) 68%,
+      rgba(11, 11, 12, 0.70) 0%,
+      rgba(11, 11, 12, 0.18) 34%,
+      rgba(11, 11, 12, 0.45) 70%,
       var(--paper) 100%);
 }
 
@@ -661,6 +661,23 @@ a:hover { color: var(--fir-deep); text-decoration-color: currentColor; }
 }
 
 .hero__credit a { color: inherit; }
+
+@media (max-width: 639px) {
+  .hero__credit {
+    left: var(--gutter);
+    text-align: center;
+    font-size: 0.6875rem;
+  }
+  /* darker lower third so the floor edge of the photograph stays behind the title */
+  .hero__shade {
+    background:
+      linear-gradient(to bottom,
+        rgba(11, 11, 12, 0.70) 0%,
+        rgba(11, 11, 12, 0.18) 30%,
+        rgba(11, 11, 12, 0.60) 62%,
+        var(--paper) 96%);
+  }
+}
 
 /* ---------- Statement under the hero ---------- */
 

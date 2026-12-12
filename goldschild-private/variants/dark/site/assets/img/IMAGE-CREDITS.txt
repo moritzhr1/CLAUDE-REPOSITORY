@@ -1,19 +1,27 @@
 Image credits — Goldschild Private LLC website (dark variant)
 =============================================================
 
-lounge-800/1280/1920/2560 (.jpg, .webp)
-  Subject:      Dim room with two worn leather armchairs and a marble table (no people)
-  Photographer: Sung Jin Cho (Unsplash profile: https://unsplash.com/@mbuff)
-  Source page:  https://unsplash.com/photos/HQzcq0oGbMA
-  Original:     https://images.unsplash.com/photo-1796478968253-da8d4151a0ab
-  Published:    5 December 2026 on Unsplash (camera: Leica Q3 43)
+panelling-800/1280/1920/2560 (.jpg, .webp)
+  Subject:      Carved oak panelling with a stone fireplace and a carved
+                coat of arms (no people). The photographed object is
+                "Paneling from a house on the Hall Quay, Great Yarmouth,
+                Norfolk", British, ca. 1600, The Metropolitan Museum of Art,
+                object number 65.182.1.
+  Photographer: The Metropolitan Museum of Art (Unsplash profile:
+                https://unsplash.com/@metropolitanmuseum)
+  Source page:  https://unsplash.com/photos/51s7UEkXga0
+  Original:     https://images.unsplash.com/photo-1785441513440-4426d4860ea1
+                (3982 x 2532 px)
+  Published:    30 July 2026 on Unsplash
   Licence:      Unsplash License — https://unsplash.com/license
                 Free to use for commercial and non-commercial purposes;
                 no permission or attribution required (credit is given anyway).
   Use on site:  Editorial illustration on the home page only, captioned
-                "Illustrative photograph" with the photographer credit.
+                "Illustrative photograph" with the credit. Not presented as
+                premises of the company.
   Processing:   Resized and re-encoded (JPEG/WebP); a dark gradient and a
-                slight desaturation are applied in CSS, the file is not edited.
+                slight colour adjustment are applied in CSS, the file is not
+                edited.
   Checked:      12 December 2026 — listed as "Free to use under the Unsplash
                 License" (not Unsplash+).
 
