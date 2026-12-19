@@ -822,7 +822,101 @@
         "max_width": 1200
       }
     },
+    "sl_vergleich": {
+      "type": "sl-vergleich",
+      "blocks": {
+        "punkt_1": {
+          "type": "punkt",
+          "settings": {
+            "side": "links",
+            "title": "Oft keine direkte Live-Anzeige",
+            "text": "Meist nur eine Statusleuchte oder ein Alarmton."
+          }
+        },
+        "punkt_2": {
+          "type": "punkt",
+          "settings": {
+            "side": "links",
+            "title": "Warnt erst bei kritischer Situation"
+          }
+        },
+        "punkt_3": {
+          "type": "punkt",
+          "settings": {
+            "side": "links",
+            "title": "Misst meist nur CO",
+            "text": "Typischerweise nur CO-Überwachung."
+          }
+        },
+        "punkt_4": {
+          "type": "punkt",
+          "settings": {
+            "side": "links",
+            "title": "Teilweise aufwendige Installation",
+            "text": "Oft mit Montage, Batteriewechsel oder komplexer Einrichtung."
+          }
+        },
+        "punkt_5": {
+          "type": "punkt",
+          "settings": {
+            "side": "rechts",
+            "title": "Mehrere Werte direkt sichtbar",
+            "text": "Alle relevanten Werte auf einen Blick direkt am Gerät ablesen."
+          }
+        },
+        "punkt_6": {
+          "type": "punkt",
+          "settings": {
+            "side": "rechts",
+            "title": "4 Werte in einem Gerät",
+            "text": "CO, brennbare Gase (z. B. Erdgas und Propan), Temperatur und Luftfeuchtigkeit."
+          }
+        },
+        "punkt_7": {
+          "type": "punkt",
+          "settings": {
+            "side": "rechts",
+            "title": "Frühzeitig erkennen statt abwarten",
+            "text": "Auffällige Werte werden direkt sichtbar – noch bevor ein Alarm nötig ist."
+          }
+        },
+        "punkt_8": {
+          "type": "punkt",
+          "settings": {
+            "side": "rechts",
+            "title": "Einfach einstecken und sicher fühlen",
+            "text": "Sofort einsatzbereit – ganz ohne komplizierte Einrichtung."
+          }
+        }
+      },
+      "block_order": [
+        "punkt_1",
+        "punkt_2",
+        "punkt_3",
+        "punkt_4",
+        "punkt_5",
+        "punkt_6",
+        "punkt_7",
+        "punkt_8"
+      ],
+      "settings": {
+        "heading": "Nicht jeder Melder",
+        "accent": "überwacht dasselbe.",
+        "subheading": "Ein einfacher Melder und SICHERLUFT lösen nicht dieselbe Aufgabe.",
+        "left_label": "Standard",
+        "left_title": "Einfacher CO-Melder",
+        "left_image": "shopify://shop_images/sicherluft-vergleich-standard-melder.jpg",
+        "left_footer": "Sie merken oft erst spät, dass etwas nicht stimmt.",
+        "right_label": "4-in-1",
+        "right_title": "SICHERLUFT",
+        "right_image": "shopify://shop_images/sicherluft-vergleich-geraet.png",
+        "right_footer": "Sie sehen früher, was Ihre Luft wirklich enthält.",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
     "content_tabs_MBQayc": {
+      "disabled": true,
       "type": "content-tabs",
       "blocks": {
         "tab_3rVgQb": {
@@ -894,6 +988,7 @@
       }
     },
     "steps_CGw4ar": {
+      "custom_css": [".results-steps-section{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}", ".results-steps-section .step-card{border:0!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(8,43,74,.1),0 1px 3px rgba(8,43,74,.06)!important}", ".step-image-container{--image-bg-color:#fff!important}", ".results-steps-section .number-icon{border:0!important;background:#082b4a!important;color:#fff!important}"],
       "type": "steps",
       "blocks": {
         "step_gxjCCX": {
@@ -1826,6 +1921,7 @@
     "image_with_text_89kTB8",
     "co_ppm_explainer_jTaDVy",
     "content_tabs_MBQayc",
+    "sl_vergleich",
     "steps_CGw4ar",
     "benefits_carousel_h48fg6",
     "17898867041cf22374",
