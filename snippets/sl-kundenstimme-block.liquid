@@ -1,0 +1,36 @@
+{%- assign sl_kunde = images['sicherluft-kundenstimme.jpg'] -%}
+<div class="sl-voice">
+  {%- if sl_kunde != blank -%}
+    {{
+      sl_kunde
+      | image_url: width: 240
+      | image_tag:
+        widths: '120, 180, 240',
+        sizes: '(min-width: 750px) 92px, 60px',
+        alt: sl_kunde.alt,
+        loading: 'lazy',
+        class: 'sl-voice__img'
+    }}
+  {%- endif -%}
+  <blockquote class="sl-voice__text">„Meine Frau und ich sind über Facebook auf Sicherluft gestoßen und haben dadurch erst ein richtiges Bewusstsein für diese unsichtbaren Gefahren entwickelt. Inzwischen haben wir einen 4-in-1-Melder für unseren Wohnwagen und zwei fürs Haus. Sicherheit ist einfach unbezahlbar. Klare Empfehlung von uns!“</blockquote>
+  <p class="sl-voice__name">Carsten M.<span>Kundenbewertung</span></p>
+</div>
+<style>
+  .sl-voice {
+    display: grid; grid-template-columns: 92px 1fr; grid-template-areas: "img text" "img name";
+    column-gap: 14px; row-gap: 6px; align-items: center;
+    margin: 2px 0 16px; padding: 12px 14px; background: #f4f8fb; border: 1px solid #dcebf7; border-radius: 14px;
+  }
+  .sl-voice .sl-voice__img { grid-area: img; width: 92px; height: 92px; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #079bf8; }
+  .sl-voice .sl-voice__text { grid-area: text; align-self: end; margin: 0; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.45; font-style: italic; color: #1f2d3a !important; quotes: none; }
+  .sl-voice .sl-voice__text::before, .sl-voice .sl-voice__text::after { content: none; }
+  .sl-voice .sl-voice__name { grid-area: name; align-self: start; margin: 0; font-size: 13px; line-height: 1.3; font-weight: 700 !important; color: #082b4a !important; }
+  .sl-voice .sl-voice__name span { display: inline; margin-left: 8px; font-weight: 500 !important; color: #6b7f92 !important; }
+  @media screen and (max-width: 749px) {
+    .sl-voice { grid-template-columns: 60px 1fr; grid-template-areas: "img name" "text text"; row-gap: 10px; padding: 11px 12px; }
+    .sl-voice .sl-voice__img { width: 60px; height: 60px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #079bf8; }
+    .sl-voice .sl-voice__name { align-self: center; font-size: 14px; }
+    .sl-voice .sl-voice__name span { display: block; margin: 2px 0 0; font-size: 12px; }
+    .sl-voice .sl-voice__text { align-self: start; font-size: 13.5px; line-height: 1.42; }
+  }
+</style>
