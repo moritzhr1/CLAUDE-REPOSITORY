@@ -1,0 +1,39 @@
+<div class="sl-note-anchor">
+  <div class="sl-note" role="img" aria-label="SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen">
+    <div class="sl-note__hd">
+      <span class="sl-note__brand">SICHERLUFT</span>
+      <span class="sl-note__title">KUNDENNOTE</span>
+    </div>
+    <div class="sl-note__body">
+      <span class="sl-note__q">SEHR GUT</span>
+      <span class="sl-note__g">1,2</span>
+      <span class="sl-note__s">aus über 500 Kundenbewertungen</span>
+    </div>
+    <div class="sl-note__ft"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>
+  </div>
+</div>
+<style>
+  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }
+  .sl-note {
+    --w: 150px;
+    position: absolute; right: 0; top: -68px; width: var(--w);
+    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;
+    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);
+    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);
+  }
+  .sl-note span { display: block; }
+  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }
+  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }
+  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }
+  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }
+  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }
+  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }
+  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }
+  .sl-note__ft span { color: #cfe6fa !important; }
+  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }
+  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }
+  @media screen and (max-width: 749px) {
+    .sl-note { --w: 116px; top: -26px; }
+    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }
+  }
+</style>

@@ -36,6 +36,12 @@
             "custom_liquid": "<div style=\"display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:6px 0 10px;\">\n  <span style=\"color:#00B67A;font-size:17px;font-weight:700;letter-spacing:0;line-height:1;white-space:nowrap;\">\n    ★★★★★\n  </span>\n\n  <span style=\"font-size:13px;font-weight:600;color:#1A1A1A;line-height:1.2;white-space:nowrap;\">\n    4,8 von 5 · Kundenbewertungen\n  </span>\n</div>"
           }
         },
+        "sl_kundennote": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -229,9 +235,9 @@
         "shipping_notice": {
           "type": "shipping_notice",
           "settings": {
-            "notice_text_before": "Lieferung bis:ㅤ",
+            "notice_text_before": "Versand in 1–3 Werktagen",
             "notice_text_after": "",
-            "days_ahead": 7,
+            "days_ahead": 12,
             "show_suffix": true,
             "custom_shipping_text": "#0f0101",
             "custom_date_color": "#333333",
@@ -248,12 +254,9 @@
             "container_margin_top": 4,
             "container_margin_bottom": -10,
             "enable_animation": true,
-            "suffix_text": "."
+            "suffix_text": ".",
+            "show_date": false
           }
-        },
-        "delivery_timer_text_based_timer_EBbR4f": {
-          "type": "shopify://apps/delivery-timer/blocks/text_based_timer/bace9725-6846-4fad-8461-027a1ac43ad8",
-          "settings": {}
         },
         "add_to_cart": {
           "type": "add_to_cart",
@@ -288,40 +291,19 @@
             "margin_bottom": 4
           }
         },
-        "delivery_date_block_qwerty": {
-          "type": "delivery_date",
-          "settings": {
-            "heading": "Lieferinformationen",
-            "heading_color": "#000000",
-            "heading_size": 16,
-            "shipping_days": 5,
-            "text_before": "Voraussichtlich am",
-            "text_after": "",
-            "show_icon": true,
-            "accent_color": "#ef4a65",
-            "subtext": "Versandzeit kann je nach Standort variieren.",
-            "subtext_color": "#666666",
-            "subtext_size": 14,
-            "background_color": "#ffffff",
-            "border_radius": 4,
-            "padding": 15,
-            "margin_top": 0,
-            "margin_bottom": 15
-          }
-        },
         "sl_volume_info_SLb7Q2": {
           "type": "sl_volume_info",
           "settings": {
             "show": true,
-            "icon": "tag",
-            "headline": "Mehr Geräte, besserer Stückpreis",
-            "text": "Sichern Sie mehrere Bereiche gleichzeitig und profitieren Sie vom günstigeren Bundle-Preis.",
-            "note": "Je größer das Set, desto niedriger der Preis pro Gerät.",
+            "icon": "layers",
+            "headline": "📦 Gemeinsam versendet. Günstiger im Set.",
+            "text": "Die eingesparten Versandkosten spiegeln sich direkt in unseren Bundle-Preisen wider.",
+            "note": "",
             "show_savings": true,
             "savings_text": "Sie sparen [betrag] gegenüber dem Einzelkauf",
             "bg_color": "#f3f8fd",
             "border_color": "#d5e5f5",
-            "accent_color": "#0057a8",
+            "accent_color": "#0794f8",
             "text_color": "#0b2545",
             "margin_top": 10,
             "margin_bottom": 0
@@ -332,7 +314,7 @@
           "settings": {
             "show": true,
             "question": "Wo sollte ich SICHERLUFT einsetzen?",
-            "answer": "<p>Überall dort, wo Kohlenmonoxid oder brennbare Gase entstehen können – zum Beispiel in Wohnräumen, bei Gasgeräten, Feuerstätten oder im Wohnmobil. Die genaue Platzierung erfolgt entsprechend der Bedienungsanleitung.</p>",
+            "answer": "<p>Überall dort, wo Kohlenmonoxid oder brennbare Gase entstehen können – zum Beispiel in Wohnräumen, bei Gasgeräten, Feuerstätten oder im Wohnmobil.&nbsp;</p>",
             "icon": "none",
             "bg_color": "#ffffff",
             "border_color": "#dbe6f1",
@@ -347,7 +329,7 @@
           "settings": {
             "show": true,
             "question": "Brauche ich für mehrere Räume mehrere Geräte?",
-            "answer": "<p>Bei getrennten Räumen, mehreren Etagen oder unterschiedlichen Einsatzbereichen können mehrere Melder sinnvoll sein.</p>",
+            "answer": "<p>Ja, sinnvoll ist es, SICHERLUFT überall dort einzusetzen, wo Kohlenmonoxid oder brennbare Gase entstehen können. Dazu zählen zum Beispiel Räume mit Gasgeräten, Feuerstätten, Heizungen, Schlafbereiche sowie Wohnmobile oder andere getrennte Einsatzorte. Bei mehreren Etagen oder räumlich getrennten Bereichen empfehlen sich entsprechend mehrere Geräte.</p>",
             "icon": "none",
             "bg_color": "#ffffff",
             "border_color": "#dbe6f1",
@@ -361,23 +343,8 @@
           "type": "sl_faq_item",
           "settings": {
             "show": true,
-            "question": "Muss das Gerät eingerichtet werden?",
-            "answer": "<p>Nein. Einstecken, initialisieren lassen und die Werte direkt am Display ablesen.</p>",
-            "icon": "none",
-            "bg_color": "#ffffff",
-            "border_color": "#dbe6f1",
-            "question_color": "#0b2545",
-            "answer_color": "#44566c",
-            "accent_color": "#0057a8",
-            "margin_top": 0
-          }
-        },
-        "sl_faq_item_SLf4Di": {
-          "type": "sl_faq_item",
-          "settings": {
-            "show": false,
-            "question": "Was zeigt das Display an?",
-            "answer": "<p>Das Display zeigt die aktuellen Messwerte und Betriebsinformationen direkt am Gerät an.</p>",
+            "question": "Wie unterscheidet sich SICHERLUFT von einem Standard-Detektor?",
+            "answer": "<p>Viele klassische CO-Melder lösen ihren Alarm erst bei <strong>70 PPM</strong> aus. <strong>SICHERLUFT reagiert bereits vor 30 PPM</strong> und macht steigende Werte damit deutlich früher sichtbar.</p><p>Ein Standard-Detektor überwacht meist nur <strong>Kohlenmonoxid</strong>. <strong>SICHERLUFT erkennt zusätzlich Erdgas und Propan.</strong></p><p>Auch bei der Sensortechnik gibt es Unterschiede: Viele einfache Geräte arbeiten mit <strong>Sensoren der Stufe 1</strong>, während SICHERLUFT auf <strong>Sensoren der Stufe 3</strong> setzt – ausgelegt auf schnellere, präzisere und langlebigere Messungen.</p><p>Kurz gesagt: <strong>Standard-Detektoren melden Gefahr. SICHERLUFT zeigt, wie sich die Werte entwickeln – bevor es kritisch wird.</strong></p>",
             "icon": "none",
             "bg_color": "#ffffff",
             "border_color": "#dbe6f1",
@@ -394,10 +361,11 @@
             "rating_value": 5,
             "star_count": 5,
             "star_color": "#00b67a",
-            "headline": "Einfach, übersichtlich und direkt einsatzbereit.",
-            "review_text": "Das Gerät war schnell eingerichtet und die Werte sind direkt auf dem Display sichtbar. Gerade für mehrere Einsatzorte finde ich das sehr praktisch.",
-            "name": "SICHERLUFT Kunde",
+            "headline": "In der Notaufnahme sieht man, wie tückisch Kohlenmonoxid sein kann.",
+            "review_text": "Wir erleben immer wieder, dass Betroffene die Ursache ihrer Beschwerden zunächst gar nicht erkennen. Gerade deshalb halte ich es für sinnvoll, Werte frühzeitig sichtbar zu machen und nicht erst auf einen späten Alarm zu warten. Ein Gerät, das Veränderungen direkt anzeigt, kann dabei einen echten Informationsvorteil bieten.",
+            "name": "Timon Roth | Fachkraft im klinischen Notdienst | Bayern, DE",
             "role": "",
+            "avatar": "shopify://shop_images/IMG_6766.jpg",
             "tag": "",
             "bg_color": "#ffffff",
             "border_color": "#dbe6f1",
@@ -414,6 +382,7 @@
         "title_9LH9qV",
         "custom_liquid_7Q7rjR",
         "price",
+        "sl_kundennote",
         "product_description_sl",
         "benefits_grid_ieJMMM",
         "bullet_list_sl_main",
@@ -423,18 +392,16 @@
         "custom_liquid_DeXz4Y",
         "custom_text_9kKi7m",
         "shipping_notice",
-        "delivery_timer_text_based_timer_EBbR4f",
         "add_to_cart",
         "payment_icons_4M99Bi",
         "sl_volume_info_SLb7Q2",
         "sl_faq_item_SLf1Wo",
         "sl_faq_item_SLf2Rm",
         "sl_faq_item_SLf3Ei",
-        "sl_faq_item_SLf4Di",
-        "sl_review_card_SLr8Kd",
-        "delivery_date_block_qwerty"
+        "sl_review_card_SLr8Kd"
       ],
       "settings": {
+        "fallback_product": "",
         "use_theme_colors": true,
         "section_bg_color": "#ffffff",
         "blocks_spacing": 4,
@@ -450,23 +417,6 @@
         "arrow_icon_color": "#000000",
         "dots_color": "#cccccc",
         "enable_full_width_image": false
-      }
-    },
-    "sicherluft_loop_video_cT7wEt": {
-      "type": "sicherluft-loop-video",
-      "settings": {
-        "video": "shopify://files/videos/sicherluft-co-loop.mp4",
-        "accessible_label": "",
-        "max_width_desktop": 640,
-        "max_width_mobile": 750,
-        "border_radius": 0,
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "padding_horizontal": 40,
-        "padding_top_mobile": 16,
-        "padding_bottom_mobile": 16,
-        "padding_horizontal_mobile": 0,
-        "background": "#f2f1f6"
       }
     },
     "1790371908c3753d6d": {
@@ -1068,10 +1018,32 @@
         "empty_text_color": "#020416"
       }
     },
-    "customer_reviews_carousel_TVxt4f": {
+    "17898867041cf22374": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5c9d716_hMWjbk": {
+          "type": "ai_gen_block_5c9d716",
+          "settings": {
+            "logo": "shopify://shop_images/image-1789725584613_3c8e375c-4d22-40f3-a91c-1baeaa5af2a3.webp",
+            "logo_link": "",
+            "desktop_width_percent": 100,
+            "logo_width": 300,
+            "vertical_padding": 0,
+            "background_color": "#ffffff",
+            "placeholder_color": "#dcefff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5c9d716_hMWjbk"
+      ],
+      "settings": {}
+    },
+    "customer_reviews_carousel_NJqWhH": {
       "type": "customer-reviews-carousel",
       "blocks": {
-        "review_d9z6YB": {
+        "review_kUwpeA": {
           "type": "review",
           "settings": {
             "review_image": "shopify://shop_images/6c217378-8fd8-4178-8393-ecb24a5cdfe7.png",
@@ -1091,10 +1063,10 @@
             "purchase_date": "March 14th, 2025"
           }
         },
-        "review_7DdHhh": {
+        "review_ayJ8FD": {
           "type": "review",
           "settings": {
-            "review_image": "shopify://shop_images/Image_2b49c0c7-7c97-42de-82d4-59699977632a.jpg",
+            "review_image": "shopify://shop_images/Gas-_und_CO-Detektor_im_geoeffneten_Set.png",
             "image_position": "center center",
             "wrap_image": false,
             "rating": 5,
@@ -1111,10 +1083,10 @@
             "purchase_date": "March 14th, 2025"
           }
         },
-        "review_xNTnXW": {
+        "review_wBXa7F": {
           "type": "review",
           "settings": {
-            "review_image": "shopify://shop_images/87915faa-3dd1-42d1-87c7-c192bde75585.png",
+            "review_image": "shopify://shop_images/Auspacken_eines_Gas-_und_CO-Melders.png",
             "image_position": "center center",
             "wrap_image": false,
             "rating": 5,
@@ -1131,10 +1103,10 @@
             "purchase_date": "March 14th, 2025"
           }
         },
-        "review_fHkKFW": {
+        "review_cNNi8P": {
           "type": "review",
           "settings": {
-            "review_image": "shopify://shop_images/F64E3863-0031-4010-9341-B990F06B0572.jpg",
+            "review_image": "shopify://shop_images/Gas-_und_CO-Melder_an_der_Steckdose.png",
             "image_position": "center center",
             "wrap_image": false,
             "rating": 5,
@@ -1151,10 +1123,10 @@
             "purchase_date": "March 14th, 2025"
           }
         },
-        "review_gPdnNY": {
+        "review_7GUzYC": {
           "type": "review",
           "settings": {
-            "review_image": "shopify://shop_images/e6e423a9-c865-4f58-88f9-c76606f445ff.png",
+            "review_image": "shopify://shop_images/Gas-_und_CO-Melder_im_Verpackungsset.png",
             "image_position": "center center",
             "wrap_image": false,
             "rating": 4,
@@ -1173,11 +1145,11 @@
         }
       },
       "block_order": [
-        "review_d9z6YB",
-        "review_7DdHhh",
-        "review_xNTnXW",
-        "review_fHkKFW",
-        "review_gPdnNY"
+        "review_kUwpeA",
+        "review_ayJ8FD",
+        "review_wBXa7F",
+        "review_cNNi8P",
+        "review_7GUzYC"
       ],
       "custom_css": [
         "svg,svg * {fill: #00b67a !important; stroke: #00b67a !important;}",
@@ -1270,35 +1242,445 @@
         "rating_summary_border_radius": 50
       }
     },
-    "17898867041cf22374": {
-      "type": "_blocks",
+    "shop_product_details_fyAqbC": {
+      "type": "shop-product-details",
       "blocks": {
-        "ai_gen_block_5c9d716_hMWjbk": {
-          "type": "ai_gen_block_5c9d716",
+        "custom_liquid_eA8qwj": {
+          "type": "custom_liquid",
           "settings": {
-            "logo": "shopify://shop_images/image-1789725584613_3c8e375c-4d22-40f3-a91c-1baeaa5af2a3.webp",
-            "logo_link": "",
-            "desktop_width_percent": 100,
-            "logo_width": 300,
-            "vertical_padding": 0,
+            "custom_liquid": "<div style=\"\n  padding:12px 0;\n  border-top:1px solid #eeeeee;\n  font-size:13px;\n  font-weight:600;\n  color:#1a1a1a;\n  text-align:center;\n\">\n  ✓ Geprüft nach EN 50291-1 & EN 50194-1\n</div>"
+          }
+        },
+        "title_erhFTY": {
+          "type": "title",
+          "settings": {
+            "use_custom_title": true,
+            "custom_title": "SICHERLUFT 4-in-1 CO- & Gasmelder",
+            "font_size": 28,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "title_color": "#1a1a1a",
+            "line_height": 1.2
+          }
+        },
+        "custom_liquid_rW4emt": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div style=\"display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:6px 0 10px;\">\n  <span style=\"color:#00B67A;font-size:17px;font-weight:700;letter-spacing:0;line-height:1;white-space:nowrap;\">\n    ★★★★★\n  </span>\n\n  <span style=\"font-size:13px;font-weight:600;color:#1A1A1A;line-height:1.2;white-space:nowrap;\">\n    4,8 von 5 · Kundenbewertungen\n  </span>\n</div>"
+          }
+        },
+        "sl_kundennote": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
+          }
+        },
+        "price_bff3DD": {
+          "type": "price",
+          "settings": {
+            "price_color": "#111111",
+            "compare_price_color": "#999999",
+            "sale_badge_bg_color": "#ff424e",
+            "sale_badge_text_color": "#ffffff",
+            "save_badge_enable_border": false,
+            "save_badge_border_color": "#000000",
+            "save_badge_border_width": 1,
+            "save_badge_border_style": "solid",
+            "price_font_size": 26,
+            "compare_price_font_size": 16,
+            "save_badge_font_size": 12,
+            "price_font_weight": "600",
+            "price_margin_top": 6,
+            "price_margin_bottom": 6,
+            "show_save_icon": true,
+            "save_icon_size_ratio": 0.9,
+            "save_icon_position_y": 0,
+            "save_badge_padding_v": 3,
+            "save_badge_padding_h": 6,
+            "custom_save_text": "",
+            "save_badge_display_type": "percentage",
+            "custom_save_amount": ""
+          }
+        },
+        "product_description_knHKPw": {
+          "type": "product_description",
+          "disabled": true,
+          "settings": {
+            "show_heading": true,
+            "heading": "Produktbeschreibung",
+            "heading_font_size": 28,
+            "heading_spacing": 20,
+            "heading_color": "#000000",
+            "text_font_size": 16,
+            "line_height": 1.6,
+            "text_alignment": "left",
+            "max_width": 600,
+            "text_color": "#333333",
+            "show_fallback": true,
+            "fallback_text": "No product description available.",
+            "margin_top": 16,
+            "margin_bottom": 16
+          }
+        },
+        "benefits_grid_FPMCix": {
+          "type": "benefits_grid",
+          "disabled": true,
+          "settings": {
+            "benefit_1_text": "Mehrere Werte im Blick",
+            "benefit_1_use_image": false,
+            "benefit_1_use_custom_icon": false,
+            "benefit_1_custom_icon": "",
+            "benefit_2_text": "Sofort ablesbares Display",
+            "benefit_2_use_image": false,
+            "benefit_2_use_custom_icon": false,
+            "benefit_2_custom_icon": "",
+            "benefit_3_text": "Einfach einstecken",
+            "benefit_3_use_image": false,
+            "benefit_3_use_custom_icon": false,
+            "benefit_3_custom_icon": "",
+            "benefit_4_text": "Kompakt für unterwegs",
+            "benefit_4_use_image": false,
+            "benefit_4_use_custom_icon": false,
+            "benefit_4_custom_icon": "",
+            "icon_bg_color": "#ffeaee",
+            "enable_icon_circle_stroke": false,
+            "icon_circle_stroke_color": "#ef4a65",
+            "icon_circle_stroke_width": 2,
+            "icon_stroke_color": "#ef4a65",
+            "text_color": "#ef4a65",
+            "font_size": 12,
+            "icon_size": 24,
+            "icon_container_size": 36,
+            "grid_gap": 15,
+            "container_margin_top": 15,
+            "container_margin_bottom": 15
+          }
+        },
+        "bullet_list_Rc78N9": {
+          "type": "bullet_list",
+          "settings": {
+            "bullet_1": "Erkennt CO, Erdgas & Propan",
+            "bullet_2": "Warnt bei kritischen Gaskonzentrationen",
+            "bullet_3": "Für Zuhause & Wohnmobil geeignet",
+            "use_custom_icon_1": false,
+            "custom_icon_1": "",
+            "use_custom_icon_2": false,
+            "custom_icon_2": "",
+            "use_custom_icon_3": false,
+            "custom_icon_3": "",
+            "icon_color": "#0057a8",
+            "text_color": "#1a1a1a",
+            "icon_size": 14,
+            "text_size": 14,
+            "spacing": 5,
+            "show_bg": false,
+            "bg_color": "#f5f5f5",
+            "use_gradient": false,
+            "gradient_start": "#f5f5f5",
+            "gradient_end": "#e0e0e0",
+            "gradient_direction": "to right",
+            "border_radius": 4,
+            "margin_top": 5,
+            "margin_bottom": 5
+          }
+        },
+        "viewer_notice_BgdB3V": {
+          "type": "viewer_notice",
+          "settings": {
+            "notice_text": "Gefragt:",
+            "suffix_text": "Personen sehen sich das gerade an",
+            "min_viewers": 5,
+            "max_viewers": 15,
+            "background_color": "#f5f9fc",
+            "text_color": "#333333",
+            "dot_color": "#e74c3c",
+            "border_radius": 8,
+            "box_shadow": false,
+            "margin_top": 6,
+            "margin_bottom": 6,
+            "show_border": false,
+            "border_style": "dashed",
+            "border_color": "#b4f2ff",
+            "border_width": 1,
+            "use_icon": false,
+            "custom_icon": "",
+            "icon_size": 16
+          }
+        },
+        "kaching_bundles_app_block_4N8LAR": {
+          "type": "shopify://apps/kaching-bundles/blocks/app-block/6c637362-a106-4a32-94ac-94dcfd68cdb8",
+          "settings": {
+            "product": "sicherluft-4-in-1-co-gasmelder",
+            "manual_deal_block_id": ""
+          }
+        },
+        "quantity_selector_RzKzJn": {
+          "type": "quantity_selector",
+          "settings": {
+            "background_color": "#f5f7fa",
+            "button_color": "#ffffff",
+            "text_color": "#1a1a1a",
+            "margin_top": 0,
+            "margin_bottom": 12
+          }
+        },
+        "custom_liquid_CPEmBP": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": ""
+          }
+        },
+        "custom_text_DBd3c9": {
+          "type": "custom_text",
+          "settings": {
+            "text": "",
+            "show_description": true,
+            "description": "<p><strong>Nur noch wenige verfügbar</strong></p>",
+            "description_font_size": 16,
+            "description_spacing": 4,
+            "description_color": "#e90f0f",
+            "description_opacity": 0.8,
+            "show_icon": false,
+            "custom_icon": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" class=\"bi bi-stars\"><path d=\"M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z\"></path></svg>",
+            "icon_color": "#333333",
+            "icon_size": 20,
+            "icon_spacing": 8,
+            "icon_alignment": "center",
+            "text_align": "left",
+            "font_size": 16,
+            "text_color": "#333333",
+            "margin_top": -20,
+            "margin_bottom": -8,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "use_container": false,
+            "container_bg": "#f8f8f8",
+            "container_padding_v": 10,
+            "container_padding_h": 14,
+            "border_radius": 4,
+            "show_divider": false,
+            "divider_color": "#e0e0e0",
+            "divider_height": 1,
+            "divider_style": "solid",
+            "divider_spacing": 12
+          }
+        },
+        "shipping_notice_ApQTE4": {
+          "type": "shipping_notice",
+          "settings": {
+            "notice_text_before": "Versand in 1–3 Werktagen",
+            "notice_text_after": "",
+            "days_ahead": 12,
+            "show_suffix": true,
+            "custom_shipping_text": "#0f0101",
+            "custom_date_color": "#333333",
+            "custom_highlight_color_off_theme": "#4caf50",
+            "custom_bg_color_off_theme": "#f5f5f5",
+            "highlight_color": "#0057a8",
+            "dot_color": "#333333",
+            "bg_color": "#ffffff",
+            "enable_border": false,
+            "border_color": "#e5e5e5",
+            "border_width": 1,
+            "border_style": "solid",
+            "font_size": 16,
+            "container_margin_top": 4,
+            "container_margin_bottom": -10,
+            "enable_animation": true,
+            "suffix_text": ".",
+            "show_date": false
+          }
+        },
+        "add_to_cart_U9XgQ6": {
+          "type": "add_to_cart",
+          "settings": {
+            "use_theme_colors": true,
+            "button_text_override": "IN DEN WARENKORB",
+            "show_price_in_button": false,
+            "button_icon": "cart",
+            "custom_icon": "",
+            "icon_size": 20,
+            "buy_box_button_bg_color": "#0057a8",
+            "button_text_color": "#ffffff",
+            "buy_box_button_hover_color": "#004582",
+            "price_color": "#ffffff",
+            "card_border_radius": 6
+          }
+        },
+        "payment_icons_xQeYCr": {
+          "type": "payment_icons",
+          "settings": {
+            "use_custom_icons": false,
+            "custom_svg_1": "",
+            "custom_svg_2": "",
+            "custom_svg_3": "",
+            "custom_svg_4": "",
+            "custom_svg_5": "",
+            "custom_svg_6": "",
+            "icon_height": 18,
+            "icon_spacing": 4,
+            "alignment": "center",
+            "margin_top": 4,
+            "margin_bottom": 4
+          }
+        },
+        "sl_volume_info_fj8H8L": {
+          "type": "sl_volume_info",
+          "settings": {
+            "show": true,
+            "icon": "layers",
+            "headline": "📦 Gemeinsam versendet. Günstiger im Set.",
+            "text": "Die eingesparten Versandkosten spiegeln sich direkt in unseren Bundle-Preisen wider.",
+            "note": "",
+            "show_savings": true,
+            "savings_text": "Sie sparen [betrag] gegenüber dem Einzelkauf",
+            "bg_color": "#f3f8fd",
+            "border_color": "#d5e5f5",
+            "accent_color": "#0794f8",
+            "text_color": "#0b2545",
+            "margin_top": 10,
+            "margin_bottom": 0
+          }
+        },
+        "sl_faq_item_UEnkhV": {
+          "type": "sl_faq_item",
+          "settings": {
+            "show": true,
+            "question": "Wo sollte ich SICHERLUFT einsetzen?",
+            "answer": "<p>Überall dort, wo Kohlenmonoxid oder brennbare Gase entstehen können – zum Beispiel in Wohnräumen, bei Gasgeräten, Feuerstätten oder im Wohnmobil.&nbsp;</p>",
+            "icon": "none",
+            "bg_color": "#ffffff",
+            "border_color": "#dbe6f1",
+            "question_color": "#0b2545",
+            "answer_color": "#44566c",
+            "accent_color": "#0057a8",
+            "margin_top": 6
+          }
+        },
+        "sl_faq_item_E9cHeK": {
+          "type": "sl_faq_item",
+          "settings": {
+            "show": true,
+            "question": "Brauche ich für mehrere Räume mehrere Geräte?",
+            "answer": "<p>Ja, sinnvoll ist es, SICHERLUFT überall dort einzusetzen, wo Kohlenmonoxid oder brennbare Gase entstehen können. Dazu zählen zum Beispiel Räume mit Gasgeräten, Feuerstätten, Heizungen, Schlafbereiche sowie Wohnmobile oder andere getrennte Einsatzorte. Bei mehreren Etagen oder räumlich getrennten Bereichen empfehlen sich entsprechend mehrere Geräte.</p>",
+            "icon": "none",
+            "bg_color": "#ffffff",
+            "border_color": "#dbe6f1",
+            "question_color": "#0b2545",
+            "answer_color": "#44566c",
+            "accent_color": "#0057a8",
+            "margin_top": 0
+          }
+        },
+        "sl_faq_item_ag9jjF": {
+          "type": "sl_faq_item",
+          "settings": {
+            "show": true,
+            "question": "Wie unterscheidet sich SICHERLUFT von einem Standard-Detektor?",
+            "answer": "<p>Viele klassische CO-Melder lösen ihren Alarm erst bei <strong>70 PPM</strong> aus. <strong>SICHERLUFT reagiert bereits vor 30 PPM</strong> und macht steigende Werte damit deutlich früher sichtbar.</p><p>Ein Standard-Detektor überwacht meist nur <strong>Kohlenmonoxid</strong>. <strong>SICHERLUFT erkennt zusätzlich Erdgas und Propan.</strong></p><p>Auch bei der Sensortechnik gibt es Unterschiede: Viele einfache Geräte arbeiten mit <strong>Sensoren der Stufe 1</strong>, während SICHERLUFT auf <strong>Sensoren der Stufe 3</strong> setzt – ausgelegt auf schnellere, präzisere und langlebigere Messungen.</p><p>Kurz gesagt: <strong>Standard-Detektoren melden Gefahr. SICHERLUFT zeigt, wie sich die Werte entwickeln – bevor es kritisch wird.</strong></p>",
+            "icon": "none",
+            "bg_color": "#ffffff",
+            "border_color": "#dbe6f1",
+            "question_color": "#0b2545",
+            "answer_color": "#44566c",
+            "accent_color": "#0057a8",
+            "margin_top": 0
+          }
+        },
+        "sl_review_card_PmcX8y": {
+          "type": "sl_review_card",
+          "settings": {
+            "show": true,
+            "rating_value": 5,
+            "star_count": 5,
+            "star_color": "#00b67a",
+            "headline": "In der Notaufnahme sieht man, wie tückisch Kohlenmonoxid sein kann.",
+            "review_text": "Wir erleben immer wieder, dass Betroffene die Ursache ihrer Beschwerden zunächst gar nicht erkennen. Gerade deshalb halte ich es für sinnvoll, Werte frühzeitig sichtbar zu machen und nicht erst auf einen späten Alarm zu warten. Ein Gerät, das Veränderungen direkt anzeigt, kann dabei einen echten Informationsvorteil bieten.",
+            "name": "Timon Roth | Fachkraft im klinischen Notdienst | Bayern, DE",
+            "role": "",
+            "avatar": "shopify://shop_images/IMG_6766.jpg",
+            "tag": "",
+            "bg_color": "#ffffff",
+            "border_color": "#dbe6f1",
+            "text_color": "#0b2545",
+            "star_empty_color": "#d4dde6",
+            "accent_color": "#0057a8",
+            "margin_top": 6,
+            "margin_bottom": 0
+          }
+        },
+        "delivery_date_ndegKp": {
+          "type": "delivery_date",
+          "settings": {
+            "heading": "Lieferinformationen",
+            "heading_color": "#000000",
+            "heading_size": 16,
+            "shipping_days": 5,
+            "text_before": "Voraussichtlich am",
+            "text_after": "",
+            "show_icon": true,
+            "accent_color": "#ef4a65",
+            "subtext": "Versandzeit kann je nach Standort variieren.",
+            "subtext_color": "#666666",
+            "subtext_size": 14,
             "background_color": "#ffffff",
-            "placeholder_color": "#dcefff"
-          },
-          "blocks": {}
+            "border_radius": 4,
+            "padding": 15,
+            "margin_top": 0,
+            "margin_bottom": 15
+          }
         }
       },
       "block_order": [
-        "ai_gen_block_5c9d716_hMWjbk"
+        "custom_liquid_eA8qwj",
+        "title_erhFTY",
+        "custom_liquid_rW4emt",
+        "price_bff3DD",
+        "sl_kundennote",
+        "product_description_knHKPw",
+        "benefits_grid_FPMCix",
+        "bullet_list_Rc78N9",
+        "viewer_notice_BgdB3V",
+        "kaching_bundles_app_block_4N8LAR",
+        "quantity_selector_RzKzJn",
+        "custom_liquid_CPEmBP",
+        "custom_text_DBd3c9",
+        "shipping_notice_ApQTE4",
+        "add_to_cart_U9XgQ6",
+        "payment_icons_xQeYCr",
+        "sl_volume_info_fj8H8L",
+        "sl_faq_item_UEnkhV",
+        "sl_faq_item_E9cHeK",
+        "sl_faq_item_ag9jjF",
+        "sl_review_card_PmcX8y",
+        "delivery_date_ndegKp"
       ],
-      "settings": {}
+      "settings": {
+        "fallback_product": "sicherluft-4-in-1-co-gasmelder",
+        "use_theme_colors": true,
+        "section_bg_color": "#ffffff",
+        "blocks_spacing": 4,
+        "text_color": "#1a1a1a",
+        "accent_color": "#0057a8",
+        "divider_color": "#eeeeee",
+        "show_product_info": true,
+        "show_product_gallery": true,
+        "thumbnail_border_color": "#eeeeee",
+        "thumbnail_active_border_color": "#0057a8",
+        "arrow_bg_color": "#ffffff",
+        "arrow_border_color": "#eeeeee",
+        "arrow_icon_color": "#000000",
+        "dots_color": "#cccccc",
+        "enable_full_width_image": false
+      }
     },
     "sicherluft_garantie_8FzNx9": {
       "type": "sicherluft-garantie",
       "name": "SICHERLUFT Garantie",
       "settings": {
         "badge_text": "SICHERE ZAHLUNG",
-        "heading": "Deine Sicherheit ist uns wichtig",
-        "description": "Bezahle deinen Einkauf bei SICHERLUFT sicher und bequem. Deine Zahlungsdaten werden verschlüsselt übertragen und vertraulich behandelt.",
+        "heading": "Ihre Sicherheit ist uns wichtig",
+        "description": "Bezahlen Sie Ihren Einkauf bei SICHERLUFT sicher und bequem. Ihre Zahlungsdaten werden verschlüsselt übertragen und vertraulich behandelt.",
         "button_text": "",
         "button_link": "",
         "trust_1": "Sichere, verschlüsselte Zahlung",
@@ -1384,11 +1766,46 @@
         "answer_font_size": 12,
         "answer_font_size_mobile": 11
       }
+    },
+    "sticky_add_to_cart_q6YRe6": {
+      "type": "sticky-add-to-cart",
+      "custom_css": [
+        ".sticky-add-to-cart__stars .star {color: #00b67a !important;}",
+        ".sticky-add-to-cart__stars .star svg path {fill: #00b67a !important;}"
+      ],
+      "name": "Sticky Add to Cart",
+      "settings": {
+        "button_text": "ZUR WEIHNACHTSAKTION",
+        "delivery_days": 5,
+        "title_color": "#000000",
+        "title_desktop_font_size": 16,
+        "title_letter_spacing": 0,
+        "rating_text": "Hervorragend 4,8 | 500+ Bewertungen",
+        "use_theme_colors": true,
+        "button_bg_color": "#ef4a65",
+        "button_hover_color": "#7bdbf1",
+        "button_text_color": "#ffffff",
+        "star_color": "#99e9ff",
+        "background_color": "#ffffff",
+        "border_radius": 6,
+        "z_index": 9900,
+        "rating_text_color": "#333333",
+        "rating_text_font_weight": "var(--font-weight-regular)",
+        "rating_text_desktop_font_size": 14,
+        "rating_text_letter_spacing": 0,
+        "delivery_text_color": "#333333",
+        "delivery_text_font_weight": "var(--font-weight-regular)",
+        "delivery_text_desktop_font_size": 14,
+        "delivery_text_mobile_font_size": 11,
+        "delivery_text_letter_spacing": 0,
+        "delivery_date_display_format": "weekday_month_day",
+        "turn_off_delivery_date": true,
+        "delivery_text_prefix": "Arrives by"
+      }
     }
   },
   "order": [
     "main",
-    "sicherluft_loop_video_cT7wEt",
     "1790371908c3753d6d",
     "image_with_text_cQdijb",
     "image_with_text_nDbrXA",
@@ -1397,9 +1814,11 @@
     "content_tabs_MBQayc",
     "steps_CGw4ar",
     "benefits_carousel_h48fg6",
-    "customer_reviews_carousel_TVxt4f",
     "17898867041cf22374",
+    "customer_reviews_carousel_NJqWhH",
+    "shop_product_details_fyAqbC",
     "sicherluft_garantie_8FzNx9",
-    "store_faq_w9dztk"
+    "store_faq_w9dztk",
+    "sticky_add_to_cart_q6YRe6"
   ]
 }
