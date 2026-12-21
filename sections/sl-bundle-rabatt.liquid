@@ -3,6 +3,7 @@
   Ergänzt die Kaching-Sets in allen Product Sections dieser Seite:
   - Reihenfolge vom günstigsten zum größten Set (Einzeln oben)
   - Rabatt-Badge in %, roter Streichpreis, Leiste „Sie sparen …“
+  - Eigene, ausführlichere Untertitel je Set (ersetzen die Kaching-Untertitel)
   Die Beträge werden live aus den Kaching-Preisen berechnet. Kaching-Daten,
   Preise und Warenkorb-Logik bleiben unverändert.
 {%- endcomment -%}
@@ -37,6 +38,15 @@
     white-space: nowrap;
   }
   {%- endif %}
+  {%- if s.show_sub %}
+  kaching-bundle .kaching-bundles__bar-subtitle[data-sl-sub] { font-size: 0 !important; }
+  kaching-bundle .kaching-bundles__bar-subtitle[data-sl-sub]::before {
+    content: attr(data-sl-sub);
+    display: block;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  {%- endif %}
   {%- if s.show_save %}
   kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save] { display: flex !important; flex-direction: column !important; }
   kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save] > .kaching-bundles__bar-main { order: 0; }
@@ -62,6 +72,13 @@
   if (window.slBundleRabatt) return;
   window.slBundleRabatt = true;
   var SAVE = {{ s.save_label | default: 'Sie sparen' | json }};
+  var SUB = {{ s.show_sub | json }} ? { 1: {{ s.sub_1 | json }}, 2: {{ s.sub_2 | json }}, 3: {{ s.sub_3 | json }}, 4: {{ s.sub_4 | json }} } : {};
+  var qtyOf = function (bar) {
+    var t = ((bar.querySelector('.kaching-bundles__bar-title') || {}).textContent || '').trim();
+    if (/einzel/i.test(t)) return 1;
+    var m = t.match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  };
   var parse = function (el) {
     if (!el) return NaN;
     var t = (el.textContent || '').replace(/[^\d,.]/g, '');
@@ -85,6 +102,8 @@
       var fullEl = bar.querySelector('.kaching-bundles__bar-full-price');
       var pricing = bar.querySelector('.kaching-bundles__bar-pricing');
       var wrap = bar.querySelector('.kaching-bundles__bar-wrapper');
+      var sub = SUB[qtyOf(bar)];
+      setAttr(bar.querySelector('.kaching-bundles__bar-subtitle'), 'data-sl-sub', sub ? String(sub) : null);
       var price = parse(priceEl), full = parse(fullEl);
       var diff = full - price;
       if (!(diff > 0.004)) { setAttr(pricing, 'data-sl-pct', null); setAttr(wrap, 'data-sl-save', null); return; }
@@ -119,7 +138,13 @@
     { "type": "color", "id": "accent", "label": "Farbe Rabatt-Badge und Streichlinie", "default": "#E02424" },
     { "type": "color", "id": "strike_text", "label": "Farbe Streichpreis", "default": "#4B5563" },
     { "type": "color", "id": "save_bg", "label": "Hintergrund „Sie sparen“", "default": "#E8F7EE" },
-    { "type": "color", "id": "save_text_color", "label": "Textfarbe „Sie sparen“", "default": "#0B7A3B" }
+    { "type": "color", "id": "save_text_color", "label": "Textfarbe „Sie sparen“", "default": "#0B7A3B" },
+    { "type": "header", "content": "Untertitel je Set" },
+    { "type": "checkbox", "id": "show_sub", "label": "Eigene Untertitel statt der Kaching-Texte", "default": true },
+    { "type": "text", "id": "sub_1", "label": "Einzeln", "default": "Für einen Raum – z. B. die Küche" },
+    { "type": "text", "id": "sub_2", "label": "2er-Set", "default": "Für 2 Räume – Küche & Schlafzimmer" },
+    { "type": "text", "id": "sub_3", "label": "3er-Set", "default": "Für die komplette Wohnung" },
+    { "type": "text", "id": "sub_4", "label": "4er-Set", "default": "Für Haus & Wohnmobil – alle Etagen" }
   ],
   "presets": [{ "name": "SICHERLUFT Bundle-Rabatt" }]
 }
