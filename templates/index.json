@@ -302,6 +302,7 @@
         "image_padding": 0
       }
     },
+    "image_with_text_sl_wohnwagen": {"type":"image-with-text","blocks":{"subtitle_slww":{"type":"subtitle","settings":{"subtitle_text":"Wenig Raum, mehrere Gasquellen – und nachts schlafen Sie nur wenige Meter daneben.","subtitle_size":1.6,"subtitle_color":"#333333","margin_top":0,"margin_bottom":-6}},"paragraph_slww":{"type":"paragraph","settings":{"paragraph_text":"<p>Im Wohnwagen und Wohnmobil liegen Gasflaschen, Gasherd und Gasheizung auf engstem Raum zusammen. Weil das Luftvolumen so klein ist, steigt die Konzentration von Kohlenmonoxid oder Gas dort schneller an als in einem Haus. Auch ein Grill oder Heizstrahler im Vorzelt kann Kohlenmonoxid freisetzen.</p><p>SICHERLUFT erkennt neben Kohlenmonoxid auch <strong>Propan bzw. Flüssiggas</strong> – also genau das Gas, mit dem unterwegs gekocht und geheizt wird. Unsere Empfehlung: ein Gerät im Wohn- und Küchenbereich und eines in der Nähe des Schlafplatzes.</p>","margin_top":-6,"margin_bottom":0,"paragraph_color":"#333333"}}},"block_order":["subtitle_slww","paragraph_slww"],"custom_css":["img {width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: center !important;}","div:has(> img) {height: auto !important; min-height: 0 !important; overflow: visible !important; aspect-ratio: auto !important;}"],"name":"Image with Text","settings":{"use_theme_colors":true,"image_position":"right","text_align":"left","column_width":50,"padding_top":40,"padding_bottom":10,"container_padding":0,"content_spacing":30,"desktop_content_spacing":45,"section_border_radius":0,"heading":"Unterwegs genauso wichtig:","heading_accent":"SICHERLUFT IM WOHNWAGEN","image":"shopify://shop_images/sicherluft-wohnwagen-platzierung.jpg","heading_font_size_mobile":2.4,"heading_font_size_desktop":3,"accent_font_size_mobile":2.4,"accent_font_size_desktop":3,"text_font_size_mobile":1.1,"text_font_size_desktop":1.2,"content_elements_spacing":15,"desktop_content_elements_spacing":20,"heading_bottom_margin":20,"desktop_heading_bottom_margin":0,"text_bottom_margin":25,"desktop_text_bottom_margin":25,"text_padding_vertical":0,"text_padding_left":0,"text_padding_right":0,"mobile_text_padding_vertical":0,"mobile_text_padding_horizontal":20,"button_padding_vertical":12,"button_padding_horizontal":24,"button_border_radius":4,"background_color":"#ffffff","use_gradient":false,"gradient_start_color":"#f5f5f5","gradient_end_color":"#ffffff","gradient_angle":90,"heading_color":"#333333","accent_color":"#ef4a65","text_color":"#555555","button_bg_color":"#ef4a65","button_text_color":"#ffffff","image_max_width":800,"image_max_height":0,"image_border_radius":8,"image_padding":0}},
     "image_with_text_PfjNQJ": {
       "type": "image-with-text",
       "blocks": {
@@ -1521,6 +1522,11 @@
         "answer_font_size_mobile": 11
       }
     },
+    "sl_cta_1": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Jetzt Ihre Familie schützen","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
+    "sl_cta_2": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"dark","heading":"Zuhause & Wohnwagen absichern","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
+    "sl_cta_3": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Werte sehen, bevor es kritisch wird","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
+    "sl_cta_4": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"dark","heading":"Mehr im Blick als ein Standard-Melder","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
+    "sl_cta_5": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Alle Fragen geklärt? Jetzt sicher bestellen.","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
     "newsletter_Ym8agr": {
       "type": "newsletter",
       "blocks": {
@@ -1564,9 +1570,14 @@
     "179037277135b7fdc5",
     "image_with_text_94kKYP",
     "image_with_text_4RVQNE",
+    "sl_cta_1",
     "image_with_text_PfjNQJ",
+    "image_with_text_sl_wohnwagen",
+    "sl_cta_2",
     "co_ppm_explainer",
+    "sl_cta_3",
     "content_tabs_sl_compare",
+    "sl_cta_4",
     "steps_sl",
     "benefits_carousel_sl",
     "17898867992ee0d991",
@@ -1577,6 +1588,7 @@
     "sicherluft_garantie_ymcMnJ",
     "store_faq_sl_home",
     "sl_faq",
+    "sl_cta_5",
     "newsletter_Ym8agr",
     "1789844917f8e24788"
   ]
