@@ -6,6 +6,7 @@
 {%- liquid
   assign s = section.settings
   assign uid = section.id | replace: '_', '-' | prepend: 'slf-'
+  assign limit = s.visible_count | default: 6
   assign cat_labels = s.cat_1 | append: '|' | append: s.cat_2 | append: '|' | append: s.cat_3 | append: '|' | append: s.cat_4 | split: '|'
 -%}
 
@@ -49,24 +50,24 @@
         {%- endfor -%}
       </div>
 
-      <div class="slf__list">
+      <div class="slf__list" data-view="all">
         {%- for block in section.blocks -%}
-          {%- liquid
-            assign cat_idx = block.settings.category | minus: 1
-            assign cat_label = cat_labels[cat_idx]
-          -%}
-          <details class="slf__item" data-cat="{{ block.settings.category }}" {% if forloop.first and s.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <details class="slf__item{% if forloop.index > limit %} slf__item--more{% endif %}" data-cat="{{ block.settings.category }}" {% if forloop.first and s.open_first %}open{% endif %} {{ block.shopify_attributes }}>
             <summary class="slf__q">
-              <span class="slf__q-txt">
-                {%- if cat_label != blank -%}<span class="slf__tag">{{ cat_label | escape }}</span>{%- endif -%}
-                <span class="slf__q-title">{{ block.settings.question | escape }}</span>
-              </span>
+              <span class="slf__q-title">{{ block.settings.question | escape }}</span>
               <span class="slf__plus" aria-hidden="true"></span>
             </summary>
             <div class="slf__a rte">{{ block.settings.answer }}</div>
           </details>
         {%- endfor -%}
       </div>
+
+      {%- if section.blocks.size > limit -%}
+        <button type="button" class="slf__more" data-more data-label-more="Alle {{ section.blocks.size }} Fragen anzeigen" data-label-less="Weniger Fragen anzeigen" aria-expanded="false">
+          <span class="slf__more-txt">Alle {{ section.blocks.size }} Fragen anzeigen</span>
+          <span class="slf__more-icon" aria-hidden="true"></span>
+        </button>
+      {%- endif -%}
 
       <div class="slf__contact-bottom">{{ slf_contact }}</div>
     </div>
@@ -99,6 +100,19 @@
     var single = root.dataset.single === 'true';
     var items = root.querySelectorAll('.slf__item');
     var chips = root.querySelectorAll('.slf__chip');
+    var list = root.querySelector('.slf__list');
+    var more = root.querySelector('[data-more]');
+    if (more) {
+      more.addEventListener('click', function () {
+        var expanded = list.classList.toggle('is-expanded');
+        more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        more.querySelector('.slf__more-txt').textContent = expanded ? more.dataset.labelLess : more.dataset.labelMore;
+        if (!expanded) {
+          var top = root.getBoundingClientRect().top + window.pageYOffset - 140;
+          if (window.pageYOffset > top) window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    }
     items.forEach(function (item) {
       item.addEventListener('toggle', function () {
         if (!single || !item.open) return;
@@ -113,6 +127,8 @@
           c.classList.toggle('is-active', on);
           c.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        list.dataset.view = cat === 'all' ? 'all' : 'cat';
+        if (more) more.hidden = cat !== 'all';
         items.forEach(function (item) {
           item.hidden = !(cat === 'all' || item.dataset.cat === cat);
         });
@@ -288,12 +304,60 @@
 
   .slf__list {
     display: grid;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .slf__list[data-view='all']:not(.is-expanded) .slf__item--more {
+    display: none;
+  }
+
+  .slf .slf__more {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 15px 20px;
+    border: 1px dashed #b9cfe2;
+    border-radius: 16px;
+    background: var(--slf-soft);
+    color: var(--slf-navy) !important;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .slf .slf__more:hover {
+    border-color: var(--slf-blue);
+    background: #eaf4fd;
+  }
+
+  .slf .slf__more[hidden] {
+    display: none;
+  }
+
+  .slf__more-icon {
+    width: 9px;
+    height: 9px;
+    margin-top: -4px;
+    border-right: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease, margin 0.2s ease;
+  }
+
+  .slf__list.is-expanded + .slf__more .slf__more-icon {
+    margin-top: 4px;
+    transform: rotate(225deg);
   }
 
   .slf__item {
     border: 1px solid var(--slf-line);
-    border-radius: 18px;
+    border-radius: 16px;
     background: #fff;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -316,7 +380,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    padding: 22px 24px;
+    padding: 17px 20px 17px 24px;
     cursor: pointer;
     list-style: none;
   }
@@ -335,23 +399,9 @@
     border-radius: 18px;
   }
 
-  .slf__q-txt {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .slf .slf__tag {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--slf-blue) !important;
-  }
-
   .slf .slf__q-title {
-    font-size: 19px;
+    min-width: 0;
+    font-size: 18.5px;
     line-height: 1.35;
     font-weight: 700 !important;
     letter-spacing: 0;
@@ -361,8 +411,8 @@
   .slf__plus {
     position: relative;
     flex: 0 0 auto;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: var(--slf-soft);
     transition: background 0.2s ease, transform 0.25s ease;
@@ -401,7 +451,7 @@
   }
 
   .slf .slf__a {
-    padding: 0 24px 24px;
+    padding: 0 24px 22px;
     font-size: 16.5px;
     line-height: 1.7;
     color: var(--slf-text) !important;
@@ -474,6 +524,11 @@
   }
 
   @media screen and (max-width: 749px) {
+    .slf {
+      padding-top: {{ s.padding_top | at_most: 40 }}px;
+      padding-bottom: {{ s.padding_bottom | at_most: 40 }}px;
+    }
+
     .slf .slf__eyebrow {
       font-size: 12px;
       margin-bottom: 10px;
@@ -507,29 +562,50 @@
     }
 
     .slf__list {
-      gap: 10px;
+      gap: 8px;
     }
 
     .slf__item {
-      border-radius: 16px;
+      border-radius: 14px;
     }
 
     .slf__q {
       gap: 12px;
-      padding: 18px 16px;
-    }
-
-    .slf .slf__tag {
-      font-size: 11px;
+      padding: 15px 14px 15px 16px;
     }
 
     .slf .slf__q-title {
-      font-size: 17px;
+      font-size: 16.5px;
     }
 
     .slf__plus {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
+    }
+
+    .slf .slf__more {
+      margin-top: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+
+    .slf__contact {
+      display: grid;
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+
+    .slf__contact-icon {
+      display: none;
+    }
+
+    .slf .slf__contact-title {
+      font-size: 18px;
+    }
+
+    .slf .slf__contact-text {
+      margin: 2px 0 12px;
+      font-size: 14.5px;
     }
 
     .slf .slf__a {
@@ -561,7 +637,8 @@
     { "type": "text", "id": "cat_3", "label": "Kategorie 3", "default": "Alarm & Sicherheit" },
     { "type": "text", "id": "cat_4", "label": "Kategorie 4", "default": "Bestellung & Versand" },
     { "type": "header", "content": "Verhalten & Abstände" },
-    { "type": "checkbox", "id": "open_first", "label": "Erste Frage geöffnet anzeigen", "default": true },
+    { "type": "range", "id": "visible_count", "label": "Sichtbare Fragen in „Alle Fragen“", "info": "Die übrigen Fragen erscheinen über den Button „Alle Fragen anzeigen“.", "min": 3, "max": 30, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "open_first", "label": "Erste Frage geöffnet anzeigen", "default": false },
     { "type": "checkbox", "id": "single_open", "label": "Immer nur eine Frage offen", "default": true },
     { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
