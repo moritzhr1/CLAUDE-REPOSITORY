@@ -1,0 +1,595 @@
+{%- comment -%}
+  SICHERLUFT FAQ: zweispaltig (links Intro + Kontakt, rechts Kategorien + Akkordeon).
+  Fragen sind Blöcke mit Kategorie 1–4.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id | replace: '_', '-' | prepend: 'slf-'
+  assign cat_labels = s.cat_1 | append: '|' | append: s.cat_2 | append: '|' | append: s.cat_3 | append: '|' | append: s.cat_4 | split: '|'
+-%}
+
+{%- capture slf_contact -%}
+  {%- if s.contact_email != blank -%}
+    <div class="slf__contact">
+      <span class="slf__contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="slf__contact-title">{{ s.contact_title | escape }}</p>
+      <p class="slf__contact-text">{{ s.contact_text | escape }}</p>
+      <a class="slf__contact-btn" href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="slf" id="{{ uid }}" data-slf data-single="{{ s.single_open }}">
+  <div class="slf__wrap">
+    <aside class="slf__intro">
+      <div class="slf__intro-in">
+        {%- if s.eyebrow != blank -%}<span class="slf__eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="slf__h">
+          {{- s.heading | escape }}
+          {% if s.accent != blank %}<span>{{ s.accent | escape }}</span>{% endif -%}
+        </h2>
+        {%- if s.subheading != blank -%}
+          <p class="slf__sub">{{ s.subheading | escape }}</p>
+        {%- endif -%}
+
+        {{ slf_contact }}
+      </div>
+    </aside>
+
+    <div class="slf__main">
+      <div class="slf__chips" role="tablist" aria-label="Kategorien">
+        <button type="button" class="slf__chip is-active" data-cat="all" role="tab" aria-selected="true">{{ s.cat_all | escape }}</button>
+        {%- for label in cat_labels -%}
+          {%- if label != blank -%}
+            <button type="button" class="slf__chip" data-cat="{{ forloop.index }}" role="tab" aria-selected="false">{{ label | escape }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="slf__list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign cat_idx = block.settings.category | minus: 1
+            assign cat_label = cat_labels[cat_idx]
+          -%}
+          <details class="slf__item" data-cat="{{ block.settings.category }}" {% if forloop.first and s.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="slf__q">
+              <span class="slf__q-txt">
+                {%- if cat_label != blank -%}<span class="slf__tag">{{ cat_label | escape }}</span>{%- endif -%}
+                <span class="slf__q-title">{{ block.settings.question | escape }}</span>
+              </span>
+              <span class="slf__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="slf__a rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+
+      <div class="slf__contact-bottom">{{ slf_contact }}</div>
+    </div>
+  </div>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | json }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+<script>
+  (function () {
+    var root = document.getElementById({{ uid | json }});
+    if (!root || root.dataset.slfReady) return;
+    root.dataset.slfReady = '1';
+    var single = root.dataset.single === 'true';
+    var items = root.querySelectorAll('.slf__item');
+    var chips = root.querySelectorAll('.slf__chip');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!single || !item.open) return;
+        items.forEach(function (other) { if (other !== item && other.open) other.open = false; });
+      });
+    });
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var cat = chip.dataset.cat;
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        items.forEach(function (item) {
+          item.hidden = !(cat === 'all' || item.dataset.cat === cat);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .slf {
+    --slf-navy: #082b4a;
+    --slf-navy-2: #061c31;
+    --slf-blue: #079bf8;
+    --slf-ink: #0b1622;
+    --slf-text: #3b4a59;
+    --slf-line: #e3e8ee;
+    --slf-soft: #f3f7fb;
+    background: #fff;
+    padding: {{ s.padding_top }}px 16px {{ s.padding_bottom }}px;
+  }
+
+  .slf__wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .slf__intro,
+  .slf__main {
+    min-width: 0;
+  }
+
+  .slf__intro-in {
+    position: sticky;
+    top: 170px;
+  }
+
+  .slf .slf__eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(7, 155, 248, 0.1);
+    color: var(--slf-blue) !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .slf .slf__h {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--slf-ink) !important;
+  }
+
+  .slf .slf__h span {
+    display: block;
+    color: var(--slf-blue) !important;
+  }
+
+  .slf .slf__sub {
+    margin: 16px 0 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--slf-text) !important;
+  }
+
+  .slf__contact {
+    position: relative;
+    margin-top: 30px;
+    padding: 24px;
+    border-radius: 20px;
+    background: radial-gradient(120% 100% at 90% 0%, #164a7c 0%, var(--slf-navy) 50%, var(--slf-navy-2) 100%);
+    box-shadow: 0 18px 40px rgba(8, 43, 74, 0.22);
+    overflow: hidden;
+  }
+
+  .slf__contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: rgba(7, 155, 248, 0.2);
+    color: #5cc0ff;
+  }
+
+  .slf__contact-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .slf .slf__contact-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+    color: #fff !important;
+  }
+
+  .slf .slf__contact-text {
+    margin: 6px 0 18px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #b9d3ea !important;
+  }
+
+  .slf .slf__contact-btn {
+    display: block;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--slf-blue);
+    color: #fff !important;
+    font-size: 15.5px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none !important;
+    word-break: break-word;
+    box-shadow: 0 10px 24px rgba(7, 155, 248, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .slf .slf__contact-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(7, 155, 248, 0.45);
+  }
+
+  .slf__contact-bottom {
+    display: none;
+  }
+
+  .slf__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .slf .slf__chip {
+    appearance: none;
+    margin: 0;
+    padding: 10px 18px;
+    border: 1px solid var(--slf-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--slf-text) !important;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .slf .slf__chip:hover {
+    border-color: var(--slf-blue);
+    color: var(--slf-blue) !important;
+  }
+
+  .slf .slf__chip.is-active {
+    background: var(--slf-navy);
+    border-color: var(--slf-navy);
+    color: #fff !important;
+  }
+
+  .slf__list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .slf__item {
+    border: 1px solid var(--slf-line);
+    border-radius: 18px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .slf__item[hidden] {
+    display: none;
+  }
+
+  .slf__item:hover {
+    border-color: #c9dbea;
+  }
+
+  .slf__item[open] {
+    border-color: rgba(7, 155, 248, 0.45);
+    box-shadow: 0 14px 34px rgba(8, 43, 74, 0.1);
+  }
+
+  .slf__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .slf__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .slf__q::marker {
+    content: '';
+  }
+
+  .slf__q:focus-visible {
+    outline: 2px solid var(--slf-blue);
+    outline-offset: 2px;
+    border-radius: 18px;
+  }
+
+  .slf__q-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .slf .slf__tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slf-blue) !important;
+  }
+
+  .slf .slf__q-title {
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+    color: var(--slf-ink) !important;
+  }
+
+  .slf__plus {
+    position: relative;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--slf-soft);
+    transition: background 0.2s ease, transform 0.25s ease;
+  }
+
+  .slf__plus::before,
+  .slf__plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 2.5px;
+    margin: -1.25px 0 0 -7px;
+    border-radius: 2px;
+    background: var(--slf-navy);
+    transition: transform 0.25s ease, background 0.2s ease;
+  }
+
+  .slf__plus::after {
+    transform: rotate(90deg);
+  }
+
+  .slf__item[open] .slf__plus {
+    background: var(--slf-blue);
+    transform: rotate(180deg);
+  }
+
+  .slf__item[open] .slf__plus::before,
+  .slf__item[open] .slf__plus::after {
+    background: #fff;
+  }
+
+  .slf__item[open] .slf__plus::after {
+    transform: rotate(0deg);
+  }
+
+  .slf .slf__a {
+    padding: 0 24px 24px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--slf-text) !important;
+  }
+
+  .slf .slf__a > *:first-child {
+    margin-top: 0;
+  }
+
+  .slf .slf__a > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .slf .slf__a p,
+  .slf .slf__a li {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit !important;
+  }
+
+  .slf .slf__a p {
+    margin: 0 0 12px;
+  }
+
+  .slf .slf__a ul,
+  .slf .slf__a ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+
+  .slf .slf__a li {
+    margin: 0 0 6px;
+  }
+
+  .slf .slf__a strong {
+    color: var(--slf-ink) !important;
+    font-weight: 700;
+  }
+
+  .slf .slf__a a {
+    color: var(--slf-blue) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .slf__wrap {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .slf__intro-in {
+      position: static;
+      text-align: center;
+    }
+
+    .slf .slf__h span {
+      display: inline;
+    }
+
+    .slf__intro .slf__contact {
+      display: none;
+    }
+
+    .slf__contact-bottom {
+      display: block;
+      margin-top: 8px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .slf .slf__eyebrow {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .slf .slf__h {
+      font-size: 32px;
+    }
+
+    .slf .slf__sub {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .slf__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin: 0 -16px 18px;
+      padding: 2px 16px;
+      scrollbar-width: none;
+    }
+
+    .slf__chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slf .slf__chip {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      font-size: 14.5px;
+    }
+
+    .slf__list {
+      gap: 10px;
+    }
+
+    .slf__item {
+      border-radius: 16px;
+    }
+
+    .slf__q {
+      gap: 12px;
+      padding: 18px 16px;
+    }
+
+    .slf .slf__tag {
+      font-size: 11px;
+    }
+
+    .slf .slf__q-title {
+      font-size: 17px;
+    }
+
+    .slf__plus {
+      width: 34px;
+      height: 34px;
+    }
+
+    .slf .slf__a {
+      padding: 0 16px 20px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "SICHERLUFT FAQ",
+  "tag": "section",
+  "class": "section sl-faq-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine Zeile über der Überschrift", "default": "FAQ" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Häufige Fragen" },
+    { "type": "text", "id": "accent", "label": "Überschrift (blauer Teil)", "default": "rund um SICHERLUFT" },
+    { "type": "text", "id": "subheading", "label": "Unterzeile", "default": "Alles Wichtige zu Funktion, Einsatz, Sicherheit und Versand – kurz und verständlich erklärt." },
+    { "type": "header", "content": "Kontakt-Karte" },
+    { "type": "text", "id": "contact_title", "label": "Titel", "default": "Noch Fragen?" },
+    { "type": "text", "id": "contact_text", "label": "Text", "default": "Schreiben Sie uns – wir helfen Ihnen persönlich weiter." },
+    { "type": "text", "id": "contact_email", "label": "E-Mail-Adresse", "info": "Leer lassen, um die Kontakt-Karte auszublenden." },
+    { "type": "header", "content": "Kategorien" },
+    { "type": "text", "id": "cat_all", "label": "Alle", "default": "Alle Fragen" },
+    { "type": "text", "id": "cat_1", "label": "Kategorie 1", "default": "Produkt & Funktion" },
+    { "type": "text", "id": "cat_2", "label": "Kategorie 2", "default": "Einrichtung & Platzierung" },
+    { "type": "text", "id": "cat_3", "label": "Kategorie 3", "default": "Alarm & Sicherheit" },
+    { "type": "text", "id": "cat_4", "label": "Kategorie 4", "default": "Bestellung & Versand" },
+    { "type": "header", "content": "Verhalten & Abstände" },
+    { "type": "checkbox", "id": "open_first", "label": "Erste Frage geöffnet anzeigen", "default": true },
+    { "type": "checkbox", "id": "single_open", "label": "Immer nur eine Frage offen", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "frage",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Kategorie",
+          "options": [
+            { "value": "1", "label": "Kategorie 1" },
+            { "value": "2", "label": "Kategorie 2" },
+            { "value": "3", "label": "Kategorie 3" },
+            { "value": "4", "label": "Kategorie 4" }
+          ],
+          "default": "1"
+        },
+        { "type": "text", "id": "question", "label": "Frage", "default": "Frage" },
+        { "type": "richtext", "id": "answer", "label": "Antwort", "default": "<p>Antwort</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "SICHERLUFT FAQ" }
+  ]
+}
+{% endschema %}
