@@ -9,7 +9,6 @@
  */
 {
   "sections": {
-    "sl_bundle_rabatt": {"type":"sl-bundle-rabatt","settings":{"reverse_order":true,"show_percent":true,"show_save":true,"save_label":"Sie sparen","accent":"#E02424","strike_text":"#4B5563","save_bg":"#E8F7EE","save_text_color":"#0B7A3B"}},
     "main": {
       "type": "shop-product-details",
       "blocks": {
@@ -37,12 +36,6 @@
             "custom_liquid": "<div style=\"display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:6px 0 10px;\">\n  <span style=\"color:#00B67A;font-size:17px;font-weight:700;letter-spacing:0;line-height:1;white-space:nowrap;\">\n    ★★★★★\n  </span>\n\n  <span style=\"font-size:13px;font-weight:600;color:#1A1A1A;line-height:1.2;white-space:nowrap;\">\n    4,8 von 5 · Kundenbewertungen\n  </span>\n</div>"
           }
         },
-        "sl_kundennote": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
-          }
-        },
         "price": {
           "type": "price",
           "settings": {
@@ -68,6 +61,12 @@
             "custom_save_text": "",
             "save_badge_display_type": "percentage",
             "custom_save_amount": ""
+          }
+        },
+        "sl_kundennote": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
           }
         },
         "product_description_sl": {
@@ -152,12 +151,6 @@
             "margin_bottom": 5
           }
         },
-        "sl_kundenstimme": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{%- assign sl_kunde = images['sicherluft-kundenstimme.jpg'] -%}\n<div class=\"sl-voice\">\n  {%- if sl_kunde != blank -%}\n    {{\n      sl_kunde\n      | image_url: width: 240\n      | image_tag:\n        widths: '120, 180, 240',\n        sizes: '(min-width: 750px) 92px, 60px',\n        alt: sl_kunde.alt,\n        loading: 'lazy',\n        class: 'sl-voice__img'\n    }}\n  {%- endif -%}\n  <blockquote class=\"sl-voice__text\">„Inzwischen haben wir einen SICHERLUFT 4-in-1-Melder im Wohnwagen und zwei im Haus – für uns nicht mehr wegzudenken. Klare Empfehlung, um sicher durch den Winter zu kommen!“</blockquote>\n  <p class=\"sl-voice__name\">Carsten M.<span>Kundenbewertung</span></p>\n</div>\n<style>\n  .sl-voice {\n    display: grid; grid-template-columns: 92px 1fr; grid-template-areas: \"img text\" \"img name\";\n    column-gap: 14px; row-gap: 6px; align-items: center;\n    margin: 2px 0 16px; padding: 12px 14px; background: #f4f8fb; border: 1px solid #dcebf7; border-radius: 14px;\n  }\n  .sl-voice .sl-voice__img { grid-area: img; width: 92px; height: 92px; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #079bf8; }\n  .sl-voice .sl-voice__text { grid-area: text; align-self: end; margin: 0; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.45; font-style: italic; color: #1f2d3a !important; quotes: none; }\n  .sl-voice .sl-voice__text::before, .sl-voice .sl-voice__text::after { content: none; }\n  .sl-voice .sl-voice__name { grid-area: name; align-self: start; margin: 0; font-size: 13px; line-height: 1.3; font-weight: 700 !important; color: #082b4a !important; }\n  .sl-voice .sl-voice__name span { display: inline; margin-left: 8px; font-weight: 500 !important; color: #6b7f92 !important; }\n  @media screen and (max-width: 749px) {\n    .sl-voice { grid-template-columns: 60px 1fr; grid-template-areas: \"img name\" \"text text\"; row-gap: 10px; padding: 11px 12px; }\n    .sl-voice .sl-voice__img { width: 60px; height: 60px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #079bf8; }\n    .sl-voice .sl-voice__name { align-self: center; font-size: 14px; }\n    .sl-voice .sl-voice__name span { display: block; margin: 2px 0 0; font-size: 12px; }\n    .sl-voice .sl-voice__text { align-self: start; font-size: 13.5px; line-height: 1.42; }\n  }\n</style>"
-          }
-        },
         "viewer_notice_RxmMNQ": {
           "type": "viewer_notice",
           "settings": {
@@ -179,6 +172,12 @@
             "use_icon": false,
             "custom_icon": "",
             "icon_size": 16
+          }
+        },
+        "sl_kundenstimme": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign sl_kunde = images['sicherluft-kundenstimme.jpg'] -%}\n<div class=\"sl-voice\">\n  {%- if sl_kunde != blank -%}\n    {{\n      sl_kunde\n      | image_url: width: 240\n      | image_tag:\n        widths: '120, 180, 240',\n        sizes: '(min-width: 750px) 92px, 60px',\n        alt: sl_kunde.alt,\n        loading: 'lazy',\n        class: 'sl-voice__img'\n    }}\n  {%- endif -%}\n  <blockquote class=\"sl-voice__text\">„Inzwischen haben wir einen SICHERLUFT 4-in-1-Melder im Wohnwagen und zwei im Haus – für uns nicht mehr wegzudenken. Klare Empfehlung, um sicher durch den Winter zu kommen!“</blockquote>\n  <p class=\"sl-voice__name\">Carsten M.<span>Kundenbewertung</span></p>\n</div>\n<style>\n  .sl-voice {\n    display: grid; grid-template-columns: 92px 1fr; grid-template-areas: \"img text\" \"img name\";\n    column-gap: 14px; row-gap: 6px; align-items: center;\n    margin: 2px 0 16px; padding: 12px 14px; background: #f4f8fb; border: 1px solid #dcebf7; border-radius: 14px;\n  }\n  .sl-voice .sl-voice__img { grid-area: img; width: 92px; height: 92px; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #079bf8; }\n  .sl-voice .sl-voice__text { grid-area: text; align-self: end; margin: 0; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.45; font-style: italic; color: #1f2d3a !important; quotes: none; }\n  .sl-voice .sl-voice__text::before, .sl-voice .sl-voice__text::after { content: none; }\n  .sl-voice .sl-voice__name { grid-area: name; align-self: start; margin: 0; font-size: 13px; line-height: 1.3; font-weight: 700 !important; color: #082b4a !important; }\n  .sl-voice .sl-voice__name span { display: inline; margin-left: 8px; font-weight: 500 !important; color: #6b7f92 !important; }\n  @media screen and (max-width: 749px) {\n    .sl-voice { grid-template-columns: 60px 1fr; grid-template-areas: \"img name\" \"text text\"; row-gap: 10px; padding: 11px 12px; }\n    .sl-voice .sl-voice__img { width: 60px; height: 60px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #079bf8; }\n    .sl-voice .sl-voice__name { align-self: center; font-size: 14px; }\n    .sl-voice .sl-voice__name span { display: block; margin: 2px 0 0; font-size: 12px; }\n    .sl-voice .sl-voice__text { align-self: start; font-size: 13.5px; line-height: 1.42; }\n  }\n</style>"
           }
         },
         "kaching_bundles_app_block_yqn3Pa": {
@@ -215,7 +214,7 @@
             "description_color": "#e90f0f",
             "description_opacity": 0.8,
             "show_icon": false,
-            "custom_icon": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" class=\"bi bi-stars\"><path d=\"M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z\"></path></svg>",
+            "custom_icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" class=\"bi bi-stars\"><path d=\"M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z\"></path></svg>",
             "icon_color": "#333333",
             "icon_size": 20,
             "icon_spacing": 8,
@@ -244,6 +243,7 @@
           "settings": {
             "notice_text_before": "Versand in 1–3 Werktagen",
             "notice_text_after": "",
+            "show_date": false,
             "days_ahead": 12,
             "show_suffix": true,
             "custom_shipping_text": "#0f0101",
@@ -261,8 +261,7 @@
             "container_margin_top": 4,
             "container_margin_bottom": -10,
             "enable_animation": true,
-            "suffix_text": ".",
-            "show_date": false
+            "suffix_text": "."
           }
         },
         "add_to_cart": {
@@ -427,32 +426,21 @@
         "enable_full_width_image": false
       }
     },
+    "sl_bundle_rabatt": {
+      "type": "sl-bundle-rabatt",
+      "settings": {
+        "reverse_order": true,
+        "show_percent": true,
+        "show_save": true,
+        "save_label": "Sie sparen",
+        "accent": "#e02424",
+        "strike_text": "#4b5563",
+        "save_bg": "#e8f7ee",
+        "save_text_color": "#0b7a3b"
+      }
+    },
     "1790371908c3753d6d": {
       "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_a6458d1_aHxTee": {
-          "type": "ai_gen_block_a6458d1",
-          "settings": {
-            "kicker": "Wissen & Sicherheit",
-            "title": "Besorgniserregende Zahlen in deutschen Wohnmobilen und Häusern - warum Vorsorge so wichtig ist.",
-            "subtitle": "Unsichtbar, geruchlos, gefährlich – Kohlenmonoxid kann unbemerkt zur ernsten Gefahr werden.",
-            "author_portrait": "shopify://shop_images/IMG_4404.jpg",
-            "author_name": "Dr. Johannes Friedrich Albrecht-Hohenberg",
-            "publish_date": "25. September 2026",
-            "desktop_width_percent": 50,
-            "body_font": "assistant_n4",
-            "background_color": "#ffffff",
-            "text_color": "#20201d",
-            "muted_color": "#59564f",
-            "rule_color": "#c9c3b8",
-            "accent_color": "#075b91"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_a6458d1_aHxTee"
-      ],
       "settings": {}
     },
     "image_with_text_cQdijb": {
@@ -612,7 +600,22 @@
         "image_padding": 0
       }
     },
-    "image_with_text_sl_wohnwagen": {"type":"image-with-text","blocks":{"subtitle_slww":{"type":"subtitle","settings":{"subtitle_text":"Wenig Raum, mehrere Gasquellen – und nachts schlafen Sie nur wenige Meter daneben.","subtitle_size":1.8,"subtitle_color":"#333333","margin_top":0,"margin_bottom":0}},"paragraph_slww":{"type":"paragraph","settings":{"paragraph_text":"<p>Im Wohnwagen und Wohnmobil liegen Gasflaschen, Gasherd und Gasheizung auf engstem Raum zusammen. Weil das Luftvolumen so klein ist, steigt die Konzentration von Kohlenmonoxid oder Gas dort schneller an als in einem Haus. Auch ein Grill oder Heizstrahler im Vorzelt kann Kohlenmonoxid freisetzen.</p><p>SICHERLUFT erkennt neben Kohlenmonoxid auch <strong>Propan bzw. Flüssiggas</strong> – also genau das Gas, mit dem unterwegs gekocht und geheizt wird. Unsere Empfehlung: ein Gerät im Wohn- und Küchenbereich und eines in der Nähe des Schlafplatzes.</p>","margin_top":0,"margin_bottom":0,"paragraph_color":"#333333"}}},"block_order":["subtitle_slww","paragraph_slww"],"name":"Image with Text","settings":{"use_theme_colors":true,"image_position":"right","text_align":"left","column_width":50,"padding_top":30,"padding_bottom":30,"container_padding":20,"content_spacing":30,"desktop_content_spacing":40,"section_border_radius":0,"heading":"Unterwegs genauso wichtig:","heading_accent":"SICHERLUFT IM WOHNWAGEN","image":"shopify://shop_images/sicherluft-wohnwagen-platzierung.jpg","heading_font_size_mobile":2.6,"heading_font_size_desktop":3.6,"accent_font_size_mobile":2.6,"accent_font_size_desktop":3.6,"text_font_size_mobile":1.7,"text_font_size_desktop":1.8,"content_elements_spacing":15,"desktop_content_elements_spacing":15,"heading_bottom_margin":0,"desktop_heading_bottom_margin":0,"text_bottom_margin":0,"desktop_text_bottom_margin":0,"text_padding_vertical":0,"text_padding_left":0,"text_padding_right":0,"mobile_text_padding_vertical":0,"mobile_text_padding_horizontal":0,"button_padding_vertical":12,"button_padding_horizontal":24,"button_border_radius":4,"background_color":"#ffffff","use_gradient":false,"gradient_start_color":"#f5f5f5","gradient_end_color":"#ffffff","gradient_angle":90,"heading_color":"#333333","accent_color":"#ef4a65","text_color":"#555555","button_bg_color":"#ef4a65","button_text_color":"#ffffff","image_max_width":800,"image_max_height":0,"image_border_radius":8,"image_padding":0}},
+    "sl_cta_1": {
+      "type": "sl-kauf-cta",
+      "settings": {
+        "product": "sicherluft-4-in-1-co-gasmelder",
+        "style": "light",
+        "heading": "Jetzt Ihre Familie schützen",
+        "rating_text": "4,8/5 · über 500 Bewertungen",
+        "subtext": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan",
+        "button_label": "In den Warenkorb",
+        "loading_label": "Wird hinzugefügt …",
+        "change_label": "Anderes Set wählen",
+        "trust_text": "✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
     "image_with_text_89kTB8": {
       "type": "image-with-text",
       "blocks": {
@@ -689,6 +692,100 @@
         "image_max_height": 0,
         "image_border_radius": 8,
         "image_padding": 0
+      }
+    },
+    "image_with_text_sl_wohnwagen": {
+      "type": "image-with-text",
+      "blocks": {
+        "subtitle_slww": {
+          "type": "subtitle",
+          "settings": {
+            "subtitle_text": "Wenig Raum, mehrere Gasquellen – und nachts schlafen Sie nur wenige Meter daneben.",
+            "subtitle_size": 1.8,
+            "subtitle_color": "#333333",
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "paragraph_slww": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph_text": "<p>Im Wohnwagen und Wohnmobil liegen Gasflaschen, Gasherd und Gasheizung auf engstem Raum zusammen. Weil das Luftvolumen so klein ist, steigt die Konzentration von Kohlenmonoxid oder Gas dort schneller an als in einem Haus. Auch ein Grill oder Heizstrahler im Vorzelt kann Kohlenmonoxid freisetzen.</p><p>SICHERLUFT erkennt neben Kohlenmonoxid auch <strong>Propan bzw. Flüssiggas</strong> – also genau das Gas, mit dem unterwegs gekocht und geheizt wird. Unsere Empfehlung: ein Gerät im Wohn- und Küchenbereich und eines in der Nähe des Schlafplatzes.</p>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "paragraph_color": "#333333"
+          }
+        }
+      },
+      "block_order": [
+        "subtitle_slww",
+        "paragraph_slww"
+      ],
+      "name": "Image with Text",
+      "settings": {
+        "use_theme_colors": true,
+        "image_position": "right",
+        "text_align": "left",
+        "column_width": 50,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "container_padding": 20,
+        "content_spacing": 30,
+        "desktop_content_spacing": 40,
+        "section_border_radius": 0,
+        "heading": "Unterwegs genauso wichtig:",
+        "heading_accent": "SICHERLUFT IM WOHNWAGEN",
+        "image": "shopify://shop_images/sicherluft-wohnwagen-platzierung.jpg",
+        "heading_font_size_mobile": 2.6,
+        "heading_font_size_desktop": 3.6,
+        "accent_font_size_mobile": 2.6,
+        "accent_font_size_desktop": 3.6,
+        "text_font_size_mobile": 1.7,
+        "text_font_size_desktop": 1.8,
+        "content_elements_spacing": 15,
+        "desktop_content_elements_spacing": 15,
+        "heading_bottom_margin": 0,
+        "desktop_heading_bottom_margin": 0,
+        "text_bottom_margin": 0,
+        "desktop_text_bottom_margin": 0,
+        "text_padding_vertical": 0,
+        "text_padding_left": 0,
+        "text_padding_right": 0,
+        "mobile_text_padding_vertical": 0,
+        "mobile_text_padding_horizontal": 0,
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 24,
+        "button_border_radius": 4,
+        "background_color": "#ffffff",
+        "use_gradient": false,
+        "gradient_start_color": "#f5f5f5",
+        "gradient_end_color": "#ffffff",
+        "gradient_angle": 90,
+        "heading_color": "#333333",
+        "accent_color": "#ef4a65",
+        "text_color": "#555555",
+        "button_bg_color": "#ef4a65",
+        "button_text_color": "#ffffff",
+        "image_max_width": 800,
+        "image_max_height": 0,
+        "image_border_radius": 8,
+        "image_padding": 0
+      }
+    },
+    "sl_cta_2": {
+      "type": "sl-kauf-cta",
+      "settings": {
+        "product": "sicherluft-4-in-1-co-gasmelder",
+        "style": "dark",
+        "heading": "Zuhause & Wohnwagen absichern",
+        "rating_text": "4,8/5 · über 500 Bewertungen",
+        "subtext": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan",
+        "button_label": "In den Warenkorb",
+        "loading_label": "Wird hinzugefügt …",
+        "change_label": "Anderes Set wählen",
+        "trust_text": "✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung",
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     },
     "co_ppm_explainer_jTaDVy": {
@@ -824,6 +921,94 @@
         "max_width": 1200
       }
     },
+    "sl_cta_3": {
+      "type": "sl-kauf-cta",
+      "settings": {
+        "product": "sicherluft-4-in-1-co-gasmelder",
+        "style": "light",
+        "heading": "Werte sehen, bevor es kritisch wird",
+        "rating_text": "4,8/5 · über 500 Bewertungen",
+        "subtext": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan",
+        "button_label": "In den Warenkorb",
+        "loading_label": "Wird hinzugefügt …",
+        "change_label": "Anderes Set wählen",
+        "trust_text": "✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "content_tabs_MBQayc": {
+      "type": "content-tabs",
+      "blocks": {
+        "tab_3rVgQb": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Im Vergleich",
+            "content_layout": "two_column",
+            "first_content_type": "image",
+            "first_title": "Einfacher CO-Melder",
+            "first_text_content": "",
+            "first_image": "shopify://shop_images/AF41383F-CA82-4DED-9D0C-321ED3EAE5EA.png",
+            "first_bullet_points": "",
+            "first_benefits": "",
+            "second_content_type": "image",
+            "second_title": "SICHERLUFT",
+            "second_text_content": "",
+            "second_image": "shopify://shop_images/78202F6F-C2C3-4920-827E-9D856BB2A246.png",
+            "second_bullet_points": "",
+            "second_benefits": "Improves user experience, Saves time and effort, Provides excellent value"
+          }
+        }
+      },
+      "block_order": [
+        "tab_3rVgQb"
+      ],
+      "disabled": true,
+      "name": "Vergleich",
+      "settings": {
+        "heading": "Nicht jeder Melder",
+        "accent_text": "überwacht dasselbe.",
+        "subheading": "<p><strong>Ein einfacher Melder und SICHERLUFT lösen nicht dieselbe Aufgabe.</strong></p>",
+        "tab_style": "pills",
+        "use_theme_colors": true,
+        "heading_color": "#000000",
+        "subheading_color": "#666666",
+        "accent_color": "#ff6b35",
+        "use_accent_gradient": false,
+        "accent_gradient_start_color": "#ef4a65",
+        "accent_gradient_end_color": "#ff6b9d",
+        "accent_gradient_angle": 45,
+        "accent_font_family": "inherit",
+        "accent_font_style": "normal",
+        "accent_font_weight": "inherit",
+        "text_color": "#333333",
+        "background_color": "#ffffff",
+        "tab_active_color": "#ff6b35",
+        "tab_inactive_color": "#666666",
+        "tab_active_bg": "#ff6b35",
+        "button_text_color": "#ffffff",
+        "content_title_color": "#333333",
+        "benefit_text_color": "#333333",
+        "border_color": "#e5e5e5",
+        "heading_font_size": 36,
+        "subheading_font_size": 18,
+        "content_font_size": 18,
+        "content_title_font_size": 22,
+        "tab_font_size": 16,
+        "benefit_font_size": 16,
+        "bullet_font_size": 16,
+        "section_padding_top": 30,
+        "section_padding_bottom": 30,
+        "content_max_width": 1000,
+        "image_max_width": 600,
+        "image_with_text_width": 400,
+        "image_wrapper_width": 200,
+        "mobile_full_width_images": false,
+        "tab_border_radius": 0,
+        "image_border_radius": 8,
+        "mobile_image_text_gap": 24
+      }
+    },
     "sl_vergleich": {
       "type": "sl-vergleich",
       "blocks": {
@@ -839,7 +1024,8 @@
           "type": "punkt",
           "settings": {
             "side": "links",
-            "title": "Warnt erst bei kritischer Situation"
+            "title": "Warnt erst bei kritischer Situation",
+            "text": ""
           }
         },
         "punkt_3": {
@@ -917,80 +1103,23 @@
         "padding_bottom": 48
       }
     },
-    "content_tabs_MBQayc": {
-      "disabled": true,
-      "type": "content-tabs",
-      "blocks": {
-        "tab_3rVgQb": {
-          "type": "tab",
-          "settings": {
-            "tab_title": "Im Vergleich",
-            "content_layout": "two_column",
-            "first_content_type": "image",
-            "first_title": "Einfacher CO-Melder",
-            "first_text_content": "",
-            "first_image": "shopify://shop_images/AF41383F-CA82-4DED-9D0C-321ED3EAE5EA.png",
-            "first_bullet_points": "",
-            "first_benefits": "",
-            "second_content_type": "image",
-            "second_title": "SICHERLUFT",
-            "second_text_content": "",
-            "second_image": "shopify://shop_images/78202F6F-C2C3-4920-827E-9D856BB2A246.png",
-            "second_bullet_points": "",
-            "second_benefits": "Improves user experience, Saves time and effort, Provides excellent value"
-          }
-        }
-      },
-      "block_order": [
-        "tab_3rVgQb"
-      ],
-      "name": "Vergleich",
+    "sl_cta_4": {
+      "type": "sl-kauf-cta",
       "settings": {
-        "heading": "Nicht jeder Melder",
-        "accent_text": "überwacht dasselbe.",
-        "subheading": "<p><strong>Ein einfacher Melder und SICHERLUFT lösen nicht dieselbe Aufgabe.</strong></p>",
-        "tab_style": "pills",
-        "use_theme_colors": true,
-        "heading_color": "#000000",
-        "subheading_color": "#666666",
-        "accent_color": "#ff6b35",
-        "use_accent_gradient": false,
-        "accent_gradient_start_color": "#ef4a65",
-        "accent_gradient_end_color": "#ff6b9d",
-        "accent_gradient_angle": 45,
-        "accent_font_family": "inherit",
-        "accent_font_style": "normal",
-        "accent_font_weight": "inherit",
-        "text_color": "#333333",
-        "background_color": "#ffffff",
-        "tab_active_color": "#ff6b35",
-        "tab_inactive_color": "#666666",
-        "tab_active_bg": "#ff6b35",
-        "button_text_color": "#ffffff",
-        "content_title_color": "#333333",
-        "benefit_text_color": "#333333",
-        "border_color": "#e5e5e5",
-        "heading_font_size": 36,
-        "subheading_font_size": 18,
-        "content_font_size": 18,
-        "content_title_font_size": 22,
-        "tab_font_size": 16,
-        "benefit_font_size": 16,
-        "bullet_font_size": 16,
-        "section_padding_top": 30,
-        "section_padding_bottom": 30,
-        "content_max_width": 1000,
-        "image_max_width": 600,
-        "image_with_text_width": 400,
-        "image_wrapper_width": 200,
-        "mobile_full_width_images": false,
-        "tab_border_radius": 0,
-        "image_border_radius": 8,
-        "mobile_image_text_gap": 24
+        "product": "sicherluft-4-in-1-co-gasmelder",
+        "style": "dark",
+        "heading": "Mehr im Blick als ein Standard-Melder",
+        "rating_text": "4,8/5 · über 500 Bewertungen",
+        "subtext": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan",
+        "button_label": "In den Warenkorb",
+        "loading_label": "Wird hinzugefügt …",
+        "change_label": "Anderes Set wählen",
+        "trust_text": "✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung",
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     },
     "steps_CGw4ar": {
-      "custom_css": [".results-steps-section{box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}", ".results-steps-section .step-card{border:0!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(8,43,74,.1),0 1px 3px rgba(8,43,74,.06)!important}", ".step-image-container{--image-bg-color:#fff!important}", ".results-steps-section .number-icon{border:0!important;background:#082b4a!important;color:#fff!important}"],
       "type": "steps",
       "blocks": {
         "step_gxjCCX": {
@@ -1029,6 +1158,12 @@
         "step_btAkYm",
         "step_AhnR3Y"
       ],
+      "custom_css": [
+        ".results-steps-section {box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax);}",
+        ".results-steps-section .step-card {border: 0 !important; border-radius: 16px !important; box-shadow: 0 10px 30px rgba(8, 43, 74, 0.1), 0 1px 3px rgba(8, 43, 74, 0.06) !important;}",
+        ".step-image-container {--image-bg-color: #fff !important;}",
+        ".results-steps-section .number-icon {border: 0 !important; background: #082b4a !important; color: #fff !important;}"
+      ],
       "name": "So funktioniert's",
       "settings": {
         "use_theme_colors": true,
@@ -1063,63 +1198,6 @@
         "description_color": "#000000",
         "card_border_radius": 12,
         "card_border_color": "#e0e0e0"
-      }
-    },
-    "benefits_carousel_h48fg6": {
-      "type": "benefits-carousel",
-      "blocks": {
-        "benefit_j7Ngtm": {
-          "type": "benefit",
-          "settings": {
-            "benefit_text": "Rund um die Uhr geschützt"
-          }
-        },
-        "benefit_tHKfy8": {
-          "type": "benefit",
-          "settings": {
-            "benefit_text": "Werte jederzeit im Blick"
-          }
-        },
-        "benefit_A4VCRq": {
-          "type": "benefit",
-          "settings": {
-            "benefit_text": "Warnt frühzeitig bei CO & Gas"
-          }
-        },
-        "benefit_gdxwGd": {
-          "type": "benefit",
-          "settings": {
-            "benefit_text": "Einstecken. Fertig. Sicher."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_j7Ngtm",
-        "benefit_tHKfy8",
-        "benefit_A4VCRq",
-        "benefit_gdxwGd"
-      ],
-      "settings": {
-        "heading": "WARUM MENSCHEN SICH FÜR ZUSÄTZLICHE LUFTÜBERWACHUNG ENTSCHEIDEN",
-        "empty_text": "",
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "scroll_speed": 55,
-        "heading_size": 26,
-        "heading_size_mobile": 20,
-        "heading_color": "#020416",
-        "heading_gradient_start": "#dcefff",
-        "heading_gradient_end": "#0794f8",
-        "use_theme_colors": true,
-        "background_color": "#ef4a65",
-        "border_start_color": "#ef4a65",
-        "border_end_color": "#ffb1be",
-        "item_background": "#020416",
-        "item_text_color": "#020416",
-        "item_border_start": "#ffb1be",
-        "item_border_end": "#ef4a65",
-        "item_font_size_mobile": 15,
-        "empty_text_color": "#020416"
       }
     },
     "17898867041cf22374": {
@@ -1373,12 +1451,6 @@
             "custom_liquid": "<div style=\"display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:6px 0 10px;\">\n  <span style=\"color:#00B67A;font-size:17px;font-weight:700;letter-spacing:0;line-height:1;white-space:nowrap;\">\n    ★★★★★\n  </span>\n\n  <span style=\"font-size:13px;font-weight:600;color:#1A1A1A;line-height:1.2;white-space:nowrap;\">\n    4,8 von 5 · Kundenbewertungen\n  </span>\n</div>"
           }
         },
-        "sl_kundennote": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
-          }
-        },
         "price_bff3DD": {
           "type": "price",
           "settings": {
@@ -1404,6 +1476,12 @@
             "custom_save_text": "",
             "save_badge_display_type": "percentage",
             "custom_save_amount": ""
+          }
+        },
+        "sl_kundennote": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"sl-note-anchor\">\n  <div class=\"sl-note\" role=\"img\" aria-label=\"SICHERLUFT Kundennote 1,2: sehr gut, aus über 500 Kundenbewertungen\">\n    <div class=\"sl-note__hd\">\n      <span class=\"sl-note__brand\">SICHERLUFT</span>\n      <span class=\"sl-note__title\">KUNDENNOTE</span>\n    </div>\n    <div class=\"sl-note__body\">\n      <span class=\"sl-note__q\">SEHR GUT</span>\n      <span class=\"sl-note__g\">1,2</span>\n      <span class=\"sl-note__s\">aus über 500 Kundenbewertungen</span>\n    </div>\n    <div class=\"sl-note__ft\"><span>GAS &amp; CO</span><span>{{ 'now' | date: '%m/%Y' }}</span></div>\n  </div>\n</div>\n<style>\n  .sl-note-anchor { position: relative; align-self: stretch; width: 100%; height: 0; margin: 0; z-index: 2; }\n  .sl-note {\n    --w: 150px;\n    position: absolute; right: 0; top: -68px; width: var(--w);\n    border-radius: calc(var(--w) * .06); overflow: hidden; background: #fff; text-align: center;\n    box-shadow: 0 0 0 2px #082b4a, 0 12px 26px rgba(8, 43, 74, .2);\n    font-family: var(--font-body-family, inherit); line-height: 1.05; transform: rotate(2deg);\n  }\n  .sl-note span { display: block; }\n  .sl-note__hd { background: #082b4a; color: #fff; padding: calc(var(--w) * .055) 4px calc(var(--w) * .045); }\n  .sl-note__brand { font-size: calc(var(--w) * .055); font-weight: 700; letter-spacing: .24em; color: #7cc8ff !important; }\n  .sl-note__title { font-size: calc(var(--w) * .1); font-weight: 800; letter-spacing: .04em; margin-top: 2px; color: #fff !important; }\n  .sl-note__body { padding: calc(var(--w) * .07) 6px calc(var(--w) * .06); }\n  .sl-note__q { font-size: calc(var(--w) * .12); font-weight: 800; color: #082b4a !important; letter-spacing: .02em; }\n  .sl-note__g { font-size: calc(var(--w) * .38); font-weight: 800; line-height: .95; color: #079bf8 !important; letter-spacing: -.03em; margin: calc(var(--w) * .02) 0 calc(var(--w) * .03); text-shadow: 0 3px 0 rgba(8, 43, 74, .12); }\n  .sl-note__s { font-size: calc(var(--w) * .062); font-weight: 600; color: #4d6378 !important; line-height: 1.25; }\n  .sl-note__ft span { color: #cfe6fa !important; }\n  .sl-note__ft { display: flex; justify-content: space-between; background: #082b4a; color: #cfe6fa; font-size: calc(var(--w) * .056); font-weight: 700; letter-spacing: .12em; padding: calc(var(--w) * .045) calc(var(--w) * .07); }\n  #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 170px; box-sizing: border-box; }\n  @media screen and (max-width: 749px) {\n    .sl-note { --w: 116px; top: -26px; }\n    #shopify-section-{{ section.id }} .product-bullet-list { padding-right: 124px; min-height: 122px; }\n  }\n</style>"
           }
         },
         "product_description_knHKPw": {
@@ -1488,12 +1566,6 @@
             "margin_bottom": 5
           }
         },
-        "sl_kundenstimme": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{%- assign sl_kunde = images['sicherluft-kundenstimme.jpg'] -%}\n<div class=\"sl-voice\">\n  {%- if sl_kunde != blank -%}\n    {{\n      sl_kunde\n      | image_url: width: 240\n      | image_tag:\n        widths: '120, 180, 240',\n        sizes: '(min-width: 750px) 92px, 60px',\n        alt: sl_kunde.alt,\n        loading: 'lazy',\n        class: 'sl-voice__img'\n    }}\n  {%- endif -%}\n  <blockquote class=\"sl-voice__text\">„Inzwischen haben wir einen SICHERLUFT 4-in-1-Melder im Wohnwagen und zwei im Haus – für uns nicht mehr wegzudenken. Klare Empfehlung, um sicher durch den Winter zu kommen!“</blockquote>\n  <p class=\"sl-voice__name\">Carsten M.<span>Kundenbewertung</span></p>\n</div>\n<style>\n  .sl-voice {\n    display: grid; grid-template-columns: 92px 1fr; grid-template-areas: \"img text\" \"img name\";\n    column-gap: 14px; row-gap: 6px; align-items: center;\n    margin: 2px 0 16px; padding: 12px 14px; background: #f4f8fb; border: 1px solid #dcebf7; border-radius: 14px;\n  }\n  .sl-voice .sl-voice__img { grid-area: img; width: 92px; height: 92px; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #079bf8; }\n  .sl-voice .sl-voice__text { grid-area: text; align-self: end; margin: 0; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.45; font-style: italic; color: #1f2d3a !important; quotes: none; }\n  .sl-voice .sl-voice__text::before, .sl-voice .sl-voice__text::after { content: none; }\n  .sl-voice .sl-voice__name { grid-area: name; align-self: start; margin: 0; font-size: 13px; line-height: 1.3; font-weight: 700 !important; color: #082b4a !important; }\n  .sl-voice .sl-voice__name span { display: inline; margin-left: 8px; font-weight: 500 !important; color: #6b7f92 !important; }\n  @media screen and (max-width: 749px) {\n    .sl-voice { grid-template-columns: 60px 1fr; grid-template-areas: \"img name\" \"text text\"; row-gap: 10px; padding: 11px 12px; }\n    .sl-voice .sl-voice__img { width: 60px; height: 60px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #079bf8; }\n    .sl-voice .sl-voice__name { align-self: center; font-size: 14px; }\n    .sl-voice .sl-voice__name span { display: block; margin: 2px 0 0; font-size: 12px; }\n    .sl-voice .sl-voice__text { align-self: start; font-size: 13.5px; line-height: 1.42; }\n  }\n</style>"
-          }
-        },
         "viewer_notice_BgdB3V": {
           "type": "viewer_notice",
           "settings": {
@@ -1515,6 +1587,12 @@
             "use_icon": false,
             "custom_icon": "",
             "icon_size": 16
+          }
+        },
+        "sl_kundenstimme": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign sl_kunde = images['sicherluft-kundenstimme.jpg'] -%}\n<div class=\"sl-voice\">\n  {%- if sl_kunde != blank -%}\n    {{\n      sl_kunde\n      | image_url: width: 240\n      | image_tag:\n        widths: '120, 180, 240',\n        sizes: '(min-width: 750px) 92px, 60px',\n        alt: sl_kunde.alt,\n        loading: 'lazy',\n        class: 'sl-voice__img'\n    }}\n  {%- endif -%}\n  <blockquote class=\"sl-voice__text\">„Inzwischen haben wir einen SICHERLUFT 4-in-1-Melder im Wohnwagen und zwei im Haus – für uns nicht mehr wegzudenken. Klare Empfehlung, um sicher durch den Winter zu kommen!“</blockquote>\n  <p class=\"sl-voice__name\">Carsten M.<span>Kundenbewertung</span></p>\n</div>\n<style>\n  .sl-voice {\n    display: grid; grid-template-columns: 92px 1fr; grid-template-areas: \"img text\" \"img name\";\n    column-gap: 14px; row-gap: 6px; align-items: center;\n    margin: 2px 0 16px; padding: 12px 14px; background: #f4f8fb; border: 1px solid #dcebf7; border-radius: 14px;\n  }\n  .sl-voice .sl-voice__img { grid-area: img; width: 92px; height: 92px; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #079bf8; }\n  .sl-voice .sl-voice__text { grid-area: text; align-self: end; margin: 0; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.45; font-style: italic; color: #1f2d3a !important; quotes: none; }\n  .sl-voice .sl-voice__text::before, .sl-voice .sl-voice__text::after { content: none; }\n  .sl-voice .sl-voice__name { grid-area: name; align-self: start; margin: 0; font-size: 13px; line-height: 1.3; font-weight: 700 !important; color: #082b4a !important; }\n  .sl-voice .sl-voice__name span { display: inline; margin-left: 8px; font-weight: 500 !important; color: #6b7f92 !important; }\n  @media screen and (max-width: 749px) {\n    .sl-voice { grid-template-columns: 60px 1fr; grid-template-areas: \"img name\" \"text text\"; row-gap: 10px; padding: 11px 12px; }\n    .sl-voice .sl-voice__img { width: 60px; height: 60px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #079bf8; }\n    .sl-voice .sl-voice__name { align-self: center; font-size: 14px; }\n    .sl-voice .sl-voice__name span { display: block; margin: 2px 0 0; font-size: 12px; }\n    .sl-voice .sl-voice__text { align-self: start; font-size: 13.5px; line-height: 1.42; }\n  }\n</style>"
           }
         },
         "kaching_bundles_app_block_4N8LAR": {
@@ -1551,7 +1629,7 @@
             "description_color": "#e90f0f",
             "description_opacity": 0.8,
             "show_icon": false,
-            "custom_icon": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" class=\"bi bi-stars\"><path d=\"M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z\"></path></svg>",
+            "custom_icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" class=\"bi bi-stars\"><path d=\"M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828l.645-1.937zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.734 1.734 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.734 1.734 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.734 1.734 0 0 0 3.407 2.31l.387-1.162zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L10.863.1z\"></path></svg>",
             "icon_color": "#333333",
             "icon_size": 20,
             "icon_spacing": 8,
@@ -1580,6 +1658,7 @@
           "settings": {
             "notice_text_before": "Versand in 1–3 Werktagen",
             "notice_text_after": "",
+            "show_date": false,
             "days_ahead": 12,
             "show_suffix": true,
             "custom_shipping_text": "#0f0101",
@@ -1597,8 +1676,7 @@
             "container_margin_top": 4,
             "container_margin_bottom": -10,
             "enable_animation": true,
-            "suffix_text": ".",
-            "show_date": false
+            "suffix_text": "."
           }
         },
         "add_to_cart_U9XgQ6": {
@@ -1785,32 +1863,7 @@
         "enable_full_width_image": false
       }
     },
-    "sicherluft_garantie_8FzNx9": {
-      "type": "sicherluft-garantie",
-      "name": "SICHERLUFT Garantie",
-      "settings": {
-        "badge_text": "SICHERE ZAHLUNG",
-        "heading": "Ihre Sicherheit ist uns wichtig",
-        "description": "Bezahlen Sie Ihren Einkauf bei SICHERLUFT sicher und bequem. Ihre Zahlungsdaten werden verschlüsselt übertragen und vertraulich behandelt.",
-        "button_text": "",
-        "button_link": "",
-        "trust_1": "Sichere, verschlüsselte Zahlung",
-        "trust_2": "Vertrauenswürdige Zahlungsarten",
-        "trust_3": "Schutz deiner Zahlungsdaten",
-        "background_color": "#ffffff",
-        "accent_color": "#1a4ed8",
-        "button_color": "#0f2a7a",
-        "button_text_color": "#ffffff",
-        "text_color": "#111827",
-        "description_color": "#6b7280",
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "button_radius": 0
-      }
-    },
-    "sl_faq": {"type":"sl-faq","blocks":{"frage_1":{"type":"frage","settings":{"category":"1","question":"Welche Werte erkennt SICHERLUFT?","answer":"<p>SICHERLUFT überwacht <strong>Kohlenmonoxid (CO)</strong> und <strong>brennbare Gase</strong> wie Erdgas (Methan) und Propan bzw. Flüssiggas (LPG). Zusätzlich zeigt das Display die <strong>Raumtemperatur</strong> und die <strong>Luftfeuchtigkeit</strong> an.</p><p>Sie haben damit vier Werte in einem Gerät im Blick – direkt am Display, ohne App.</p>"}},"frage_2":{"type":"frage","settings":{"category":"1","question":"Was zeigt das Display genau an?","answer":"<p>Auf dem Display sehen Sie jederzeit den <strong>CO-Wert in ppm</strong> (Teile pro Million), den Wert für <strong>brennbare Gase in %UEG</strong> (auf dem Display „%LEL“), die <strong>Temperatur in °C</strong> und die <strong>Luftfeuchtigkeit in %</strong>.</p><p>Darunter zeigen drei Leuchten den Zustand des Geräts: <strong>Betrieb</strong> (grün), <strong>Alarm</strong> (rot) und <strong>Störung</strong> (gelb).</p>"}},"frage_3":{"type":"frage","settings":{"category":"1","question":"Wie unterscheidet sich SICHERLUFT von einem einfachen CO-Melder?","answer":"<p>Viele klassische CO-Melder lösen ihren Alarm erst bei 70 ppm aus. <strong>SICHERLUFT reagiert bereits vor 30 ppm</strong> und macht steigende Werte damit deutlich früher sichtbar.</p><p>Ein Standard-Detektor überwacht meist nur Kohlenmonoxid. <strong>SICHERLUFT erkennt zusätzlich Erdgas und Propan</strong> und zeigt alle Werte direkt am Display. Kurz gesagt: Ein Standard-Melder meldet Gefahr – SICHERLUFT zeigt Ihnen, wie sich die Werte entwickeln, bevor es kritisch wird.</p>"}},"frage_4":{"type":"frage","settings":{"category":"1","question":"Was bedeutet „geprüft nach EN 50291-1 & EN 50194-1“?","answer":"<p>Das sind die europäischen Normen für Warngeräte im Wohnbereich: <strong>EN 50291-1</strong> gilt für Kohlenmonoxid-Melder, <strong>EN 50194-1</strong> für Melder für brennbare Gase. SICHERLUFT ist nach beiden Normen geprüft.</p>"}},"frage_5":{"type":"frage","settings":{"category":"1","question":"Brauche ich eine App oder ein Konto?","answer":"<p>Nein. SICHERLUFT funktioniert <strong>eigenständig und ohne App</strong>. Sie müssen nichts koppeln, kein Konto anlegen und nichts konfigurieren. Die Messwerte sehen Sie direkt am Display, und bei einer erkannten Gefahr warnt das Gerät mit einem akustischen und visuellen Alarm.</p>"}},"frage_6":{"type":"frage","settings":{"category":"1","question":"Ist SICHERLUFT ein Rauchmelder?","answer":"<p>Nein. SICHERLUFT erkennt Kohlenmonoxid und brennbare Gase, aber <strong>keinen Rauch</strong>. Er ersetzt deshalb keinen Rauchwarnmelder, sondern <strong>ergänzt</strong> ihn um die Gefahren, die ein Rauchmelder nicht erkennt.</p>"}},"frage_7":{"type":"frage","settings":{"category":"2","question":"Wie nehme ich SICHERLUFT in Betrieb?","answer":"<p>In drei Schritten: <strong>Einstecken</strong> in eine Steckdose, kurz <strong>initialisieren lassen</strong> – das Gerät startet automatisch – und danach die <strong>Werte im Blick behalten</strong>. Eine Einrichtung, App oder Montage ist nicht nötig.</p>"}},"frage_8":{"type":"frage","settings":{"category":"2","question":"Muss das Gerät montiert werden?","answer":"<p>Nein. SICHERLUFT wird <strong>direkt in eine geeignete Steckdose gesteckt</strong>. Bohren, Schrauben oder eine feste Wandmontage sind nicht erforderlich. Sie können das Gerät also jederzeit in einen anderen Raum mitnehmen.</p>"}},"frage_9":{"type":"frage","settings":{"category":"2","question":"Wo sollte ich SICHERLUFT platzieren?","answer":"<p>Am besten dort, wo sich Personen aufhalten oder wo Gasgeräte, Feuerstätten oder Heizungen betrieben werden – zum Beispiel in <strong>Wohn- und Schlafbereichen, in der Küche oder im Heizungsraum</strong>.</p><p>Achten Sie auf die Gasart: <strong>Erdgas ist leichter als Luft</strong> und steigt nach oben, <strong>Propan bzw. Flüssiggas ist schwerer als Luft</strong> und sammelt sich eher in Bodennähe. Richten Sie die Position deshalb nach der verwendeten Gasart und den Hinweisen der Bedienungsanleitung.</p>"}},"frage_10":{"type":"frage","settings":{"category":"2","question":"Brauche ich für mehrere Räume mehrere Geräte?","answer":"<p>Ja, sinnvoll ist es, SICHERLUFT überall dort einzusetzen, wo Kohlenmonoxid oder brennbare Gase entstehen können. Dazu zählen zum Beispiel Räume mit <strong>Gasgeräten, Feuerstätten oder Heizungen</strong>, <strong>Schlafbereiche</strong> sowie <strong>Wohnmobile</strong> oder andere getrennte Einsatzorte.</p><p>Bei mehreren Etagen oder räumlich getrennten Bereichen empfehlen sich entsprechend mehrere Geräte.</p>"}},"frage_11":{"type":"frage","settings":{"category":"2","question":"Kann ich SICHERLUFT im Wohnmobil oder Wohnwagen verwenden?","answer":"<p>Ja. SICHERLUFT kann auch im <strong>Wohnmobil, Wohnwagen oder Caravan</strong> eingesetzt werden, sofern dort eine geeignete Steckdose bzw. Stromversorgung vorhanden ist. Das Gerät überwacht dann ebenfalls Kohlenmonoxid und brennbare Gase.</p><p>Bei Gasanlagen mit Propan bzw. Flüssiggas sollten Sie besonders auf die Position achten, da dieses Gas schwerer als Luft ist.</p>"}},"frage_12":{"type":"frage","settings":{"category":"3","question":"Wie warnt mich SICHERLUFT?","answer":"<p>Bei einer erkannten Gefahr warnt SICHERLUFT mit einem <strong>akustischen und visuellen Alarm</strong>, zusätzlich leuchtet die rote Alarm-Leuchte.</p><p>Der große Vorteil: Sie sehen steigende Werte schon <strong>vorher am Display</strong> und können reagieren, bevor es kritisch wird.</p>"}},"frage_13":{"type":"frage","settings":{"category":"3","question":"Was soll ich bei einem Alarm tun?","answer":"<p>Handeln Sie sofort und ruhig:</p><p><strong>1.</strong> Fenster und Türen öffnen.<br><strong>2.</strong> Keine elektrischen Schalter betätigen und kein offenes Feuer verwenden.<br><strong>3.</strong> Gasgeräte abschalten, wenn das gefahrlos möglich ist.<br><strong>4.</strong> Alle Personen und Haustiere nach draußen bringen.</p><p>Wählen Sie von draußen den <strong>Notruf 112</strong> – bei Gas zusätzlich den Störungsdienst Ihres Gasversorgers. Lassen Sie die Ursache anschließend von einer Fachkraft prüfen.</p>"}},"frage_14":{"type":"frage","settings":{"category":"3","question":"Das Display zeigt einen erhöhten CO-Wert, aber es gibt keinen Alarm. Was nun?","answer":"<p>Genau dafür ist die Anzeige da: Sie sehen Veränderungen, bevor ein Alarm nötig ist. <strong>Lüften Sie den Raum</strong> und prüfen Sie mögliche Quellen wie Gastherme, Ofen, Kamin oder Heizung.</p><p>Bleibt der Wert erhöht oder steigt er weiter, lassen Sie Ihre Geräte von einer <strong>Fachkraft überprüfen</strong>.</p>"}},"frage_15":{"type":"frage","settings":{"category":"3","question":"Woran erkenne ich, dass SICHERLUFT funktioniert?","answer":"<p>Die <strong>grüne Betriebsleuchte</strong> zeigt, dass das Gerät arbeitet, und auf dem Display sehen Sie laufend die aktuellen Werte. Leuchtet die <strong>gelbe Störungsleuchte</strong>, liegt ein Problem am Gerät vor – schauen Sie dann in die Bedienungsanleitung oder schreiben Sie uns.</p><p>Über die <strong>TEST-Taste</strong> am Gerät können Sie die Alarmfunktion prüfen.</p>"}},"frage_16":{"type":"frage","settings":{"category":"4","question":"Wohin liefern Sie und was kostet der Versand?","answer":"<p>Wir liefern nach <strong>Deutschland und Österreich</strong>. Der Standardversand kostet <strong>4,90 €</strong>, ab einem Bestellwert von <strong>80 € ist er kostenlos</strong>. Die genauen Versandkosten sehen Sie vor dem Abschluss im Checkout.</p>"}},"frage_17":{"type":"frage","settings":{"category":"4","question":"Wie lange dauert die Lieferung?","answer":"<p>Die Lieferzeit beträgt <strong>8–12 Werktage</strong> ab Bestelleingang. Sobald Ihr Paket unterwegs ist, können Sie es über unsere <a href=\"/pages/sendungsverfolgung\">Sendungsverfolgung</a> verfolgen.</p>"}},"frage_18":{"type":"frage","settings":{"category":"4","question":"Lohnt sich ein Set mit mehreren Geräten?","answer":"<p>Ja, wenn Sie mehrere Räume, Etagen oder zum Beispiel Haus und Wohnmobil absichern möchten. Sets werden <strong>gemeinsam versendet</strong>, und die eingesparten Versandkosten spiegeln sich direkt im <strong>günstigeren Set-Preis</strong> wider.</p>"}},"frage_19":{"type":"frage","settings":{"category":"4","question":"Welche Zahlungsarten gibt es?","answer":"<p>Alle verfügbaren Zahlungsarten werden Ihnen im <strong>Checkout</strong> angezeigt. Ihre Zahlungsdaten werden dabei <strong>verschlüsselt übertragen</strong> und vertraulich behandelt.</p>"}},"frage_20":{"type":"frage","settings":{"category":"4","question":"Kann ich meine Bestellung zurückgeben?","answer":"<p>Ja. Als Verbraucher haben Sie ein <strong>14-tägiges Widerrufsrecht</strong> ab Erhalt der Ware. Bitte schreiben Sie uns vor einer Rücksendung kurz an <a href=\"mailto:soforthilfe@sicher-luft.de\">soforthilfe@sicher-luft.de</a>, dann erhalten Sie die aktuellen Rücksendeinformationen.</p><p>Alle Details finden Sie in unserer <a href=\"/pages/widerrufsrecht\">Widerrufsbelehrung</a>.</p>"}},"frage_21":{"type":"frage","settings":{"category":"4","question":"Was mache ich, wenn mein Paket beschädigt ankommt oder ein Gerät defekt ist?","answer":"<p>Melden Sie sich bitte einfach per E-Mail an <a href=\"mailto:soforthilfe@sicher-luft.de\">soforthilfe@sicher-luft.de</a> und nennen Sie Ihre Bestellnummer. Es gilt die <strong>gesetzliche Gewährleistung</strong>.</p><p>Sichtbare Transportschäden reklamieren Sie am besten direkt beim Zusteller – das hilft uns gegenüber dem Versanddienstleister, Ihre Rechte bleiben davon aber unberührt.</p>"}}},"block_order":["frage_1","frage_2","frage_3","frage_4","frage_5","frage_6","frage_7","frage_8","frage_9","frage_10","frage_11","frage_12","frage_13","frage_14","frage_15","frage_16","frage_17","frage_18","frage_19","frage_20","frage_21"],"settings":{"eyebrow":"FAQ","heading":"Häufige Fragen","accent":"rund um SICHERLUFT","subheading":"Alles Wichtige zu Funktion, Einsatz, Sicherheit und Versand – kurz und verständlich erklärt.","contact_title":"Noch Fragen?","contact_text":"Schreiben Sie uns – wir helfen Ihnen persönlich weiter.","contact_email":"soforthilfe@sicher-luft.de","cat_all":"Alle Fragen","cat_1":"Produkt & Funktion","cat_2":"Einrichtung & Platzierung","cat_3":"Alarm & Sicherheit","cat_4":"Bestellung & Versand","visible_count":6,"open_first":false,"single_open":true,"padding_top":64,"padding_bottom":64}},
     "store_faq_w9dztk": {
-      "disabled": true,
       "type": "store-faq",
       "blocks": {
         "faq_item_bWwYyf": {
@@ -1856,6 +1909,7 @@
         "faq_item_pqEaVU",
         "faq_item_WHeFNE"
       ],
+      "disabled": true,
       "settings": {
         "use_theme_colors": false,
         "heading": "SICHERLUFT FAQ",
@@ -1880,12 +1934,270 @@
         "answer_font_size_mobile": 11
       }
     },
-    "newsletter_sl_prod": {"type":"newsletter","blocks":{"heading_sl":{"type":"heading","settings":{"heading":"Sicherheits-Tipps, die Ihr Zuhause schützen.","heading_size":"h2"}},"paragraph_sl":{"type":"paragraph","settings":{"text":"<p>Tragen Sie sich ein und erhalten Sie praktische Tipps zu CO- und Gasgefahren, Hinweise für die Heizsaison und exklusive Angebote – direkt per E-Mail. Jederzeit abbestellbar.</p>"}},"email_form_sl":{"type":"email_form","settings":{}}},"block_order":["heading_sl","paragraph_sl","email_form_sl"],"name":"t:sections.newsletter.presets.name","settings":{"full_width":true,"padding_top":40,"padding_bottom":52}},
-    "sl_cta_1": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Jetzt Ihre Familie schützen","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
-    "sl_cta_2": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"dark","heading":"Zuhause & Wohnwagen absichern","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
-    "sl_cta_3": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Werte sehen, bevor es kritisch wird","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
-    "sl_cta_4": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"dark","heading":"Mehr im Blick als ein Standard-Melder","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
-    "sl_cta_5": {"type":"sl-kauf-cta","settings":{"product":"sicherluft-4-in-1-co-gasmelder","style":"light","heading":"Alle Fragen geklärt? Jetzt sicher bestellen.","rating_text":"4,8/5 · über 500 Bewertungen","subtext":"Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan","button_label":"In den Warenkorb","loading_label":"Wird hinzugefügt …","change_label":"Anderes Set wählen","trust_text":"✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung","padding_top":24,"padding_bottom":24}},
+    "sl_faq": {
+      "type": "sl-faq",
+      "blocks": {
+        "frage_1": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Welche Werte erkennt SICHERLUFT?",
+            "answer": "<p>SICHERLUFT überwacht <strong>Kohlenmonoxid (CO)</strong> und <strong>brennbare Gase</strong> wie Erdgas (Methan) und Propan bzw. Flüssiggas (LPG). Zusätzlich zeigt das Display die <strong>Raumtemperatur</strong> und die <strong>Luftfeuchtigkeit</strong> an.</p><p>Sie haben damit vier Werte in einem Gerät im Blick – direkt am Display, ohne App.</p>"
+          }
+        },
+        "frage_2": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Was zeigt das Display genau an?",
+            "answer": "<p>Auf dem Display sehen Sie jederzeit den <strong>CO-Wert in ppm</strong> (Teile pro Million), den Wert für <strong>brennbare Gase in %UEG</strong> (auf dem Display „%LEL“), die <strong>Temperatur in °C</strong> und die <strong>Luftfeuchtigkeit in %</strong>.</p><p>Darunter zeigen drei Leuchten den Zustand des Geräts: <strong>Betrieb</strong> (grün), <strong>Alarm</strong> (rot) und <strong>Störung</strong> (gelb).</p>"
+          }
+        },
+        "frage_3": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Wie unterscheidet sich SICHERLUFT von einem einfachen CO-Melder?",
+            "answer": "<p>Viele klassische CO-Melder lösen ihren Alarm erst bei 70 ppm aus. <strong>SICHERLUFT reagiert bereits vor 30 ppm</strong> und macht steigende Werte damit deutlich früher sichtbar.</p><p>Ein Standard-Detektor überwacht meist nur Kohlenmonoxid. <strong>SICHERLUFT erkennt zusätzlich Erdgas und Propan</strong> und zeigt alle Werte direkt am Display. Kurz gesagt: Ein Standard-Melder meldet Gefahr – SICHERLUFT zeigt Ihnen, wie sich die Werte entwickeln, bevor es kritisch wird.</p>"
+          }
+        },
+        "frage_4": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Was bedeutet „geprüft nach EN 50291-1 & EN 50194-1“?",
+            "answer": "<p>Das sind die europäischen Normen für Warngeräte im Wohnbereich: <strong>EN 50291-1</strong> gilt für Kohlenmonoxid-Melder, <strong>EN 50194-1</strong> für Melder für brennbare Gase. SICHERLUFT ist nach beiden Normen geprüft.</p>"
+          }
+        },
+        "frage_5": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Brauche ich eine App oder ein Konto?",
+            "answer": "<p>Nein. SICHERLUFT funktioniert <strong>eigenständig und ohne App</strong>. Sie müssen nichts koppeln, kein Konto anlegen und nichts konfigurieren. Die Messwerte sehen Sie direkt am Display, und bei einer erkannten Gefahr warnt das Gerät mit einem akustischen und visuellen Alarm.</p>"
+          }
+        },
+        "frage_6": {
+          "type": "frage",
+          "settings": {
+            "category": "1",
+            "question": "Ist SICHERLUFT ein Rauchmelder?",
+            "answer": "<p>Nein. SICHERLUFT erkennt Kohlenmonoxid und brennbare Gase, aber <strong>keinen Rauch</strong>. Er ersetzt deshalb keinen Rauchwarnmelder, sondern <strong>ergänzt</strong> ihn um die Gefahren, die ein Rauchmelder nicht erkennt.</p>"
+          }
+        },
+        "frage_7": {
+          "type": "frage",
+          "settings": {
+            "category": "2",
+            "question": "Wie nehme ich SICHERLUFT in Betrieb?",
+            "answer": "<p>In drei Schritten: <strong>Einstecken</strong> in eine Steckdose, kurz <strong>initialisieren lassen</strong> – das Gerät startet automatisch – und danach die <strong>Werte im Blick behalten</strong>. Eine Einrichtung, App oder Montage ist nicht nötig.</p>"
+          }
+        },
+        "frage_8": {
+          "type": "frage",
+          "settings": {
+            "category": "2",
+            "question": "Muss das Gerät montiert werden?",
+            "answer": "<p>Nein. SICHERLUFT wird <strong>direkt in eine geeignete Steckdose gesteckt</strong>. Bohren, Schrauben oder eine feste Wandmontage sind nicht erforderlich. Sie können das Gerät also jederzeit in einen anderen Raum mitnehmen.</p>"
+          }
+        },
+        "frage_9": {
+          "type": "frage",
+          "settings": {
+            "category": "2",
+            "question": "Wo sollte ich SICHERLUFT platzieren?",
+            "answer": "<p>Am besten dort, wo sich Personen aufhalten oder wo Gasgeräte, Feuerstätten oder Heizungen betrieben werden – zum Beispiel in <strong>Wohn- und Schlafbereichen, in der Küche oder im Heizungsraum</strong>.</p><p>Achten Sie auf die Gasart: <strong>Erdgas ist leichter als Luft</strong> und steigt nach oben, <strong>Propan bzw. Flüssiggas ist schwerer als Luft</strong> und sammelt sich eher in Bodennähe. Richten Sie die Position deshalb nach der verwendeten Gasart und den Hinweisen der Bedienungsanleitung.</p>"
+          }
+        },
+        "frage_10": {
+          "type": "frage",
+          "settings": {
+            "category": "2",
+            "question": "Brauche ich für mehrere Räume mehrere Geräte?",
+            "answer": "<p>Ja, sinnvoll ist es, SICHERLUFT überall dort einzusetzen, wo Kohlenmonoxid oder brennbare Gase entstehen können. Dazu zählen zum Beispiel Räume mit <strong>Gasgeräten, Feuerstätten oder Heizungen</strong>, <strong>Schlafbereiche</strong> sowie <strong>Wohnmobile</strong> oder andere getrennte Einsatzorte.</p><p>Bei mehreren Etagen oder räumlich getrennten Bereichen empfehlen sich entsprechend mehrere Geräte.</p>"
+          }
+        },
+        "frage_11": {
+          "type": "frage",
+          "settings": {
+            "category": "2",
+            "question": "Kann ich SICHERLUFT im Wohnmobil oder Wohnwagen verwenden?",
+            "answer": "<p>Ja. SICHERLUFT kann auch im <strong>Wohnmobil, Wohnwagen oder Caravan</strong> eingesetzt werden, sofern dort eine geeignete Steckdose bzw. Stromversorgung vorhanden ist. Das Gerät überwacht dann ebenfalls Kohlenmonoxid und brennbare Gase.</p><p>Bei Gasanlagen mit Propan bzw. Flüssiggas sollten Sie besonders auf die Position achten, da dieses Gas schwerer als Luft ist.</p>"
+          }
+        },
+        "frage_12": {
+          "type": "frage",
+          "settings": {
+            "category": "3",
+            "question": "Wie warnt mich SICHERLUFT?",
+            "answer": "<p>Bei einer erkannten Gefahr warnt SICHERLUFT mit einem <strong>akustischen und visuellen Alarm</strong>, zusätzlich leuchtet die rote Alarm-Leuchte.</p><p>Der große Vorteil: Sie sehen steigende Werte schon <strong>vorher am Display</strong> und können reagieren, bevor es kritisch wird.</p>"
+          }
+        },
+        "frage_13": {
+          "type": "frage",
+          "settings": {
+            "category": "3",
+            "question": "Was soll ich bei einem Alarm tun?",
+            "answer": "<p>Handeln Sie sofort und ruhig:</p><p><strong>1.</strong> Fenster und Türen öffnen.<br><strong>2.</strong> Keine elektrischen Schalter betätigen und kein offenes Feuer verwenden.<br><strong>3.</strong> Gasgeräte abschalten, wenn das gefahrlos möglich ist.<br><strong>4.</strong> Alle Personen und Haustiere nach draußen bringen.</p><p>Wählen Sie von draußen den <strong>Notruf 112</strong> – bei Gas zusätzlich den Störungsdienst Ihres Gasversorgers. Lassen Sie die Ursache anschließend von einer Fachkraft prüfen.</p>"
+          }
+        },
+        "frage_14": {
+          "type": "frage",
+          "settings": {
+            "category": "3",
+            "question": "Das Display zeigt einen erhöhten CO-Wert, aber es gibt keinen Alarm. Was nun?",
+            "answer": "<p>Genau dafür ist die Anzeige da: Sie sehen Veränderungen, bevor ein Alarm nötig ist. <strong>Lüften Sie den Raum</strong> und prüfen Sie mögliche Quellen wie Gastherme, Ofen, Kamin oder Heizung.</p><p>Bleibt der Wert erhöht oder steigt er weiter, lassen Sie Ihre Geräte von einer <strong>Fachkraft überprüfen</strong>.</p>"
+          }
+        },
+        "frage_15": {
+          "type": "frage",
+          "settings": {
+            "category": "3",
+            "question": "Woran erkenne ich, dass SICHERLUFT funktioniert?",
+            "answer": "<p>Die <strong>grüne Betriebsleuchte</strong> zeigt, dass das Gerät arbeitet, und auf dem Display sehen Sie laufend die aktuellen Werte. Leuchtet die <strong>gelbe Störungsleuchte</strong>, liegt ein Problem am Gerät vor – schauen Sie dann in die Bedienungsanleitung oder schreiben Sie uns.</p><p>Über die <strong>TEST-Taste</strong> am Gerät können Sie die Alarmfunktion prüfen.</p>"
+          }
+        },
+        "frage_16": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Wohin liefern Sie und was kostet der Versand?",
+            "answer": "<p>Wir liefern nach <strong>Deutschland und Österreich</strong>. Der Standardversand kostet <strong>4,90 €</strong>, ab einem Bestellwert von <strong>80 € ist er kostenlos</strong>. Die genauen Versandkosten sehen Sie vor dem Abschluss im Checkout.</p>"
+          }
+        },
+        "frage_17": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>Die Lieferzeit beträgt <strong>8–12 Werktage</strong> ab Bestelleingang. Sobald Ihr Paket unterwegs ist, können Sie es über unsere <a href=\"/pages/sendungsverfolgung\">Sendungsverfolgung</a> verfolgen.</p>"
+          }
+        },
+        "frage_18": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Lohnt sich ein Set mit mehreren Geräten?",
+            "answer": "<p>Ja, wenn Sie mehrere Räume, Etagen oder zum Beispiel Haus und Wohnmobil absichern möchten. Sets werden <strong>gemeinsam versendet</strong>, und die eingesparten Versandkosten spiegeln sich direkt im <strong>günstigeren Set-Preis</strong> wider.</p>"
+          }
+        },
+        "frage_19": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Welche Zahlungsarten gibt es?",
+            "answer": "<p>Alle verfügbaren Zahlungsarten werden Ihnen im <strong>Checkout</strong> angezeigt. Ihre Zahlungsdaten werden dabei <strong>verschlüsselt übertragen</strong> und vertraulich behandelt.</p>"
+          }
+        },
+        "frage_20": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Kann ich meine Bestellung zurückgeben?",
+            "answer": "<p>Ja. Als Verbraucher haben Sie ein <strong>14-tägiges Widerrufsrecht</strong> ab Erhalt der Ware. Bitte schreiben Sie uns vor einer Rücksendung kurz an <a href=\"mailto:soforthilfe@sicher-luft.de\">soforthilfe@sicher-luft.de</a>, dann erhalten Sie die aktuellen Rücksendeinformationen.</p><p>Alle Details finden Sie in unserer <a href=\"/pages/widerrufsrecht\">Widerrufsbelehrung</a>.</p>"
+          }
+        },
+        "frage_21": {
+          "type": "frage",
+          "settings": {
+            "category": "4",
+            "question": "Was mache ich, wenn mein Paket beschädigt ankommt oder ein Gerät defekt ist?",
+            "answer": "<p>Melden Sie sich bitte einfach per E-Mail an <a href=\"mailto:soforthilfe@sicher-luft.de\">soforthilfe@sicher-luft.de</a> und nennen Sie Ihre Bestellnummer. Es gilt die <strong>gesetzliche Gewährleistung</strong>.</p><p>Sichtbare Transportschäden reklamieren Sie am besten direkt beim Zusteller – das hilft uns gegenüber dem Versanddienstleister, Ihre Rechte bleiben davon aber unberührt.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frage_1",
+        "frage_2",
+        "frage_3",
+        "frage_4",
+        "frage_5",
+        "frage_6",
+        "frage_7",
+        "frage_8",
+        "frage_9",
+        "frage_10",
+        "frage_11",
+        "frage_12",
+        "frage_13",
+        "frage_14",
+        "frage_15",
+        "frage_16",
+        "frage_17",
+        "frage_18",
+        "frage_19",
+        "frage_20",
+        "frage_21"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Häufige Fragen",
+        "accent": "rund um SICHERLUFT",
+        "subheading": "Alles Wichtige zu Funktion, Einsatz, Sicherheit und Versand – kurz und verständlich erklärt.",
+        "contact_title": "Noch Fragen?",
+        "contact_text": "Schreiben Sie uns – wir helfen Ihnen persönlich weiter.",
+        "contact_email": "soforthilfe@sicher-luft.de",
+        "cat_all": "Alle Fragen",
+        "cat_1": "Produkt & Funktion",
+        "cat_2": "Einrichtung & Platzierung",
+        "cat_3": "Alarm & Sicherheit",
+        "cat_4": "Bestellung & Versand",
+        "visible_count": 6,
+        "open_first": false,
+        "single_open": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "sl_cta_5": {
+      "type": "sl-kauf-cta",
+      "settings": {
+        "product": "sicherluft-4-in-1-co-gasmelder",
+        "style": "light",
+        "heading": "Alle Fragen geklärt? Jetzt sicher bestellen.",
+        "rating_text": "4,8/5 · über 500 Bewertungen",
+        "subtext": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan",
+        "button_label": "In den Warenkorb",
+        "loading_label": "Wird hinzugefügt …",
+        "change_label": "Anderes Set wählen",
+        "trust_text": "✓ Kostenloser Versand ab 80 €   ✓ 14 Tage Widerrufsrecht   ✓ Sichere Zahlung",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "newsletter_sl_prod": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_sl": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sicherheits-Tipps, die Ihr Zuhause schützen.",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph_sl": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Tragen Sie sich ein und erhalten Sie praktische Tipps zu CO- und Gasgefahren, Hinweise für die Heizsaison und exklusive Angebote – direkt per E-Mail. Jederzeit abbestellbar.</p>"
+          }
+        },
+        "email_form_sl": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_sl",
+        "paragraph_sl",
+        "email_form_sl"
+      ],
+      "name": "t:sections.newsletter.presets.name",
+      "settings": {
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "sticky_add_to_cart_q6YRe6": {
       "type": "sticky-add-to-cart",
       "custom_css": [
@@ -1921,12 +2233,36 @@
         "turn_off_delivery_date": true,
         "delivery_text_prefix": "Arrives by"
       }
+    },
+    "sicherluft_garantie_8FzNx9": {
+      "type": "sicherluft-garantie",
+      "name": "SICHERLUFT Garantie",
+      "settings": {
+        "badge_text": "SICHERE ZAHLUNG",
+        "heading": "Ihre Sicherheit ist uns wichtig",
+        "description": "Bezahlen Sie Ihren Einkauf bei SICHERLUFT sicher und bequem. Ihre Zahlungsdaten werden verschlüsselt übertragen und vertraulich behandelt.",
+        "button_text": "",
+        "button_link": "",
+        "trust_1": "Sichere, verschlüsselte Zahlung",
+        "trust_2": "Vertrauenswürdige Zahlungsarten",
+        "trust_3": "Schutz deiner Zahlungsdaten",
+        "background_color": "#ffffff",
+        "accent_color": "#1a4ed8",
+        "button_color": "#0f2a7a",
+        "button_text_color": "#ffffff",
+        "text_color": "#111827",
+        "description_color": "#6b7280",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "button_radius": 0
+      }
     }
   },
   "order": [
     "main",
     "sl_bundle_rabatt",
     "1790371908c3753d6d",
+    "customer_reviews_carousel_NJqWhH",
     "image_with_text_cQdijb",
     "image_with_text_nDbrXA",
     "sl_cta_1",
@@ -1939,15 +2275,13 @@
     "sl_vergleich",
     "sl_cta_4",
     "steps_CGw4ar",
-    "benefits_carousel_h48fg6",
     "17898867041cf22374",
-    "customer_reviews_carousel_NJqWhH",
     "shop_product_details_fyAqbC",
-    "sicherluft_garantie_8FzNx9",
     "store_faq_w9dztk",
     "sl_faq",
     "sl_cta_5",
     "newsletter_sl_prod",
-    "sticky_add_to_cart_q6YRe6"
+    "sticky_add_to_cart_q6YRe6",
+    "sicherluft_garantie_8FzNx9"
   ]
 }
