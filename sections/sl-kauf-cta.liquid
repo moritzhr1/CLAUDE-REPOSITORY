@@ -131,7 +131,8 @@
   var render = function (cta) {
     var sec = targetFor(cta);
     var change = cta.querySelector('[data-change]');
-    if (!sec) { change.hidden = true; return; }
+    change.hidden = !sec;
+    if (!sec) return;
     var bar = selectedBar(sec);
     if (!bar) return;
     var set = txt(bar.querySelector('.kaching-bundles__bar-title'));
