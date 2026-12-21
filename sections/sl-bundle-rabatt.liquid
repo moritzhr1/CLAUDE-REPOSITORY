@@ -1,0 +1,126 @@
+{%- comment -%}
+  SICHERLUFT Bundle-Rabatt
+  Ergänzt die Kaching-Sets in allen Product Sections dieser Seite:
+  - Reihenfolge vom günstigsten zum größten Set (Einzeln oben)
+  - Rabatt-Badge in %, roter Streichpreis, Leiste „Sie sparen …“
+  Die Beträge werden live aus den Kaching-Preisen berechnet. Kaching-Daten,
+  Preise und Warenkorb-Logik bleiben unverändert.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<style>
+  {%- if s.reverse_order %}
+  kaching-bundle .kaching-bundles__bars { flex-direction: column-reverse !important; }
+  {%- endif %}
+  kaching-bundle .kaching-bundles__bar-price { font-weight: 700 !important; }
+  kaching-bundle .kaching-bundles__bar-pricing { align-items: flex-end !important; }
+  kaching-bundle .kaching-bundles__bar-full-price {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: {{ s.strike_text }} !important;
+    text-decoration: line-through !important;
+    text-decoration-color: {{ s.accent }} !important;
+    text-decoration-thickness: 2px !important;
+  }
+  {%- if s.show_percent %}
+  kaching-bundle .kaching-bundles__bar-pricing[data-sl-pct]::before {
+    content: attr(data-sl-pct);
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: {{ s.accent }};
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  {%- endif %}
+  {%- if s.show_save %}
+  kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save] { display: flex !important; flex-direction: column !important; }
+  kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save] > .kaching-bundles__bar-main { order: 0; }
+  kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save]::after {
+    content: attr(data-sl-save);
+    order: 1;
+    display: block;
+    margin: 10px 0 0;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: {{ s.save_bg }};
+    color: {{ s.save_text_color }};
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+  }
+  kaching-bundle .kaching-bundles__bar-wrapper[data-sl-save] > .kaching-bundles__highlights { order: 2; }
+  {%- endif %}
+</style>
+<script>
+(function () {
+  if (window.slBundleRabatt) return;
+  window.slBundleRabatt = true;
+  var SAVE = {{ s.save_label | default: 'Sie sparen' | json }};
+  var parse = function (el) {
+    if (!el) return NaN;
+    var t = (el.textContent || '').replace(/[^\d,.]/g, '');
+    if (!t) return NaN;
+    if (t.indexOf(',') > -1) t = t.replace(/\./g, '').replace(',', '.');
+    return parseFloat(t);
+  };
+  var money = function (v, sample) {
+    var s = v.toFixed(2).replace('.', ',');
+    var txt = (sample && sample.textContent) || '';
+    return /^\s*€/.test(txt) ? '€' + s : s + ' €';
+  };
+  var setAttr = function (el, name, val) {
+    if (!el) return;
+    if (val == null) { if (el.hasAttribute(name)) el.removeAttribute(name); }
+    else if (el.getAttribute(name) !== val) el.setAttribute(name, val);
+  };
+  var apply = function () {
+    document.querySelectorAll('kaching-bundle .kaching-bundles__bar').forEach(function (bar) {
+      var priceEl = bar.querySelector('.kaching-bundles__bar-price');
+      var fullEl = bar.querySelector('.kaching-bundles__bar-full-price');
+      var pricing = bar.querySelector('.kaching-bundles__bar-pricing');
+      var wrap = bar.querySelector('.kaching-bundles__bar-wrapper');
+      var price = parse(priceEl), full = parse(fullEl);
+      var diff = full - price;
+      if (!(diff > 0.004)) { setAttr(pricing, 'data-sl-pct', null); setAttr(wrap, 'data-sl-save', null); return; }
+      setAttr(pricing, 'data-sl-pct', '\u2212' + Math.round(diff / full * 100) + '\u00a0%');
+      setAttr(wrap, 'data-sl-save', '\u2713 ' + SAVE + ' ' + money(diff, priceEl));
+    });
+  };
+  var queued = false;
+  var schedule = function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; apply(); });
+  };
+  var start = function () {
+    apply();
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "SICHERLUFT Bundle-Rabatt",
+  "class": "sl-bundle-rabatt-section",
+  "settings": [
+    { "type": "paragraph", "content": "Wirkt auf alle Kaching-Sets dieser Seite. Die Ersparnis wird automatisch aus den Kaching-Preisen berechnet." },
+    { "type": "checkbox", "id": "reverse_order", "label": "Günstigstes Set zuerst (Einzeln oben)", "default": true },
+    { "type": "checkbox", "id": "show_percent", "label": "Rabatt in % anzeigen", "default": true },
+    { "type": "checkbox", "id": "show_save", "label": "Leiste „Sie sparen …“ anzeigen", "default": true },
+    { "type": "text", "id": "save_label", "label": "Text vor dem Betrag", "default": "Sie sparen" },
+    { "type": "color", "id": "accent", "label": "Farbe Rabatt-Badge und Streichlinie", "default": "#E02424" },
+    { "type": "color", "id": "strike_text", "label": "Farbe Streichpreis", "default": "#4B5563" },
+    { "type": "color", "id": "save_bg", "label": "Hintergrund „Sie sparen“", "default": "#E8F7EE" },
+    { "type": "color", "id": "save_text_color", "label": "Textfarbe „Sie sparen“", "default": "#0B7A3B" }
+  ],
+  "presets": [{ "name": "SICHERLUFT Bundle-Rabatt" }]
+}
+{% endschema %}

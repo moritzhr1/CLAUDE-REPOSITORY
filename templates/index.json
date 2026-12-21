@@ -954,6 +954,7 @@
         "rating_summary_border_radius": 50
       }
     },
+    "sl_bundle_rabatt": {"type":"sl-bundle-rabatt","settings":{"reverse_order":true,"show_percent":true,"show_save":true,"save_label":"Sie sparen","accent":"#E02424","strike_text":"#4B5563","save_bg":"#E8F7EE","save_text_color":"#0B7A3B"}},
     "shop_product_details_YX3MfH": {
       "type": "shop-product-details",
       "blocks": {
@@ -1570,6 +1571,7 @@
     "benefits_carousel_sl",
     "17898867992ee0d991",
     "customer_reviews_carousel_CfAXtV",
+    "sl_bundle_rabatt",
     "shop_product_details_YX3MfH",
     "1789832550c6e6294b",
     "sicherluft_garantie_ymcMnJ",

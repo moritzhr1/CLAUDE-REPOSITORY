@@ -9,6 +9,7 @@
  */
 {
   "sections": {
+    "sl_bundle_rabatt": {"type":"sl-bundle-rabatt","settings":{"reverse_order":true,"show_percent":true,"show_save":true,"save_label":"Sie sparen","accent":"#E02424","strike_text":"#4B5563","save_bg":"#E8F7EE","save_text_color":"#0B7A3B"}},
     "main": {
       "type": "shop-product-details",
       "blocks": {
@@ -1918,6 +1919,7 @@
   },
   "order": [
     "main",
+    "sl_bundle_rabatt",
     "1790371908c3753d6d",
     "image_with_text_cQdijb",
     "image_with_text_nDbrXA",
