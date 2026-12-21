@@ -10,7 +10,7 @@
   assign p = s.product | default: product
   assign sid = section.id | replace: '-', '_'
 -%}
-<div class="slcta slcta--{{ s.style }}" id="slcta-{{ sid }}" data-slcta style="--slcta-pt: {{ s.padding_top }}px; --slcta-pb: {{ s.padding_bottom }}px;">
+<div class="slcta slcta--{{ s.style }}" id="slcta-{{ sid }}" data-slcta style="--slcta-pt: {{ s.padding_top }}px; --slcta-pb: {{ s.padding_bottom }}px; --slcta-bg: {{ s.section_bg | default: '#ffffff' }};">
   <div class="slcta__card">
     <div class="slcta__prod">
       {%- if p.featured_image -%}
@@ -52,7 +52,7 @@
 </div>
 
 <style>
-  .slcta{padding:var(--slcta-pt) 16px var(--slcta-pb);font-family:inherit}
+  .slcta{padding:var(--slcta-pt) 16px var(--slcta-pb);font-family:inherit;background:var(--slcta-bg,#fff)}
   .slcta__card{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 26px;border-radius:20px}
   .slcta--light .slcta__card{background:linear-gradient(100deg,#f2f8fe 0%,#e6f2fd 100%);border:1px solid #d6e8fa}
   .slcta--dark .slcta__card{background:linear-gradient(100deg,#082b4a 0%,#0d3d6b 100%);box-shadow:0 14px 34px rgba(8,43,74,.22)}
@@ -185,6 +185,7 @@
     { "type": "paragraph", "content": "Der Button legt das Set in den Warenkorb, das in der nächsten Product Section gewählt ist (inklusive Kaching-Rabatt)." },
     { "type": "product", "id": "product", "label": "Produkt (für Bild und Ersatzpreis)" },
     { "type": "select", "id": "style", "label": "Stil", "options": [ { "value": "light", "label": "Hell" }, { "value": "dark", "label": "Dunkelblau" } ], "default": "light" },
+    { "type": "color", "id": "section_bg", "label": "Hintergrund der Leiste", "default": "#ffffff" },
     { "type": "text", "id": "heading", "label": "Überschrift", "default": "Jetzt Ihre Familie schützen" },
     { "type": "text", "id": "rating_text", "label": "Bewertungszeile", "default": "4,8/5 · über 500 Bewertungen" },
     { "type": "text", "id": "subtext", "label": "Zusatzzeile (nur Desktop)", "default": "Geprüft nach EN 50291-1 & EN 50194-1 · Erkennt CO, Erdgas & Propan" },
