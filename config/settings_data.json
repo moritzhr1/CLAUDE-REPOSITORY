@@ -131,7 +131,7 @@
     "cart_drawer_fs_icon_active_color": "#fdffff",
     "cart_drawer_progress_inactive_color": "#ededed",
     "cart_drawer_shipping_protection_bg": "#fdffff",
-    "cart_drawer_sp_icon": "shopify://shop_images/package-protection-3d-icon-download-in-png-blend-fbx-gltf-file-formats--secure-password-safety-delivery-pack-e-commerce-shopping-icons-5102545.webp",
+    "cart_drawer_sp_icon": "shopify://shop_images/versandschutz-icon.png",
     "product_shipping_protection": "shipping-protection",
     "show_social_proof_bar": false,
     "social_proof_bg_color": "#202329",
