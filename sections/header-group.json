@@ -20,6 +20,8 @@
         "headline": "BLACK FRIDAY",
         "offer_text": "BIS ZU 50% SPAREN",
         "offer_highlight": "50%",
+        "p3_offer_text": "BIS ZU 33% SPAREN",
+        "p3_offer_highlight": "33%",
         "image_mobile": true,
         "show_countdown": true,
         "label_timer": "ENDET IN",
